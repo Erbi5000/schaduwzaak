@@ -2,9 +2,9 @@ const ENG=(()=>{
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 function shuf(a,R){for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const LV={
- makkelijk:{N:4,rooms:[3,4],types:{row:3,col:3,room:4,on:3,next:2,nroom:1}},
- gemiddeld:{N:5,rooms:[4,5],types:{room:3,on:3,next:3,nroom:3,left:2,above:2,col:1,row:1,same:1}},
- moeilijk:{N:6,rooms:[5,6],types:{room:1,on:2,next:4,nroom:4,left:3,above:3,same:3,diag:3}}
+ makkelijk:{N:4,rooms:[4,5],types:{row:3,col:3,room:4,on:3,next:2,nroom:1}},
+ gemiddeld:{N:5,rooms:[5,6],types:{room:3,on:3,next:3,nroom:3,left:2,above:2,col:1,row:1,same:0}},
+ moeilijk:{N:6,rooms:[6,7],types:{room:1,on:2,next:4,nroom:4,left:3,above:3,diag:4}}
 };
 function makeRooms(N,K,R){
  for(let t=0;t<200;t++){
@@ -23,21 +23,21 @@ function unaryOk(cl,i,P){const N=P.N,r=Math.floor(i/N),c=i%N;
 function binOk(cl,a,b,P){const N=P.N,ra=Math.floor(a/N),ca=a%N,rb=Math.floor(b/N),cb=b%N;
  switch(cl.t){case'left':return ca<cb;case'above':return ra<rb;case'same':return P.room[a]===P.room[b];case'diag':return Math.abs(ra-rb)===1&&Math.abs(ca-cb)===1}return true}
 const UN=['row','col','room','nroom','on','next'];
-function solve(P,clues,limit=2,murder=false){
+function solve(P,clues,limit=2,murder=true){
  const N=P.N,np=N;const cand=[];
  for(let p=0;p<np;p++){cand[p]=[];for(let i=0;i<N*N;i++){if(P.block[i])continue;if(clues.every(cl=>cl.p!==p||!UN.includes(cl.t)||unaryOk(cl,i,P)))cand[p].push(i)}}
  const order=[...Array(np).keys()].sort((a,b)=>cand[a].length-cand[b].length);
- const bins=clues.filter(cl=>!UN.includes(cl.t));const pos=new Array(np).fill(-1);const ur=new Array(N).fill(0),uc=new Array(N).fill(0);
+ const bins=clues.filter(cl=>!UN.includes(cl.t));const pos=new Array(np).fill(-1);const ur=new Array(N).fill(0),uc=new Array(N).fill(0);const rm=new Array(P.K||N*N).fill(0);
  let count=0,first=null;const V=np-1;
  function rec(k){if(count>=limit)return;
   if(k===np){
    if(murder){const vr=P.room[pos[V]];let n=0;for(let p=0;p<np-1;p++)if(P.room[pos[p]]===vr)n++;
    if(n!==1)return}count++;if(!first)first=pos.slice();return}
   const p=order[k];
-  for(const i of cand[p]){const r=Math.floor(i/N),c=i%N;if(ur[r]||uc[c])continue;
+  for(const i of cand[p]){const r=Math.floor(i/N),c=i%N;if(ur[r]||uc[c])continue;const sus=p!==V;if(murder&&sus&&rm[P.room[i]])continue;
    pos[p]=i;let ok=true;
    for(const cl of bins){const a=pos[cl.p],b=pos[cl.q];if(a>=0&&b>=0&&(cl.p===p||cl.q===p)&&!binOk(cl,a,b,P)){ok=false;break}}
-   if(ok){ur[r]=uc[c]=1;rec(k+1);ur[r]=uc[c]=0}pos[p]=-1;if(count>=limit)return}}
+   if(ok){ur[r]=uc[c]=1;if(sus)rm[P.room[i]]++;rec(k+1);if(sus)rm[P.room[i]]--;ur[r]=uc[c]=0}pos[p]=-1;if(count>=limit)return}}
  rec(0);return {count,first}}
 function generate(level,theme,seed){
  const L=LV[level],N=L.N,R=rng(seed);const F=theme.feats;const fk=Object.keys(F);
@@ -47,6 +47,7 @@ function generate(level,theme,seed){
   const cols=shuf([...Array(N).keys()],R);const cells=cols.map((c,r)=>r*N+c);shuf(cells,R);
   const pos=cells;const V=N-1;
   const vr=room[pos[V]];const same=pos.slice(0,V).filter(i=>room[i]===vr);if(same.length!==1)continue;
+  if(new Set(pos.slice(0,V).map(i=>room[i])).size!==V)continue;
   const feat=new Array(N*N).fill(null),block=new Array(N*N).fill(false);
   for(let i=0;i<N*N;i++){const isP=pos.includes(i);
    if(isP){if(R()<.55)feat[i]=stand[Math.floor(R()*stand.length)]}
@@ -71,7 +72,7 @@ function generate(level,theme,seed){
   // each suspect at least one clue
   for(let p=0;p<V;p++)if(!clues.some(cl=>cl.p===p||cl.q===p)){const opts=pool.filter(cl=>cl.p===p&&['room','next','on','nroom'].includes(cl.t));if(opts.length)clues.push(opts[Math.floor(R()*opts.length)]);else clues.push({t:'room',p,v:room[pos[p]]})}
   const chk=solve(P,clues);if(chk.count!==1||chk.first.join()!==pos.join())continue;
-  return {N,room,feat,block,K,pos,clues,murderer:same.length?pos.indexOf(same[0]):-1,seed,level,v:2}}
+  return {N,room,feat,block,K,pos,clues,murderer:same.length?pos.indexOf(same[0]):-1,seed,level,v:3}}
  return null}
 return {generate,solve,LV}})();
 if(typeof module!=='undefined')module.exports=ENG;

@@ -527,14 +527,23 @@ img.aib{object-position:50% 8%}
 <div class="ov" id="winov"><div class="ovc glass" id="winc"></div></div>
 <div class="ov" id="dosov"><div class="ovc glass" style="width:min(980px,100%)"><button class="ib x-close" data-close>✕</button><h2>Dossiers</h2><div class="seg dswitch" id="dsw"><button data-dw="academie">Academie</button><button data-dw="arena">Arena</button></div><div class="dgrid" id="dgrid"></div></div></div>
 <div class="ov" id="badov"><div class="ovc glass"><button class="ib x-close" data-close>✕</button><h2>Badges</h2><div class="bgrid2" id="bgrid"></div></div></div>
+<div class="ov" id="fsov"><div class="ovc glass" style="width:min(520px,100%)"><button class="ib x-close" data-close>✕</button><h2>Volledig scherm</h2>
+<p>Op een iPhone mag een website zelf niet naar volledig scherm. Zo krijg je toch zoveel mogelijk spel in beeld:</p>
+<ol>
+<li><b>Draai je telefoon</b> liggend. De adresbalk wordt dan kleiner.</li>
+<li>Tik in Safari op het <b>menu-icoon links in de adresbalk</b> en kies <b>Verberg werkbalk</b>. Tik bovenaan het scherm om de balk terug te halen.</li>
+<li>Nog mooier: tik op <b>Deel</b> en kies <b>Zet op beginscherm</b>. Dan heb je een eigen icoon om de game snel te openen.</li>
+</ol>
+<button class="btn main" data-close style="min-width:180px">Begrepen</button></div></div>
 <div class="ov" id="rulov"><div class="ovc glass" style="width:min(600px,100%)"><button class="ib x-close" data-close>✕</button><h2>Zo speel je</h2>
 <ol>
 <li>In <b>elke rij</b> en <b>elke kolom</b> stond precies <b>één persoon</b>, ook het slachtoffer.</li>
+<li>In <b>elke kamer</b> stond hooguit <b>één persoon</b>. Alleen de <b>dader</b> stond samen met het <b>slachtoffer</b> in een kamer.</li>
 <li>Op een vak met een <b>gestreept object</b> (zoals een boekenkast of boom) kan niemand staan.</li>
 <li>"<b>Op een vak met</b>" betekent: het object staat in hetzelfde vak. "<b>Direct naast</b>" betekent: in het vak links, rechts, boven of onder.</li>
 <li>"<b>Ergens links van</b>" betekent: in een kolom meer naar links, maakt niet uit hoe ver. Hetzelfde geldt voor "ergens boven".</li>
 <li>"<b>Schuin naast</b>" betekent: precies één vak diagonaal.</li>
-<li>Met de aanwijzingen kun je iedereen precies één plek geven. Daarna zie je wie de <b>dader</b> is: de enige die in <b>dezelfde kamer</b> stond als het slachtoffer.</li>
+<li>Met de aanwijzingen en deze regels kun je iedereen precies één plek geven. De <b>dader</b> is degene die in <b>dezelfde kamer</b> stond als het slachtoffer.</li>
 </ol>
 <p style="color:var(--soft)">Kies een personage onder het bord en tik op een vak. Tik nog een keer op een persoon of ✕ om die weg te halen. Tik op een aanwijzing om haar door te strepen. Elke zaak heeft precies één oplossing.</p>
 <button class="btn main" data-close style="min-width:180px">Aan de slag</button></div></div>
@@ -644,7 +653,7 @@ function newGame(seed){UNDO=[];lastPlaced=-1;
  const t=TH[S.world];const sd=seed||Math.floor(Math.random()*1e9)+1;
  const g=ENG.generate(S.level,t,sd);if(!g){return newGame()}
  S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,t0:Date.now(),el:0,solved:false,acc:null};G=g;tool=0;save()}
-function ensure(){if(!S.game||S.game.g.v!==2||S.game.g.level!==S.level||S.game.world!==S.world)newGame();G=S.game.g}
+function ensure(){if(!S.game||S.game.g.v!==3||S.game.g.level!==S.level||S.game.world!==S.world)newGame();G=S.game.g}
 
 // schermen
 function setWorldClass(){document.body.classList.toggle('w-academie',S.world!=='arena');document.body.classList.toggle('w-arena',S.world==='arena')}
@@ -669,8 +678,8 @@ const RING={academie:(()=>{let t='',d='';for(let k=0;k<36;k++){const a=k*10*Math
   return `<g class="r1" fill="none"><circle cx="200" cy="200" r="192" stroke="#ff6a3a" stroke-width="1.5" stroke-dasharray="40 8 4 8"/>${t}</g>
   <g class="r2" fill="none"><circle cx="200" cy="200" r="166" stroke="#ff6a3a" stroke-width="1" stroke-dasharray="120 30"/><path d="M200 0V40M200 360V400M0 200H40M360 200H400" stroke="#ffb347" stroke-width="2"/></g>`})()};
 const GUIDE={academie:'Luna',arena:'Kaden'};
-const TIPS={academie:['Begin bij de aanwijzing die het meest zegt.','Streep vakken weg die niet kunnen. Dat maakt het overzicht rustiger.','Elke rij en kolom krijgt maar één persoon. Ook het slachtoffer.','De sterren liegen niet. Een aanwijzing ook niet.'],
- arena:['Start met wat zeker is. Daarna valt de rest om.','Geblokkeerde vakken? Daar staat niemand. Gebruik dat.','Eén per rij, één per kolom. Geen uitzonderingen.','Blijf scherp. De dader rekent erop dat je iets mist.']};
+const TIPS={academie:['Begin bij de aanwijzing die het meest zegt.','Streep vakken weg die niet kunnen. Dat maakt het overzicht rustiger.','Elke rij en kolom krijgt maar één persoon. Ook het slachtoffer.','Eén persoon per kamer. Alleen de dader deelt een kamer met het slachtoffer.','De sterren liegen niet. Een aanwijzing ook niet.'],
+ arena:['Start met wat zeker is. Daarna valt de rest om.','Geblokkeerde vakken? Daar staat niemand. Gebruik dat.','Eén per rij, één per kolom. Geen uitzonderingen.','Eén speler per sector. Behalve de dader: die was bij het slachtoffer.','Blijf scherp. De dader rekent erop dat je iets mist.']};
 let heroShown='',tipI=0;
 const LINES={
  Raven:{place:['Hier. Ik zie alles van hieruit.','Precies waar ik wilde staan.','Stil. Ik let op.'],bad:['Dat klopt niet met wat ik zei.','Lees mijn woorden nog eens.'],pick:['Kies je mij? Verstandig.','Ik zeg weinig. Maar wat ik zeg, klopt.']},
@@ -841,9 +850,8 @@ $('hBad').onclick=()=>{$('bgrid').innerHTML=BADGES.map(b=>`<div class="bd${(S.ba
 $('hRules').onclick=()=>openOv('rulov');$('rules').onclick=()=>openOv('rulov');
 // volledig scherm
 const fsEl=document.documentElement,canFs=!!(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen);
-if(!canFs)document.querySelectorAll('.fsb').forEach(b=>b.style.display='none');
 const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-function toggleFs(){try{if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+function toggleFs(){if(!canFs){openOv('fsov');return}try{if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl);if(r&&r.catch)r.catch(()=>openOv('fsov'))}}catch(e){openOv('fsov')}}
 $('fs').onclick=toggleFs;$('hFs').onclick=toggleFs;
 const fsUpd=()=>{$('hFs').lastChild.textContent=isFs()?'Scherm verkleinen':'Volledig scherm'};document.addEventListener('fullscreenchange',fsUpd);document.addEventListener('webkitfullscreenchange',fsUpd);
 // parallax
@@ -862,7 +870,7 @@ if(!reduce){FX.start();requestAnimationFrame(par)}
 window.claude?.hot?.snapshot?.(()=>S);
 function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0}
  if(S.screen==='game'){sprite(S.world);ensure();document.body.classList.add('in');FX.setWorld(S.world);render()}else{FX.setWorld('hub');renderHub()}
- if(!S.seenRules)openOv('rulov')}
+ if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules)openOv('rulov')}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
