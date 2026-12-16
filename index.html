@@ -454,6 +454,11 @@ img.aib{object-position:50% 8%}
  .gtitle #title{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cell{background-size:100% 100%!important;background-blend-mode:overlay}
+.w-academie .cell .rl{background:rgba(8,12,40,.72);border:1px solid rgba(217,160,94,.55);color:#f6dfb8;border-radius:3px;font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;text-transform:none}
+.w-arena .cell .rl{background:#1a120c;border-left:3px solid #ff8a3a;border-radius:0;color:#ffe2c4}
+.w-academie .board{--border:#7a5a32}
+.cell .ic{filter:drop-shadow(0 3px 3px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(0,0,0,.35))}
 </style>
 </head>
 <body class="w-academie">
@@ -573,12 +578,14 @@ const TH={
  academie:{title:'Nachtraaf Academie',tag:'Plattegrond van de academie',victim:'Professor Morrow',
   rooms:['Bibliotheek','Drankenlokaal','Grote Zaal','Sterrentoren','Kas','Kerker'],
   colors:['#2c4f96','#5b3f8f','#1d6f78','#6e7896','#8a5a2c','#3e6b3b'],
+  tex:['a_bibliotheek','a_drankenlokaal','a_grotezaal','a_sterrentoren','a_kas','a_kerker'],
   feats:{boek:{n:'boekenkast',block:true},beeld:{n:'standbeeld',block:true},tapijt:{n:'tapijt'},kaars:{n:'kaars'},ketel:{n:'ketel'},kristal:{n:'kristal'}},
   story:(v,k)=>`Middernacht. <b>${v}</b> is dood gevonden in de oude academie. Nog ${k} leerlingen waren wakker. Waar stond iedereen, en wie is de dader?`,
   win:'Mysterie ontrafeld'},
  arena:{title:'Arena Zero',tag:'Sectorkaart',victim:'Mentor Kael',
   rooms:['Bos','Rivieroever','Rotsen','Voorraadkamp','Moeras','Grotten'],
   colors:['#2f6a38','#2c5a8a','#6a6560','#a3532e','#7f7a2c','#54406e'],
+  tex:['b_bos','b_rivieroever','b_rotsen','b_voorraadkamp','b_moeras','b_grotten'],
   feats:{boom:{n:'boom',block:true},rots:{n:'rotsblok',block:true},water:{n:'waterplas',block:true},vuur:{n:'kampvuur'},kist:{n:'voorraadkist'},struik:{n:'bessenstruik'}},
   story:(v,k,K)=>`Dag 3 in de arena. Bij zonsopgang is <b>${v}</b> uitgeschakeld gevonden. ${K} spelers waren in de buurt. Reconstrueer de nacht en ontmasker de dader.`,
   win:'Dader ontmaskerd'}
@@ -724,7 +731,7 @@ function render(){
   const bd=(j,side)=>j<0||G.room[j]!==k?`border-${side}:3px solid var(--border)`:`border-${side}:.5px solid rgba(0,0,0,.25)`;
   const st=[bd(r>0?i-N:-1,'top'),bd(c>0?i-1:-1,'left'),bd(r<N-1?i+N:-1,'bottom'),bd(c<N-1?i+1:-1,'right')].join(';');
   const who=gm.place.indexOf(i);const dim=S.help&&who<0&&(occR[r]||occC[c]);
-  h+=`<div class="cell${G.block[i]?' blk':''}${dim?' dim':''}" data-i="${i}" style="background:${t.colors[k]}${ART['board_'+W]?'b0':''};${st}" role="button" aria-label="Vak ${'ABCDEF'[c]}${r+1}, ${esc(t.rooms[k])}${who>=0?', '+esc(nm[who]):''}">
+  h+=`<div class="cell${G.block[i]?' blk':''}${dim?' dim':''}" data-i="${i}" style="background:${t.colors[k]}${ART['board_'+W]?'b0':''};${t.tex?`background-image:url(art/tex/${t.tex[k]}.webp);`:''}${st}" role="button" aria-label="Vak ${'ABCDEF'[c]}${r+1}, ${esc(t.rooms[k])}${who>=0?', '+esc(nm[who]):''}">
   ${first[k]===i?`<span class="rl">${esc(t.rooms[k])}</span>`:''}
   ${G.feat[i]?`<svg class="ic" viewBox="0 0 24 24">${ICON[G.feat[i]]}</svg>`:''}
   ${gm.x[i]&&who<0?'<svg class="x" viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>':''}
