@@ -39,6 +39,26 @@ function solve(P,clues,limit=2,murder=true){
    for(const cl of bins){const a=pos[cl.p],b=pos[cl.q];if(a>=0&&b>=0&&(cl.p===p||cl.q===p)&&!binOk(cl,a,b,P)){ok=false;break}}
    if(ok){ur[r]=uc[c]=1;if(sus)rm[P.room[i]]++;rec(k+1);if(sus)rm[P.room[i]]--;ur[r]=uc[c]=0}pos[p]=-1;if(count>=limit)return}}
  rec(0);return {count,first}}
+
+// Menselijke oplossing: alleen logische stappen, geen gokken. Geeft true als iedereen zo een vaste plek krijgt.
+function deduce(P,clues,target){
+ const N=P.N,np=N,V=np-1;const D=[];
+ for(let p=0;p<np;p++){D[p]=[];for(let i=0;i<N*N;i++){if(P.block[i])continue;if(clues.every(cl=>cl.p!==p||!UN.includes(cl.t)||unaryOk(cl,i,P)))D[p].push(i)}}
+ const bins=clues.filter(cl=>!UN.includes(cl.t));const R_=i=>Math.floor(i/N),C_=i=>i%N;
+ let changed=true,guard=0;
+ while(changed&&guard++<200){changed=false;
+  if(D.some(d=>!d.length))return false;
+  const set=(p,nd)=>{if(nd.length!==D[p].length){D[p]=nd;changed=true}};
+  for(let p=0;p<np;p++)if(D[p].length===1){const i=D[p][0];
+   for(let q=0;q<np;q++)if(q!==p)set(q,D[q].filter(j=>R_(j)!==R_(i)&&C_(j)!==C_(i)&&!(p!==V&&q!==V&&P.room[j]===P.room[i])))}
+  for(let r=0;r<N;r++){const who=[];for(let p=0;p<np;p++)if(D[p].some(i=>R_(i)===r))who.push(p);if(who.length===1)set(who[0],D[who[0]].filter(i=>R_(i)===r))}
+  for(let c=0;c<N;c++){const who=[];for(let p=0;p<np;p++)if(D[p].some(i=>C_(i)===c))who.push(p);if(who.length===1)set(who[0],D[who[0]].filter(i=>C_(i)===c))}
+  for(const cl of bins){const a=cl.p,b=cl.q;
+   set(a,D[a].filter(i=>D[b].some(j=>R_(j)!==R_(i)&&C_(j)!==C_(i)&&binOk(cl,i,j,P))));
+   set(b,D[b].filter(j=>D[a].some(i=>R_(j)!==R_(i)&&C_(j)!==C_(i)&&binOk(cl,i,j,P))))}
+ }
+ if(!D.every(d=>d.length===1))return false;
+ return !target||D.every((d,p)=>d[0]===target[p])}
 function generate(level,theme,seed){
  const L=LV[level],N=L.N,R=rng(seed);const F=theme.feats;const fk=Object.keys(F);
  const stand=fk.filter(k=>!F[k].block),blk=fk.filter(k=>F[k].block);
@@ -66,13 +86,13 @@ function generate(level,theme,seed){
     if(W.diag&&p<q&&Math.abs(r-rq)===1&&Math.abs(c-cq)===1)pool.push({t:'diag',p,q})}}
   const wpool=pool.map(cl=>({cl,k:-Math.log(R())/(W[cl.t]||.1)})).sort((a,b)=>a.k-b.k).map(x=>x.cl);
   let clues=[];let ok=false;
-  for(const cl of wpool){clues.push(cl);if(clues.length>=N-1&&solve(P,clues).count===1){ok=true;break}}
+  for(const cl of wpool){clues.push(cl);if(clues.length>=N-1&&deduce(P,clues,pos)){ok=true;break}}
   if(!ok)continue;
-  for(const cl of shuf(clues.slice(),R)){const t=clues.filter(x=>x!==cl);if(solve(P,t).count===1)clues=t}
+  for(const cl of shuf(clues.slice(),R)){const t=clues.filter(x=>x!==cl);if(deduce(P,t,pos))clues=t}
   // each suspect at least one clue
   for(let p=0;p<V;p++)if(!clues.some(cl=>cl.p===p||cl.q===p)){const opts=pool.filter(cl=>cl.p===p&&['room','next','on','nroom'].includes(cl.t));if(opts.length)clues.push(opts[Math.floor(R()*opts.length)]);else clues.push({t:'room',p,v:room[pos[p]]})}
-  const chk=solve(P,clues);if(chk.count!==1||chk.first.join()!==pos.join())continue;
-  return {N,room,feat,block,K,pos,clues,murderer:same.length?pos.indexOf(same[0]):-1,seed,level,v:3}}
+  const chk=solve(P,clues);if(!deduce(P,clues,pos)||chk.count!==1||chk.first.join()!==pos.join())continue;
+  return {N,room,feat,block,K,pos,clues,murderer:same.length?pos.indexOf(same[0]):-1,seed,level,v:4}}
  return null}
-return {generate,solve,LV}})();
+return {generate,solve,deduce,LV}})();
 if(typeof module!=='undefined')module.exports=ENG;

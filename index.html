@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schaduwzaak</title>
-<meta name="claude:search" content="Een logische moordpuzzel in een raster, vergelijkbaar met sudoku-achtige whodunit-puzzels, in een anime-fantasy stijl. Je plaatst verdachten zo dat in elke rij en kolom precies één persoon staat, met behulp van aanwijzingen, en ontmaskert de dader die als enige met het slachtoffer in een kamer stond. Twee werelden: een magische nachtacademie in blauw en zilver en een overlevingsarena met vuur en amber. Acht eigen personages, drie niveaus, beloningen en badges.">
+<meta name="claude:search" content="Een logische detectivepuzzel in een raster, vergelijkbaar met sudoku-achtige whodunit-puzzels, in een anime-fantasy stijl. Je plaatst verdachten zo dat in elke rij en kolom precies één persoon staat, met behulp van aanwijzingen, en ontmaskert de dader die als enige met het slachtoffer in een kamer stond. Twee werelden: een magische nachtacademie in blauw en zilver en een overlevingsarena met vuur en amber. Acht eigen personages, drie niveaus, beloningen en badges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -589,15 +589,21 @@ const TH={
   colors:['#2c4f96','#5b3f8f','#1d6f78','#6e7896','#8a5a2c','#3e6b3b'],
   tex:['a_bibliotheek','a_drankenlokaal','a_grotezaal','a_sterrentoren','a_kas','a_kerker'],
   feats:{boek:{n:'boekenkast',block:true},beeld:{n:'standbeeld',block:true},tapijt:{n:'tapijt'},kaars:{n:'kaars'},ketel:{n:'ketel'},kristal:{n:'kristal'}},
-  story:(v,k)=>`Middernacht. <b>${v}</b> is dood gevonden in de oude academie. Nog ${k} leerlingen waren wakker. Waar stond iedereen, en wie is de dader?`,
-  win:'Mysterie ontrafeld'},
+  cases:[
+   {story:(v,k)=>`Middernacht. <b>${v}</b> is dood gevonden in de oude academie. Nog ${k} leerlingen waren wakker. Waar stond iedereen, en wie is de dader?`,win:'Mysterie ontrafeld'},
+   {story:(v,k)=>`Middernacht. <b>${v}</b> ligt in een diepe, betoverde slaap. Iemand heeft een vloek over hem uitgesproken. Nog ${k} leerlingen waren wakker. Wie was het?`,win:'Vloek verbroken'},
+   {story:(v,k)=>`De oude sterrenkaart van <b>${v}</b> is verdwenen. Hij was even ingedut en merkte niets. Nog ${k} leerlingen waren wakker. Wie is de dief?`,win:'Dief ontmaskerd'},
+   {story:(v,k)=>`Iemand deed een slaapdrank in de thee van <b>${v}</b>. Nu ligt hij bewusteloos en is zijn toverstaf weg. Nog ${k} leerlingen waren wakker. Wie zat erachter?`,win:'Mysterie ontrafeld'}]},
  arena:{title:'Arena Zero',tag:'Sectorkaart',victim:'Mentor Kael',
   rooms:['Bos','Rivieroever','Rotsen','Voorraadkamp','Moeras','Grotten'],
   colors:['#2f6a38','#2c5a8a','#6a6560','#a3532e','#7f7a2c','#54406e'],
   tex:['b_bos','b_rivieroever','b_rotsen','b_voorraadkamp','b_moeras','b_grotten'],
   feats:{boom:{n:'boom',block:true},rots:{n:'rotsblok',block:true},water:{n:'waterplas',block:true},vuur:{n:'kampvuur'},kist:{n:'voorraadkist'},struik:{n:'bessenstruik'}},
-  story:(v,k,K)=>`Dag 3 in de arena. Bij zonsopgang is <b>${v}</b> uitgeschakeld gevonden. ${K} spelers waren in de buurt. Reconstrueer de nacht en ontmasker de dader.`,
-  win:'Dader ontmaskerd'}
+  cases:[
+   {story:(v,k,K)=>`Dag 3 in de arena. Bij zonsopgang is <b>${v}</b> uitgeschakeld gevonden. ${K} spelers waren in de buurt. Reconstrueer de nacht en ontmasker de dader.`,win:'Dader ontmaskerd'},
+   {story:(v,k,K)=>`Terwijl <b>${v}</b> sliep, is zijn hele voorraad gestolen. ${K} spelers waren in de buurt. Wie is de dief?`,win:'Dief ontmaskerd'},
+   {story:(v,k,K)=>`<b>${v}</b> is in een val gelokt en ligt verdoofd op de grond. ${K} spelers waren in de buurt. Wie zette de val?`,win:'Val ontrafeld'},
+   {story:(v,k,K)=>`Iemand heeft de uitrusting van <b>${v}</b> gesaboteerd. Hij is gewond en uitgeschakeld. ${K} spelers waren in de buurt. Wie is de saboteur?`,win:'Saboteur gevonden'}]}
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -653,7 +659,7 @@ function newGame(seed){UNDO=[];lastPlaced=-1;
  const t=TH[S.world];const sd=seed||Math.floor(Math.random()*1e9)+1;
  const g=ENG.generate(S.level,t,sd);if(!g){return newGame()}
  S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,t0:Date.now(),el:0,solved:false,acc:null};G=g;tool=0;save()}
-function ensure(){if(!S.game||S.game.g.v!==3||S.game.g.level!==S.level||S.game.world!==S.world)newGame();G=S.game.g}
+function ensure(){if(!S.game||S.game.g.v!==4||S.game.g.level!==S.level||S.game.world!==S.world)newGame();G=S.game.g}
 
 // schermen
 function setWorldClass(){document.body.classList.toggle('w-academie',S.world!=='arena');document.body.classList.toggle('w-arena',S.world==='arena')}
@@ -678,6 +684,7 @@ const RING={academie:(()=>{let t='',d='';for(let k=0;k<36;k++){const a=k*10*Math
   return `<g class="r1" fill="none"><circle cx="200" cy="200" r="192" stroke="#ff6a3a" stroke-width="1.5" stroke-dasharray="40 8 4 8"/>${t}</g>
   <g class="r2" fill="none"><circle cx="200" cy="200" r="166" stroke="#ff6a3a" stroke-width="1" stroke-dasharray="120 30"/><path d="M200 0V40M200 360V400M0 200H40M360 200H400" stroke="#ffb347" stroke-width="2"/></g>`})()};
 const GUIDE={academie:'Luna',arena:'Kaden'};
+const CASE=()=>{const cs=TH[S.world].cases;const h=Math.imul(G.seed^(G.seed>>>15),2246822507)>>>0;return cs[(h>>>13)%cs.length]};
 const TIPS={academie:['Begin bij de aanwijzing die het meest zegt.','Streep vakken weg die niet kunnen. Dat maakt het overzicht rustiger.','Elke rij en kolom krijgt maar één persoon. Ook het slachtoffer.','Eén persoon per kamer. Alleen de dader deelt een kamer met het slachtoffer.','De sterren liegen niet. Een aanwijzing ook niet.'],
  arena:['Start met wat zeker is. Daarna valt de rest om.','Geblokkeerde vakken? Daar staat niemand. Gebruik dat.','Eén per rij, één per kolom. Geen uitzonderingen.','Eén speler per sector. Behalve de dader: die was bij het slachtoffer.','Blijf scherp. De dader rekent erop dat je iets mist.']};
 let heroShown='',tipI=0;
@@ -727,7 +734,7 @@ function render(){
  document.querySelectorAll('#level button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.level));
  $('help').checked=S.help;$('live').checked=!!S.live;
  const N=G.N,gm=S.game,nm=names();
- $('story').innerHTML=t.story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()));
+ $('story').innerHTML=CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()));
  $('vic').innerHTML=face(t.victim);
  $('caseno').innerHTML=`<span>Zaak #${G.seed}</span><span>${S.level} · ${N}×${N}</span>`;
  $('board').style.gridTemplateColumns=`repeat(${N},1fr)`;$('rowLabs').style.gridTemplateRows=`repeat(${N},1fr)`;
@@ -805,7 +812,7 @@ $('check').onclick=()=>{const gm=S.game;if(gm.solved){showWin(false);return}cons
 function showWin(fresh){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];const m=nm[G.murderer],c=CHARS[m];
  const stars=gm.hints===0?3:gm.hints<=1?2:1;
  $('winc').innerHTML=`<div class="wbox"><div class="wpf" style="--c:${c.col}">${bust(m)}<span class="stamp">Dader</span></div>
- <div class="wt"><span class="kick">Zaak #${G.seed} · ${S.level}</span><h2>${t.win}</h2>
+ <div class="wt"><span class="kick">Zaak #${G.seed} · ${S.level}</span><h2>${CASE().win}</h2>
  <p><b style="color:${c.col}">${esc(m)}</b>, ${esc(c.role.toLowerCase())}, was de enige die met ${esc(nm[N-1])} in de kamer <b>${esc(t.rooms[G.room[G.pos[N-1]]])}</b> stond.</p>
  <p style="font:italic 500 18px 'Cormorant Garamond',serif;color:var(--soft);margin:4px 0">"${esc(c.quote)}"</p>
  <div class="stars">${[0,1,2].map(i=>STAR).join('')}</div>
