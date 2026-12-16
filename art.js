@@ -1,5 +1,7 @@
 // Illustraties (gemaakt in ChatGPT door Jasper). Ontbrekende sleutel = getekende versie.
 const ART={
+  'bg_academie':'art/bg_academie.webp',
+  'bg_arena':'art/bg_arena.webp',
   'char_Devi':'art/char_Devi.webp',
   'char_Elian':'art/char_Elian.webp',
   'char_Kaden':'art/char_Kaden.webp',
