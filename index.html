@@ -2,6 +2,15 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0e28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Schaduwzaak">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schaduwzaak</title>
 <meta name="claude:search" content="Een logische detectivepuzzel in een raster, vergelijkbaar met sudoku-achtige whodunit-puzzels, in een anime-fantasy stijl. Je plaatst verdachten zo dat in elke rij en kolom precies één persoon staat, met behulp van aanwijzingen, en ontmaskert de dader die als enige met het slachtoffer in een kamer stond. Twee werelden: een magische nachtacademie in blauw en zilver en een overlevingsarena met vuur en amber. Acht eigen personages, drie niveaus, beloningen en badges.">
@@ -11,6 +20,7 @@
 :root{color-scheme:dark;--safe-b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#05060f;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
@@ -859,6 +869,9 @@ $('hRules').onclick=()=>openOv('rulov');$('rules').onclick=()=>openOv('rulov');
 const fsEl=document.documentElement,canFs=!!(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen);
 const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function toggleFs(){if(!canFs){openOv('fsov');return}try{if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(fsEl.requestFullscreen||fsEl.webkitRequestFullscreen).call(fsEl);if(r&&r.catch)r.catch(()=>openOv('fsov'))}}catch(e){openOv('fsov')}}
+const isApp=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(isApp)document.querySelectorAll('.fsb').forEach(b=>b.style.display='none');
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('fs').onclick=toggleFs;$('hFs').onclick=toggleFs;
 const fsUpd=()=>{$('hFs').lastChild.textContent=isFs()?'Scherm verkleinen':'Volledig scherm'};document.addEventListener('fullscreenchange',fsUpd);document.addEventListener('webkitfullscreenchange',fsUpd);
 // parallax
