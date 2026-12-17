@@ -1,4 +1,4 @@
-// Illustraties (gemaakt in ChatGPT door Jasper). Ontbrekende sleutel = getekende versie.
+// Illustraties. Ontbrekende sleutel = getekende versie.
 const ART={
   'bg_academie':'art/bg_academie.webp',
   'bg_arena':'art/bg_arena.webp',
