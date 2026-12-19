@@ -631,6 +631,26 @@ body.splashing{overflow:hidden}
 .wscene span{position:absolute;left:18px;bottom:22px;font:700 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.45)}
 .wscene.rv{animation:scin 1.2s both}
 @keyframes scin{from{opacity:0;transform:scale(1.12);filter:brightness(.3)}}
+/* v4: kaarten worden gedeeld */
+.cell.deal{animation:deal .6s var(--d,0ms) both cubic-bezier(.2,1.2,.4,1)}
+@keyframes deal{from{opacity:0;transform:translateY(-14px) rotateX(55deg) scale(.85);filter:brightness(2)}}
+.board{perspective:900px}
+/* token valt neer met rimpel */
+.tok.pop{animation:drop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{0%{transform:translateY(-38%) scale(1.35);opacity:0;filter:brightness(1.8)}60%{opacity:1}100%{transform:none}}
+.cell:has(.tok.pop)::before{content:"";position:absolute;left:50%;top:50%;width:90%;aspect-ratio:1;border-radius:50%;border:3px solid var(--acc2);background:none;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:ripple .7s .18s ease-out;z-index:4;pointer-events:none}
+@keyframes ripple{0%{opacity:.9;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+/* lichtglans over het bord */
+.board::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.10) 48%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.10) 52%,transparent 60%);background-size:300% 100%;animation:bsheen 9s ease-in-out infinite}
+@keyframes bsheen{0%,70%{background-position:130% 0}100%{background-position:-30% 0}}
+/* knoppen voelen aan */
+button{transition:transform .12s}
+button:active:not(:disabled){transform:scale(.95)}
+.cell:active{filter:brightness(1.25)}
+.cell.wrongflash{animation:wf2 .5s 3}
+@keyframes wf2{50%{box-shadow:inset 0 0 0 4px #ff3355,0 0 22px #ff3355;filter:brightness(1.3)}}
+@media (prefers-reduced-motion:reduce){.cell.deal,.tok.pop,.board::after{animation:none}}
+.clue.flashbad{animation:cfb .5s 3}@keyframes cfb{50%{box-shadow:inset 0 0 0 2px #ff3355,0 0 18px rgba(255,51,85,.6);background:rgba(255,51,85,.18)}}
 </style>
 </head>
 <body class="w-academie">
@@ -895,7 +915,8 @@ function showBrief(){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];
  <p class="bnote">Eén van hen stond als enige bij ${esc(t.victim)} in de kamer. Zet iedereen op de goede plek en ontmasker de dader.</p>
  <button class="btn main" id="bStart">${S.world==='arena'?'Start de missie':'Start het onderzoek'}</button>`;
  $('briefov').classList.add('on');$('bStart').onclick=startCase}
-function startCase(){const gm=S.game;$('briefov').classList.remove('on');if(!gm||!gm.brief)return;gm.brief=false;if(gm.pausedAt){gm.t0+=Date.now()-gm.pausedAt;gm.pausedAt=0}save();SND.play('whoosh');render()}
+function startCase(){const gm=S.game;$('briefov').classList.remove('on');if(!gm||!gm.brief)return;gm.brief=false;if(gm.pausedAt){gm.t0+=Date.now()-gm.pausedAt;gm.pausedAt=0}save();SND.play('whoosh');DEAL=1;render();setTimeout(()=>{DEAL=0},1400)}
+let DEAL=0;
 function ensure(){if(!S.game||S.game.g.v!==4||S.game.g.level!==S.level||S.game.world!==S.world)newGame();G=S.game.g}
 
 // schermen
@@ -1016,7 +1037,7 @@ function render(){
   const bd=(j,side)=>j<0||G.room[j]!==k?`border-${side}:3px solid var(--border)`:`border-${side}:.5px solid rgba(0,0,0,.25)`;
   const st=[bd(r>0?i-N:-1,'top'),bd(c>0?i-1:-1,'left'),bd(r<N-1?i+N:-1,'bottom'),bd(c<N-1?i+1:-1,'right')].join(';');
   const who=gm.place.indexOf(i);const dim=S.help&&who<0&&(occR[r]||occC[c]);
-  h+=`<div class="cell${G.block[i]?' blk':''}${dim?' dim':''}${HL.includes(i)?' cand':''}" data-i="${i}" style="background:${t.colors[k]}${ART['board_'+W]?'b0':''};${t.tex?`background-image:url(art/tex/${t.tex[k]}.webp);`:''}${st}" role="button" aria-label="Vak ${'ABCDEF'[c]}${r+1}, ${esc(t.rooms[k])}${who>=0?', '+esc(nm[who]):''}">
+  h+=`<div class="cell${DEAL?' deal':''}${G.block[i]?' blk':''}${dim?' dim':''}${HL.includes(i)?' cand':''}" data-i="${i}" style="${DEAL?`--d:${(r+c)*55}ms;`:''}background:${t.colors[k]}${ART['board_'+W]?'b0':''};${t.tex?`background-image:url(art/tex/${t.tex[k]}.webp);`:''}${st}" role="button" aria-label="Vak ${'ABCDEF'[c]}${r+1}, ${esc(t.rooms[k])}${who>=0?', '+esc(nm[who]):''}">
   ${first[k]===i?`<span class="rl">${esc(t.rooms[k])}</span>`:''}
   ${G.feat[i]?`<svg class="ic" viewBox="0 0 24 24">${ICON[G.feat[i]]}</svg>`:''}
   ${gm.x[i]&&who<0?'<svg class="x" viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>':''}
@@ -1071,10 +1092,23 @@ function words(el){let k=0;const w=document.createTreeWalker(el,NodeFilter.SHOW_
   const sp=document.createElement('span');sp.className='tw';sp.style.animationDelay=Math.min(k++*28,900)+'ms';sp.textContent=p;f.appendChild(sp)});n.parentNode.replaceChild(f,n)})}
 function msg(t,cls){$('msg').innerHTML=t;$('msg').className='msg'+(cls?' '+cls:'');if(t){SPK={n:GUIDE[S.world],html:t,cls,t:Date.now()}}else tipI++;if(G&&S.screen==='game')renderHero(names())}
 
+// Controle op regels: geeft lijst met problemen (leeg = alles klopt)
+function problems(pl){const N=G.N,V=N-1,t=TH[S.world],nm=names(),out=[];const R_=i=>Math.floor(i/N),C_=i=>i%N;
+ for(let a=0;a<N;a++)for(let b=a+1;b<N;b++){const x=pl[a],y=pl[b];if(x<0||y<0)continue;
+  if(R_(x)===R_(y))out.push({cells:[x,y],txt:`${esc(nm[a])} en ${esc(nm[b])} staan allebei in rij ${R_(x)+1}.`});
+  else if(C_(x)===C_(y))out.push({cells:[x,y],txt:`${esc(nm[a])} en ${esc(nm[b])} staan allebei in kolom ${'ABCDEF'[C_(x)]}.`});
+  else if(a!==V&&b!==V&&G.room[x]===G.room[y])out.push({cells:[x,y],txt:`${esc(nm[a])} en ${esc(nm[b])} staan allebei in de kamer ${esc(t.rooms[G.room[x]])}.`})}
+ G.clues.forEach((cl,ci)=>{if(clueState(cl,pl)==='bad')out.push({ci,cells:[pl[cl.p]].concat(cl.q!=null?[pl[cl.q]]:[]),txt:`Deze aanwijzing klopt nog niet: ${clueHTML(cl,nm)}`})});
+ return out}
+function flashCells(cs){cs.forEach(i=>{const el=document.querySelector(`.cell[data-i="${i}"]`);if(el){el.classList.remove('wrongflash');void el.offsetWidth;el.classList.add('wrongflash')}})}
 $('check').onclick=()=>{const gm=S.game;if(gm.solved){showWin(false);return}const N=G.N;
  const placed=gm.place.filter(i=>i>=0).length;
  if(placed<N){msg(`Er staan nog maar ${placed} van de ${N} personen op het bord. Zet eerst iedereen neer.`,'bad');SND.play('bad');return}
- const wrongP=gm.place.map((i,p)=>i!==G.pos[p]?i:-1).filter(i=>i>=0);
+ const pr=problems(gm.place);
+ if(pr.length){buzz([30,50,30]);jolt('shk');SND.play('bad');setTimeout(()=>{flashCells(pr[0].cells);if(pr[0].ci!=null){const ce=document.querySelector(`.clue[data-c="${pr[0].ci}"]`);if(ce){ce.classList.remove('flashbad');void ce.offsetWidth;ce.classList.add('flashbad')}}},60);msg(`Nog niet. ${pr[0].txt}${pr.length>1?` <span class="hint2">(en nog ${pr.length-1} ${pr.length===2?'ding':'dingen'})</span>`:''}`,'bad');return}
+ // alles klopt met regels en aanwijzingen: dan is dit de oplossing (elke zaak heeft er precies één)
+ if(gm.place.join()!==G.pos.join()){G.pos=gm.place.slice();const vr=G.room[G.pos[N-1]];G.murderer=G.pos.findIndex((i,q)=>q<N-1&&G.room[i]===vr)}
+ const wrongP=[];
  if(wrongP.length){buzz([30,50,30]);jolt('shk');msg(`Nog niet. ${wrongP.length===1?'Eén persoon staat':wrongP.length+' personen staan'} niet op de goede plek. Lees de aanwijzingen nog eens.`,'bad');SND.play('bad');return}
  if(gm.acc==null){msg('Alle posities kloppen! Kies nu wie de dader is.','good');SND.play('place');return}
  const nm=names();
@@ -1114,17 +1148,32 @@ function showWin(fresh){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];const m=n
  $('wNext').onclick=()=>{$('winov').classList.remove('on');if(gm.camp!=null){if(gm.camp<11)startCamp(S.world,gm.camp+1);else openCamp(S.world);return}newGame();render();msg('Nieuwe zaak! Kies een personage en tik op een vak.');SND.play('whoosh')};
  $('wBoard').onclick=()=>$('winov').classList.remove('on')}
 
+function simpleDom(pl){const N=G.N,V=N-1,R_=i=>Math.floor(i/N),C_=i=>i%N;
+ return names().map((_,p)=>{if(pl[p]>=0)return [pl[p]];const out=[];
+  for(let i=0;i<N*N;i++){if(G.block[i])continue;
+   if(pl.some((f,q)=>f>=0&&q!==p&&(R_(f)===R_(i)||C_(f)===C_(i)||(p!==V&&q!==V&&G.room[f]===G.room[i]))))continue;
+   let ok=true;for(const cl of G.clues){if(cl.p!==p&&cl.q!==p)continue;const t=pl.slice();t[p]=i;if(cl.q!=null&&t[cl.p]>=0&&t[cl.q]<0)continue;if(cl.q!=null&&t[cl.q]>=0&&t[cl.p]<0)continue;if(clueState(cl,t)==='bad'){ok=false;break}}
+   if(ok)out.push(i)}return out})}
 function showBoard(){const b=$('board').getBoundingClientRect();if(b.top<0||b.bottom>innerHeight-120)$('board').scrollIntoView({block:'center',behavior:'smooth'})}
 $('hint').onclick=()=>{const gm=S.game;if(gm.solved||gm.brief)return;const nm=names();const snap=()=>UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc}));
  const B=n=>`<b style="color:${colOf(n)}">${esc(n)}</b>`;
  const wrong=gm.place.map((i,p)=>i>=0&&i!==G.pos[p]?p:-1).filter(p=>p>=0);
  if(wrong.length){snap();gm.tips=(gm.tips||0)+1;wrong.forEach(p=>gm.place[p]=-1);tool=wrong[0];gm.hs=null;HL=[];save();render();SND.play('remove');buzz(20);
   msg(`Tip: ${wrong.map(p=>B(nm[p])).join(' en ')} ${wrong.length===1?'stond':'stonden'} nog niet goed. Ik heb ${wrong.length===1?'die':'ze'} van het bord gehaald. <span class="hint2">Met Terug zet je ${wrong.length===1?'die':'ze'} terug.</span>`,'good');return}
- const e=ENG.explain(G,G.clues,gm.place.slice());
+ let e=ENG.explain(G,G.clues,gm.place.slice());
  if(!e){msg('Alle posities kloppen al. Kies de dader!','good');return}
+ // zoek een eenvoudige stap die een mens direct kan zien
+ const N=G.N,R_=i=>Math.floor(i/N),C_=i=>i%N,dom=simpleDom(gm.place);let why='';
+ const single=dom.findIndex((d,p)=>gm.place[p]<0&&d.length===1);
+ if(single>=0){e={p:single,cell:dom[single][0],cand:dom[single]};why=`Voor ${B(nm[single])} blijft maar één vak over als je alle aanwijzingen en de geplaatste personen meetelt.`}
+ else{for(let k=0;k<N&&!why;k++)for(const ax of ['rij','kolom']){const f=ax==='rij'?R_:C_;if(gm.place.some(i=>i>=0&&f(i)===k))continue;
+   const who=dom.map((d,p)=>gm.place[p]<0&&d.some(i=>f(i)===k)?p:-1).filter(p=>p>=0);
+   if(who.length===1){const p=who[0];const cs=dom[p].filter(i=>f(i)===k);if(cs.includes(G.pos[p])){e={p,cell:G.pos[p],cand:cs};why=`Kijk naar ${ax} ${ax==='rij'?k+1:'ABCDEF'[k]}: daar moet iemand staan, en alleen ${B(nm[p])} kan er nog heen.`;break}}}}
+ if(!why){const bc=G.clues.find(c=>c.q!=null&&(c.p===e.p||c.q===e.p));
+  why=bc?`Kijk eens goed naar ${B(nm[e.p])}. Combineer de aanwijzing over ${B(nm[e.p])} en ${B(nm[bc.p===e.p?bc.q:bc.p])} met wat al vaststaat.`:`Kijk eens goed naar ${B(nm[e.p])}. Met de aanwijzingen en wat al op het bord staat, kun je die plek vinden.`}
  const lvl=gm.hs&&gm.hs.p===e.p?gm.hs.l+1:1;gm.hs={p:e.p,l:lvl};const n=nm[e.p];tool=e.p;SND.play('tick');
  if(lvl===1){gm.tips=(gm.tips||0)+1;HL=[];save();render();
-  msg(`Tip 1: kijk eens goed naar ${B(n)}. Met de aanwijzingen en wat al op het bord staat, kun je die plek vinden. <span class="hint2">Druk nog eens op Hint voor meer hulp.</span>`,'good');return}
+  msg(`Tip 1: ${why} <span class="hint2">Druk nog eens op Hint voor meer hulp.</span>`,'good');return}
  if(lvl===2){gm.tips=(gm.tips||0)+1;HL=e.cand.slice();save();render();showBoard();
   msg(e.cand.length===1?`Tip 2: voor ${B(n)} is nog maar één vak over. Zie je welk vak oplicht?`:`Tip 2: ${B(n)} kan alleen nog op een van de <b>${e.cand.length}</b> oplichtende vakken staan. Welke vallen af door de aanwijzingen? <span class="hint2">Nog een keer Hint zet ${esc(n.split(' ').pop())} neer.</span>`,'good');return}
  snap();gm.hints++;gm.hs=null;HL=[];const old=gm.place.indexOf(e.cell);if(old>=0)gm.place[old]=-1;gm.place[e.p]=e.cell;delete gm.x[e.cell];lastPlaced=e.cell;
