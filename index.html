@@ -469,6 +469,79 @@ img.aib{object-position:50% 8%}
 .w-arena .cell .rl{background:#1a120c;border-left:3px solid #ff8a3a;border-radius:0;color:#ffe2c4}
 .w-academie .board{--border:#7a5a32}
 .cell .ic{filter:drop-shadow(0 3px 3px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(0,0,0,.35))}
+/* v2: aanwijzingen in de ballon */
+.bubble .mc{display:block;margin:1px 0}
+.bubble .mc.o{color:var(--soft)}
+.bubble .mc svg{width:1.1em;height:1.1em;vertical-align:-.2em;margin:0 2px}
+.bubble .hint2.tap{display:block;margin-top:3px;font-size:.82em;opacity:.8}
+/* hint: kandidaatvakken */
+.cell.cand::before{content:"";position:absolute;inset:2px;z-index:2;border-radius:6px;border:3px solid #ffe08a;background:rgba(255,224,138,.32);box-shadow:inset 0 0 22px rgba(255,214,110,.75),0 0 18px #ffd166;animation:candp 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes candp{50%{opacity:.6}}
+.cell{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* ontmaskering */
+.wpf .qm{position:absolute;inset:0;display:grid;place-items:center;font:700 120px/1 'Cinzel',serif;color:var(--c);text-shadow:0 0 30px var(--c);opacity:0;z-index:3;pointer-events:none}
+.stamp{z-index:4}
+.reveal .wpf>:not(.stamp):not(.qm){animation:silh 1.6s .15s both}
+@keyframes silh{0%,50%{filter:brightness(0) saturate(0)}72%{filter:brightness(2.4) saturate(.6)}100%{filter:none}}
+.reveal .qm{animation:qm 1.2s .05s both}
+@keyframes qm{0%{opacity:0;transform:scale(.5)}30%,62%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
+.reveal .wpf::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%);background-size:300% 100%;animation:lsweep .8s .8s both}
+@keyframes lsweep{from{background-position:120% 0}to{background-position:-20% 0}}
+.reveal .stamp{animation-delay:1.5s}
+.reveal .wt{animation:rise .6s 1.75s both}
+.reveal{animation:shake .09s 1.6s 4}
+.rec{font-style:normal;margin-left:6px;padding:2px 8px;border-radius:99px;background:linear-gradient(135deg,#ffd166,#ff8a3a);color:#2a1200;font-weight:800;font-size:11.5px;letter-spacing:.04em}
+.dline{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.dline svg{width:24px;height:24px;flex:none}
+@media(max-width:620px){.dline{justify-content:center}}
+.xpline{margin-top:12px;width:100%}
+.xpt{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--soft);margin-bottom:5px;flex-wrap:wrap}
+.xpt b{color:#ffd166}
+.nb.rk{padding:8px 14px;font-size:14px}
+/* hub: rang en zaak van de dag */
+.rank{width:min(420px,92vw);margin:10px auto 0;padding:9px 14px;border-radius:14px;background:rgba(10,10,25,.5);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rank .rt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:#c9d2ee;margin-bottom:6px;flex-wrap:wrap}
+.rank .rt b{font:700 15px 'Cinzel',serif;letter-spacing:.06em;color:#ffe2a8}
+.rank .bar i{background:linear-gradient(90deg,#d9a05e,#ffd166,#ff8a3a);box-shadow:0 0 10px #ffb347}
+.daily{display:flex;align-items:center;gap:14px;width:min(1100px,100%);margin:clamp(14px,2.4vh,22px) auto clamp(14px,2.4vh,22px);padding:12px 16px;border-radius:18px;text-align:left;color:#fff;
+ background:linear-gradient(110deg,rgba(255,122,58,.28),rgba(40,20,70,.55) 55%,rgba(60,90,200,.3));border:1px solid rgba(255,190,120,.45);box-shadow:0 0 30px rgba(255,122,58,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:transform .25s}
+.daily:hover{transform:translateY(-2px)}
+.daily::after{content:"";position:absolute;top:0;left:-50%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:sheen 5s infinite}
+.daily .dic{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(255,190,120,.5)}
+.daily .dic svg{width:30px;height:30px;filter:drop-shadow(0 0 8px #ff7a3a)}
+.daily .dic i{position:absolute;right:-6px;bottom:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:#ffd166;color:#2a1200;font:800 12px/22px Inter;font-style:normal;text-align:center}
+.daily .dtx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.daily .dtx .kick{color:#ffcf9a;opacity:1}
+.daily .dtx b{font-size:16px}
+.daily .dtx small{font-size:12.5px;color:#e6d6ff;opacity:.85}
+.daily .dgo{flex:none;padding:9px 16px;border-radius:99px;background:linear-gradient(135deg,#ffd166,#ff7a3a);color:#2a1200;font-weight:800;font-size:14px}
+.daily.done{border-color:rgba(140,230,160,.5);box-shadow:none}
+.daily.done .dgo{background:rgba(140,230,160,.25);color:#c8ffd4;font-size:18px;padding:6px 14px}
+/* briefing */
+.brief{width:min(560px,100%);text-align:center}
+.brief .kick{color:var(--acc2)}
+.brief h2{margin:4px 0 12px}
+.bvic{display:flex;gap:14px;align-items:center;text-align:left;padding:12px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+.bvic .story{margin:0;font-size:15px}
+.w-academie .bvic .story{font-size:18px}
+.bsub{margin:16px 0 8px;font:700 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.bsus{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.bs{display:flex;flex-direction:column;align-items:center;gap:3px;width:84px;animation:rise .5s both}
+.bs .pf{width:62px;height:62px;border-radius:50%;overflow:hidden;border:2px solid var(--c);box-shadow:0 0 14px var(--c);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 45%,#111),#0a0a14)}
+.w-arena .bs .pf{border-radius:6px}
+.bs .pf svg{width:100%;height:100%}
+.bs b{font-size:13.5px}.bs small{font-size:9.5px;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
+.bnote{color:var(--soft);font-size:13.5px;margin:14px 0}
+.brief .btn.main{min-width:220px}
+.newl{padding-left:20px;margin:0 0 14px}.newl li{margin-bottom:8px}
+@media(max-width:560px){.daily{gap:10px;padding:10px 12px}.daily .dtx b{font-size:14.5px}.daily .dgo{padding:8px 12px;font-size:13px}.bs{width:70px}.bs .pf{width:52px;height:52px}}
+.focus{display:none;width:min(100%,600px);padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4;border-left:3px solid var(--c)}
+.focus .fh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.focus .fh .pf{width:28px;height:28px;border-radius:50%;overflow:hidden;border:1.5px solid var(--c);flex:none}
+.focus .fh .pf svg{width:100%;height:100%}
+.focus .fh b{color:var(--c)}.focus .fh i{font-size:11.5px;color:var(--soft);margin-left:auto}
+.focus .mc{display:block;margin:2px 0}.focus .mc.o{color:var(--soft)}.focus .mc svg{width:1.1em;height:1.1em;vertical-align:-.2em;margin:0 2px}
+@media(max-width:900px) and (orientation:portrait){.focus:not([hidden]){display:block}}
 </style>
 </head>
 <body class="w-academie">
@@ -478,11 +551,13 @@ img.aib{object-position:50% 8%}
 <main id="hub" class="screen">
  <div class="logo">Schaduwzaak</div>
  <div class="tag">Twee werelden. Eén dader. Jij ontrafelt het.</div>
+ <div class="rank" id="hRank"></div>
+ <button class="daily" id="hDaily"></button>
  <div class="worlds">
   <button class="wcard" data-w="academie"><div class="hero" id="heroA"></div><div class="wtxt"><span class="kick">Wereld I</span><h2>Nachtraaf Academie</h2><p>Mysterieus, elegant en vol magie.</p><span class="go">Betreed de academie</span><span class="wprog" id="progA"></span></div></button>
   <button class="wcard" data-w="arena"><div class="hero" id="heroB"></div><div class="wtxt"><span class="kick">Wereld II</span><h2>Arena Zero</h2><p>Overleven. Vechten. Ontmaskeren.</p><span class="go">Stap de arena in</span><span class="wprog" id="progB"></span></div></button>
  </div>
- <div class="hubbar"><button class="hb" id="hDos">Dossiers</button><button class="hb" id="hBad">Badges <span class="pill" id="bcount">0/9</span></button><button class="hb" id="hRules">Zo speel je</button><button class="hb" id="hSnd"></button><button class="hb fsb" id="hFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Volledig scherm</button></div>
+  <div class="hubbar"><button class="hb" id="hDos">Dossiers</button><button class="hb" id="hBad">Badges <span class="pill" id="bcount">0/9</span></button><button class="hb" id="hRules">Zo speel je</button><button class="hb" id="hSnd"></button><button class="hb fsb" id="hFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Volledig scherm</button></div>
 </main>
 
 <main id="game" class="screen">
@@ -509,6 +584,7 @@ img.aib{object-position:50% 8%}
     <div class="bgrid"><span></span><div class="labs" id="colLabs"></div><div class="rlabs" id="rowLabs"></div><div class="board" id="board" aria-label="Puzzelbord"></div></div>
    </div></div>
    <div class="roster" id="tools"></div>
+   <div class="focus glass" id="focus" hidden></div>
    <div class="legend" id="legend"></div>
   </section>
   <section class="right">
@@ -545,6 +621,17 @@ img.aib{object-position:50% 8%}
 <li>Nog mooier: tik op <b>Deel</b> en kies <b>Zet op beginscherm</b>. Dan heb je een eigen icoon om de game snel te openen.</li>
 </ol>
 <button class="btn main" data-close style="min-width:180px">Begrepen</button></div></div>
+<div class="ov" id="briefov"><div class="ovc glass brief" id="briefc"></div></div>
+<div class="ov" id="newov"><div class="ovc glass" style="width:min(560px,100%)"><button class="ib x-close" data-close>✕</button><h2>Nieuw in Schaduwzaak</h2>
+<ul class="newl">
+<li><b>Zaak van de dag.</b> Elke dag één nieuwe zaak. Los hem dagen achter elkaar op en bouw een reeks op.</li>
+<li><b>Rangen.</b> Elke opgeloste zaak geeft sterren. Klim van Nieuweling naar Legende van de Schaduw.</li>
+<li><b>Slimme hints.</b> Eerst een tip wie je moet bekijken, dan waar die nog kan staan. Pas daarna wordt iemand neergezet.</li>
+<li><b>Aanwijzingen bij de hand.</b> Kies een personage en je ziet meteen alle aanwijzingen over die persoon boven het bord.</li>
+<li><b>Lang drukken</b> op een vak streept het weg, zonder van personage te wisselen.</li>
+<li><b>Ontmaskering.</b> Een spannende onthulling van de dader, en records per niveau.</li>
+</ul>
+<button class="btn main" data-close style="min-width:180px">Aan de slag</button></div></div>
 <div class="ov" id="rulov"><div class="ovc glass" style="width:min(600px,100%)"><button class="ib x-close" data-close>✕</button><h2>Zo speel je</h2>
 <ol>
 <li>In <b>elke rij</b> en <b>elke kolom</b> stond precies <b>één persoon</b>, ook het slachtoffer.</li>
@@ -555,7 +642,7 @@ img.aib{object-position:50% 8%}
 <li>"<b>Schuin naast</b>" betekent: precies één vak diagonaal.</li>
 <li>Met de aanwijzingen en deze regels kun je iedereen precies één plek geven. De <b>dader</b> is degene die in <b>dezelfde kamer</b> stond als het slachtoffer.</li>
 </ol>
-<p style="color:var(--soft)">Kies een personage onder het bord en tik op een vak. Tik nog een keer op een persoon of ✕ om die weg te halen. Tik op een aanwijzing om haar door te strepen. Elke zaak heeft precies één oplossing.</p>
+<p style="color:var(--soft)">Kies een personage onder het bord en tik op een vak. Boven het bord zie je meteen alle aanwijzingen over die persoon. Tik nog een keer op een persoon of ✕ om die weg te halen. Druk lang op een vak om het weg te strepen. Tik op een aanwijzing om haar door te strepen. Elke zaak heeft precies één oplossing.</p>
 <button class="btn main" data-close style="min-width:180px">Aan de slag</button></div></div>
 
 <script src="engine.js"></script>
@@ -584,6 +671,8 @@ const CORNER='<svg viewBox="0 0 40 40"><path d="M4 4h14M4 4v14" stroke="#d9a05e"
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffd166" stroke="#a8641a" stroke-width="1"/></svg>';
 const SNDI={on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
 const BADGES=[
+ {id:'dag',n:'Dagelijkse speurder',d:'Los een zaak van de dag op.',ic:'<rect x="3" y="5" width="18" height="16" rx="2" fill="#2a3a7a" stroke="#d9a05e"/><path d="M3 10h18" stroke="#d9a05e"/><path d="M8 3v4M16 3v4" stroke="#dfe7ff" stroke-width="2" stroke-linecap="round"/><path d="M8.5 15l2.5 2.5 4.5-5" stroke="#ffd166" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+ {id:'week',n:'Onverstoorbaar',d:'Los 7 dagen op rij de zaak van de dag op.',ic:'<path d="M12 2c4 4 6 8 3.5 13-1.4 2.8-5.6 2.8-7 0C6.5 11 8.5 8 10 6c0 2.6 1 4 2.2 4C12.2 6.4 10.8 4.6 12 2z" fill="#ff7a3a" stroke="#7a1a0a"/><path d="M12 11c1.6 1.8 2 3.4 1 4.6-.8.8-2.2.7-2.6-.4-.4-1.4.6-2.4 1.6-4.2z" fill="#ffd166"/><text x="12" y="23" font-size="6" text-anchor="middle" fill="#fff" font-weight="800">7</text>'},
  {id:'eerste',n:'Eerste zaak',d:'Los je eerste zaak op.',ic:'<path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffd166" stroke="#a8641a"/>'},
  {id:'helder',n:'Helder brein',d:'Los een zaak op zonder hints.',ic:'<path d="M12 2l7 7-7 13-7-13z" fill="#b388ff" stroke="#5a2ab0"/><path d="M5 9h14M12 2l-3 7 3 13 3-13z" fill="none" stroke="#e8dcff" stroke-width=".8"/>'},
  {id:'snel',n:'Bliksemsnel',d:'Los een zaak op binnen 3 minuten.',ic:'<path d="M13 2L4 14h7l-2 8 9-12h-7z" fill="#9be7ff" stroke="#2a7aa0"/>'},
@@ -618,9 +707,22 @@ const TH={
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='schaduwzaak.v1';
-let S={world:'academie',level:'makkelijk',help:true,stats:{},game:null,screen:'hub',sound:true,badges:{},solved:0,worlds:{},hardClean:0,culprit:{}};
+let S={world:'academie',level:'makkelijk',help:true,stats:{},game:null,screen:'hub',sound:true,badges:{},solved:0,worlds:{},hardClean:0,culprit:{},best:{},daily:{},xp:null};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(S.xp==null)S.xp=(S.solved||0)*2;S.best=S.best||{};S.daily=S.daily||{};
+const buzz=p=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
+const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const dayOff=(d,k)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+k);return ymd(x)};
+function dailyInfo(){const d=today();let h=2166136261;for(const ch of d+'|schaduw'){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+ return {d,w:(new Date(d+'T12:00:00').getDate()%2)?'arena':'academie',seed:(h%999999999)+1}}
+const streakNow=()=>{const dl=S.daily||{};return (dl.last===today()||dl.last===dayOff(today(),-1))?(dl.streak||0):0};
+const RANKS=[[0,'Nieuweling'],[6,'Speurneus'],[15,'Rechercheur'],[30,'Inspecteur'],[50,'Hoofdinspecteur'],[80,'Meesterdetective'],[120,'Legende van de Schaduw']];
+function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[0])i=k});const nx=RANKS[i+1];
+ return {i,name:RANKS[i][1],next:nx?nx[1]:null,need:nx?nx[0]-xp:0,pct:nx?Math.round((xp-RANKS[i][0])/(nx[0]-RANKS[i][0])*100):100}}
+const starsOf=gm=>{const sc=(gm.hints||0)+(gm.tips||0)*.5;return sc===0?3:sc<=1?2:1};
+const FLAME='<svg viewBox="0 0 24 24"><path d="M12 2c4 4 6 8 3.5 13-1.4 2.8-5.6 2.8-7 0C6.5 11 8.5 8 10 6c0 2.6 1 4 2.2 4C12.2 6.4 10.8 4.6 12 2z" fill="#ff7a3a"/><path d="M12 11c1.6 1.8 2 3.4 1 4.6-.8.8-2.2.7-2.6-.4-.4-1.4.6-2.4 1.6-4.2z" fill="#ffd166"/></svg>';
 let tool=0,G=null,UNDO=[],lastPlaced=-1,dossW='academie';
 
 const POOL=['Raven','Lillith','Kaida','Nyra','Luna','Elian','Kaden','Devi'];
@@ -668,7 +770,18 @@ function clueHTML(cl,nm){const t=TH[S.world];const B=n=>`<b style="--c2:${colOf(
 function newGame(seed){UNDO=[];lastPlaced=-1;
  const t=TH[S.world];const sd=seed||Math.floor(Math.random()*1e9)+1;
  const g=ENG.generate(S.level,t,sd);if(!g){return newGame()}
- S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,t0:Date.now(),el:0,solved:false,acc:null};G=g;tool=0;save()}
+ S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,tips:0,t0:Date.now(),el:0,solved:false,acc:null,brief:true,pausedAt:Date.now()};G=g;tool=0;HL=[];save()}
+let HL=[],LP=0;
+function showBrief(){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];
+ $('briefc').innerHTML=`<span class="kick">${gm.daily?'Zaak van de dag · ':''}Zaak #${G.seed} · ${esc(S.level)} · ${N}×${N}</span>
+ <h2>${S.world==='arena'?'Nieuwe opdracht':'Een nieuw mysterie'}</h2>
+ <div class="bvic"><div class="vic">${face(t.victim)}</div><p class="story">${CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()))}</p></div>
+ <div class="bsub">${S.world==='arena'?'De spelers':'De verdachten'}</div>
+ <div class="bsus">${nm.slice(0,N-1).map((n,k)=>`<div class="bs" style="--c:${colOf(n)};animation-delay:${.25+k*.12}s"><span class="pf">${face(n)}</span><b>${esc(n)}</b><small>${esc(CHARS[n].role.replace('De ',''))}</small></div>`).join('')}</div>
+ <p class="bnote">Eén van hen stond als enige bij ${esc(t.victim)} in de kamer. Zet iedereen op de goede plek en ontmasker de dader.</p>
+ <button class="btn main" id="bStart">${S.world==='arena'?'Start de missie':'Start het onderzoek'}</button>`;
+ $('briefov').classList.add('on');$('bStart').onclick=startCase}
+function startCase(){const gm=S.game;$('briefov').classList.remove('on');if(!gm||!gm.brief)return;gm.brief=false;if(gm.pausedAt){gm.t0+=Date.now()-gm.pausedAt;gm.pausedAt=0}save();SND.play('whoosh');render()}
 function ensure(){if(!S.game||S.game.g.v!==4||S.game.g.level!==S.level||S.game.world!==S.world)newGame();G=S.game.g}
 
 // schermen
@@ -680,7 +793,11 @@ function renderHub(){sprite('academie');sprite('arena');
  $('heroA').innerHTML=bust('Raven','academie');$('heroB').innerHTML=bust('Kaida','arena');
  const w=S.worlds||{};$('progA').textContent=w.academie?`${w.academie} ${w.academie===1?'zaak':'zaken'} opgelost`:'Nog geen zaken opgelost';
  $('progB').textContent=w.arena?`${w.arena} ${w.arena===1?'zaak':'zaken'} opgelost`:'Nog geen zaken opgelost';
- $('bcount').textContent=`${Object.keys(S.badges||{}).length}/${BADGES.length}`;$('hSnd').innerHTML=(S.sound?'Geluid aan':'Geluid uit');}
+ $('bcount').textContent=`${Object.keys(S.badges||{}).length}/${BADGES.length}`;
+ const rk=rankOf(S.xp);$('hRank').innerHTML=`<div class="rt"><b>${esc(rk.name)}</b><span>${S.xp} ★${rk.next?` · nog ${rk.need} tot ${esc(rk.next)}`:''}</span></div><div class="bar"><i style="width:${rk.pct}%"></i></div>`;
+ const D=dailyInfo(),done=S.daily.last===D.d,sk=streakNow();
+ $('hDaily').className='daily'+(done?' done':'')+' dw-'+D.w;
+ $('hDaily').innerHTML=`<span class="dic">${FLAME}${sk?`<i>${sk}</i>`:''}</span><span class="dtx"><span class="kick">Zaak van de dag</span><b>${done?'Opgelost! Morgen weer een nieuwe.':(D.w==='arena'?'Arena Zero':'Nachtraaf Academie')+' · gemiddeld'}</b><small>${sk?`${sk} ${sk===1?'dag':'dagen'} op rij${done?'':'. Hou je reeks vast!'}`:'Elke dag één nieuwe zaak. Bouw een reeks op!'}</small></span><span class="dgo">${done?'✓':'Speel'}</span>`;$('hSnd').innerHTML=(S.sound?'Geluid aan':'Geluid uit');}
 
 function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 setInterval(()=>{if(S.screen!=='game'||!S.game)return;const gm=S.game;$('timer').textContent=fmt(gm.solved?gm.el:(gm.pausedAt||Date.now())-gm.t0)},1000);
@@ -723,9 +840,11 @@ function firstP(cl,nm){const t=TH[S.world];const B=n=>`<b style="color:${colOf(n
  case'left':return `Ik stond ergens links van ${Q}.`;case'above':return `Ik stond ergens boven ${Q}.`;
  case'same':return `${Q} en ik waren in dezelfde kamer.`;case'diag':return `Ik stond schuin naast ${Q}.`}}
 let SPK=null;
-function say(n,html,cls){SPK={n,html,cls,t:Date.now()};if(G)renderHero(names())}
+function say(n,html,cls,d){SPK={n,html,cls,t:Date.now(),d:d||6000};if(G)renderHero(names());if(d)setTimeout(()=>{if(G&&S.screen==='game')renderHero(names())},d+60)}
+function myClues(p,nm){const N=G.N;const own=G.clues.filter(c=>c.p===p).map(c=>p===N-1?`<span class="mc">${clueHTML(c,nm)}</span>`:`<span class="mc">"${firstP(c,nm)}"</span>`);
+ const oth=G.clues.filter(c=>c.q===p).map(c=>`<span class="mc o">${clueHTML(c,nm)}</span>`);return own.concat(oth).join('')}
 
-function renderHero(nm){const W=S.world;const fresh=SPK&&Date.now()-SPK.t<6000;
+function renderHero(nm){const W=S.world;const fresh=SPK&&Date.now()-SPK.t<(SPK.d||6000);
  let n=fresh?SPK.n:((typeof tool==='number')?nm[tool]:GUIDE[W]);const v=n===TH[W].victim;if(v&&!fresh)n=GUIDE[W];
  const c=CHARS[n]||{col:'#ff3355',role:'Slachtoffer',quote:''};
  const hz=$('hero2');hz.style.setProperty('--hc',c.col);
@@ -734,7 +853,9 @@ function renderHero(nm){const W=S.world;const fresh=SPK&&Date.now()-SPK.t<6000;
  const b=$('bubble');b.classList.remove('bad','good');
  if(fresh){$('btext').innerHTML=SPK.html;if(SPK.cls)b.classList.add(SPK.cls);b.classList.remove('talk');void b.offsetWidth;b.classList.add('talk')}
  else if($('msg').textContent){$('btext').innerHTML=$('msg').innerHTML}
- else $('btext').innerHTML=(typeof tool==='number'&&!v&&CHARS[n])?`"${esc(c.quote)}" <span class="hint2">Tik op een vak om ${esc(n)} neer te zetten.</span>`:esc(TIPS[W][tipI%TIPS[W].length])}
+ else if(typeof tool==='number'){const mc=myClues(tool,nm);const tn=nm[tool];
+  $('btext').innerHTML=(tool===G.N-1?`<span class="hint2">Sporenonderzoek rond ${esc(tn)}:</span>`:'')+(mc||`<span class="mc">${tool===G.N-1?'Geen sporen.':'"Over mij weet je niets. Gebruik de regels!"'}</span>`)+`<span class="hint2 tap">Tik op een vak om ${esc(tn.split(' ').pop())} neer te zetten.</span>`}
+ else $('btext').innerHTML=esc(TIPS[W][tipI%TIPS[W].length])}
 function renderProg(nm){const gm=S.game,N=G.N,pl=gm.place.filter(i=>i>=0).length,nd=Object.values(gm.done).filter(Boolean).length;
  $('prog').innerHTML=`<div class="prow"><span>Voortgang</span><b>${pl} / ${N}</b></div><div class="bar"><i style="width:${pl/N*100}%"></i></div><div class="prow"><span>Aanwijzingen afgestreept</span><span>${nd} / ${G.clues.length}</span></div>`}
 function render(){
@@ -746,7 +867,7 @@ function render(){
  const N=G.N,gm=S.game,nm=names();
  $('story').innerHTML=CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()));
  $('vic').innerHTML=face(t.victim);
- $('caseno').innerHTML=`<span>Zaak #${G.seed}</span><span>${S.level} · ${N}×${N}</span>`;
+ const bst=(S.best||{})[S.world+'|'+S.level];$('caseno').innerHTML=`<span>${gm.daily?'Zaak van de dag':'Zaak #'+G.seed}</span><span>${S.level} · ${N}×${N}${bst?` · record ${fmt(bst)}`:''}</span>`;
  $('board').style.gridTemplateColumns=`repeat(${N},1fr)`;$('rowLabs').style.gridTemplateRows=`repeat(${N},1fr)`;
  $('rowLabs').innerHTML=[...Array(N)].map((_,r)=>`<span>${r+1}</span>`).join('');
  $('colLabs').style.gridTemplateColumns=`repeat(${N},1fr)`;$('colLabs').innerHTML=[...'ABCDEF'].slice(0,N).map(c=>`<span>${c}</span>`).join('');
@@ -757,7 +878,7 @@ function render(){
   const bd=(j,side)=>j<0||G.room[j]!==k?`border-${side}:3px solid var(--border)`:`border-${side}:.5px solid rgba(0,0,0,.25)`;
   const st=[bd(r>0?i-N:-1,'top'),bd(c>0?i-1:-1,'left'),bd(r<N-1?i+N:-1,'bottom'),bd(c<N-1?i+1:-1,'right')].join(';');
   const who=gm.place.indexOf(i);const dim=S.help&&who<0&&(occR[r]||occC[c]);
-  h+=`<div class="cell${G.block[i]?' blk':''}${dim?' dim':''}" data-i="${i}" style="background:${t.colors[k]}${ART['board_'+W]?'b0':''};${t.tex?`background-image:url(art/tex/${t.tex[k]}.webp);`:''}${st}" role="button" aria-label="Vak ${'ABCDEF'[c]}${r+1}, ${esc(t.rooms[k])}${who>=0?', '+esc(nm[who]):''}">
+  h+=`<div class="cell${G.block[i]?' blk':''}${dim?' dim':''}${HL.includes(i)?' cand':''}" data-i="${i}" style="background:${t.colors[k]}${ART['board_'+W]?'b0':''};${t.tex?`background-image:url(art/tex/${t.tex[k]}.webp);`:''}${st}" role="button" aria-label="Vak ${'ABCDEF'[c]}${r+1}, ${esc(t.rooms[k])}${who>=0?', '+esc(nm[who]):''}">
   ${first[k]===i?`<span class="rl">${esc(t.rooms[k])}</span>`:''}
   ${G.feat[i]?`<svg class="ic" viewBox="0 0 24 24">${ICON[G.feat[i]]}</svg>`:''}
   ${gm.x[i]&&who<0?'<svg class="x" viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>':''}
@@ -765,6 +886,8 @@ function render(){
  $('board').innerHTML=h;lastPlaced=-1;
  $('tools').innerHTML=nm.map((n,p)=>{const v=p===N-1;return `<button class="sus${tool===p?' on':''}${gm.place[p]>=0?' placed':''}${v?' vt':''}" data-t="${p}" style="--c:${colOf(n)}"><span class="pf">${bust(n,S.world,'34 40 132 158')}</span><b>${esc(v?n.split(' ').pop():n)}</b><small>${v?'slachtoffer':esc(CHARS[n].role.replace('De ',''))}</small></button>`}).join('')
   +`<button class="sus${tool==='x'?' on':''}" data-t="x" style="--c:#8a90a8"><span class="pf" style="display:grid;place-items:center;font:800 24px Inter">✕</span><b>Streep</b><small>vak weg</small></button>`;
+ const fz=$('focus');if(typeof tool==='number'&&!gm.solved){const n=nm[tool];fz.hidden=false;fz.style.setProperty('--c',colOf(n));
+  fz.innerHTML=`<div class="fh"><span class="pf">${face(n)}</span><b>${esc(tool===N-1?'Sporen rond '+n:n)}</b>${gm.place[tool]>=0?'<i>staat op het bord</i>':''}</div>${myClues(tool,nm)||`<span class="mc">${tool===N-1?'Geen sporen.':'Geen eigen aanwijzingen. Gebruik de regels!'}</span>`}`}else fz.hidden=true;
  const used=new Set(G.feat.filter(Boolean));
  $('legend').innerHTML=[...used].map(f=>`<span><svg viewBox="0 0 24 24">${ICON[f]}</svg>${esc(t.feats[f].n)}${t.feats[f].block?' (geblokkeerd)':''}</span>`).join('');
  const byP=[...G.clues].map((c,i)=>({c,i})).sort((a,b)=>a.c.p-b.c.p);
@@ -777,26 +900,30 @@ function render(){
  $('timer').textContent=fmt(gm.solved?gm.el:(gm.pausedAt||Date.now())-gm.t0);
  $('ring').innerHTML=RING[W];document.querySelectorAll('#wsw button').forEach(b=>b.classList.toggle('on',b.dataset.ws===W));
  renderHero(nm);renderProg(nm);
- bind()}
+ bind();if(gm.brief&&!$('briefov').classList.contains('on'))showBrief()}
 
 function bind(){
  const gm=S.game;
- document.querySelectorAll('.cell').forEach(el=>el.onclick=()=>{if(gm.solved)return;const i=+el.dataset.i;if(G.block[i]){SND.play('bad');return}
+ document.querySelectorAll('.cell').forEach(el=>{let lt=0;const cancel=()=>{clearTimeout(lt)};
+  el.onpointerdown=()=>{if(gm.solved)return;const i=+el.dataset.i;clearTimeout(lt);lt=setTimeout(()=>{if(G.block[i]||gm.place.indexOf(i)>=0)return;LP=Date.now();
+   UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc}));if(gm.x[i])delete gm.x[i];else gm.x[i]=true;buzz(15);SND.play('tick');HL=[];save();render()},430)};
+  el.onpointerup=cancel;el.onpointerleave=cancel;el.onpointercancel=cancel;el.oncontextmenu=e=>e.preventDefault()});
+ document.querySelectorAll('.cell').forEach(el=>el.onclick=()=>{if(gm.solved||Date.now()-LP<800)return;const i=+el.dataset.i;if(G.block[i]){SND.play('bad');buzz(25);return}HL=[];
   const who=gm.place.indexOf(i);
   UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc}));if(UNDO.length>80)UNDO.shift();
   if(who>=0){gm.place[who]=-1;tool=who;SND.play('remove')}
   else if(gm.x[i]){delete gm.x[i];SND.play('tick')}
   else if(tool==='x'){gm.x[i]=true;SND.play('tick')}
-  else{const p=tool;gm.place[p]=i;lastPlaced=i;SND.play('place');const rc=el.getBoundingClientRect();FX.boom(rc.left+rc.width/2,rc.top+rc.height/2,14);
+  else{const p=tool;gm.place[p]=i;lastPlaced=i;SND.play('place');buzz(12);const rc=el.getBoundingClientRect();FX.boom(rc.left+rc.width/2,rc.top+rc.height/2,14);
    const nm=names();const badC=S.live&&G.clues.find(cl=>(cl.p===p||cl.q===p)&&clueState(cl,gm.place)==='bad');
    const nxt=gm.place.findIndex(v=>v<0);if(nxt>=0)tool=nxt;msg('');
    if(badC){const who=nm[badC.p];if(CHARS[who])say(who,`${esc(pickL(LINES[who].bad))} <span class="hint2">"${firstP(badC,nm).replace(/<[^>]+>/g,'')}"</span>`,'bad');else say(GUIDE[S.world],`De sporen rond ${esc(who)} kloppen zo niet.`,'bad');SND.play('bad')}
-   else if(p<G.N-1)say(nm[p],esc(pickL(LINES[nm[p]].place)));
+   else if(p<G.N-1)say(nm[p],`"${esc(pickL(LINES[nm[p]].place))}"`,'',1800);
    save();render();return}
   msg('');save();render()});
- document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=b.dataset.t==='x'?'x':+b.dataset.t;const nm=names();if(typeof tool==='number'&&CHARS[nm[tool]])say(nm[tool],esc(pickL(LINES[nm[tool]].pick)));else SPK=null;SND.play('tick');render()});
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=b.dataset.t==='x'?'x':+b.dataset.t;SPK=null;msg('');SND.play('tick');render()});
  document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(gm.solved)return;const p=+b.dataset.cp;tool=p;const nm=names();
-  const cl=G.clues.filter(c=>c.p===p);if(CHARS[nm[p]])say(nm[p],`${esc(pickL(LINES[nm[p]].pick))} <span class="hint2">${cl.length} ${cl.length===1?'aanwijzing':'aanwijzingen'} van mij.</span>`);SND.play('tick');render()});
+  SPK=null;msg('');SND.play('tick');render()});
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{gm.done[b.dataset.c]=!gm.done[b.dataset.c];SND.play('tick');save();render()});
  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{gm.acc=+b.dataset.a;SND.play('tick');save();render();msg('Goed gekozen? Druk op Controleer om je beschuldiging te bevestigen.')});
 }
@@ -806,48 +933,66 @@ $('check').onclick=()=>{const gm=S.game;if(gm.solved){showWin(false);return}cons
  const placed=gm.place.filter(i=>i>=0).length;
  if(placed<N){msg(`Er staan nog maar ${placed} van de ${N} personen op het bord. Zet eerst iedereen neer.`,'bad');SND.play('bad');return}
  const wrongP=gm.place.map((i,p)=>i!==G.pos[p]?i:-1).filter(i=>i>=0);
- if(wrongP.length){msg(`Nog niet. ${wrongP.length===1?'Eén persoon staat':wrongP.length+' personen staan'} niet op de goede plek. Lees de aanwijzingen nog eens.`,'bad');SND.play('bad');return}
+ if(wrongP.length){buzz([30,50,30]);msg(`Nog niet. ${wrongP.length===1?'Eén persoon staat':wrongP.length+' personen staan'} niet op de goede plek. Lees de aanwijzingen nog eens.`,'bad');SND.play('bad');return}
  if(gm.acc==null){msg('Alle posities kloppen! Kies nu wie de dader is.','good');SND.play('place');return}
  const nm=names();
- if(gm.acc!==G.murderer){msg(`De posities kloppen, maar ${esc(nm[gm.acc])} stond niet als enige bij het slachtoffer. Kijk naar de kamer van ${esc(nm[N-1])}.`,'bad');SND.play('bad');return}
+ if(gm.acc!==G.murderer){buzz([30,50,30]);msg(`De posities kloppen, maar ${esc(nm[gm.acc])} stond niet als enige bij het slachtoffer. Kijk naar de kamer van ${esc(nm[N-1])}.`,'bad');SND.play('bad');return}
  gm.solved=true;gm.el=Date.now()-gm.t0;
  S.stats[S.level]=(S.stats[S.level]||0)+1;S.solved=(S.solved||0)+1;S.worlds=S.worlds||{};S.worlds[S.world]=(S.worlds[S.world]||0)+1;
  S.culprit=S.culprit||{};S.culprit[nm[G.murderer]]=(S.culprit[nm[G.murderer]]||0)+1;
- if(S.level==='moeilijk'&&gm.hints===0)S.hardClean=(S.hardClean||0)+1;
+ const clean=gm.hints===0&&!gm.tips;if(S.level==='moeilijk'&&clean)S.hardClean=(S.hardClean||0)+1;
+ const bk=S.world+'|'+S.level;gm.rec=!!S.best[bk]&&gm.el<S.best[bk];if(!S.best[bk]||gm.el<S.best[bk])S.best[bk]=gm.el;
+ const r0=rankOf(S.xp).i;gm.xpg=starsOf(gm);S.xp+=gm.xpg;gm.rankUp=rankOf(S.xp).i>r0;
  const earn=[];const give=id=>{S.badges=S.badges||{};if(!S.badges[id]){S.badges[id]=Date.now();earn.push(id)}};
- give('eerste');if(gm.hints===0)give('helder');if(gm.el<180000&&gm.hints<=1)give('snel');if(S.level==='gemiddeld')give('gem');if(S.level==='moeilijk')give('moeilijk');
+ give('eerste');if(clean)give('helder');
+ if(gm.daily){const dl=S.daily;if(dl.last!==gm.daily){dl.streak=dl.last===dayOff(gm.daily,-1)?(dl.streak||0)+1:1;dl.last=gm.daily;dl.best=Math.max(dl.best||0,dl.streak);gm.dstreak=dl.streak;give('dag');if(dl.streak>=7)give('week')}}if(gm.el<180000&&gm.hints<=1)give('snel');if(S.level==='gemiddeld')give('gem');if(S.level==='moeilijk')give('moeilijk');
  if(S.worlds.academie&&S.worlds.arena)give('werelden');if(S.solved>=5)give('vijf');if(S.solved>=10)give('tien');if((S.hardClean||0)>=3)give('onfeilbaar');
  gm.earn=earn;save();render();msg('');showWin(true)};
 
 function showWin(fresh){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];const m=nm[G.murderer],c=CHARS[m];
- const stars=gm.hints===0?3:gm.hints<=1?2:1;
- $('winc').innerHTML=`<div class="wbox"><div class="wpf" style="--c:${c.col}">${bust(m)}<span class="stamp">Dader</span></div>
+ const stars=starsOf(gm);const rk=rankOf(S.xp);
+ $('winc').innerHTML=`<div class="wbox${fresh?' reveal':''}"><div class="wpf" style="--c:${c.col}">${bust(m)}<span class="qm">?</span><span class="stamp">Dader</span></div>
  <div class="wt"><span class="kick">Zaak #${G.seed} · ${S.level}</span><h2>${CASE().win}</h2>
  <p><b style="color:${c.col}">${esc(m)}</b>, ${esc(c.role.toLowerCase())}, was de enige die met ${esc(nm[N-1])} in de kamer <b>${esc(t.rooms[G.room[G.pos[N-1]]])}</b> stond.</p>
  <p style="font:italic 500 18px 'Cormorant Garamond',serif;color:var(--soft);margin:4px 0">"${esc(c.quote)}"</p>
  <div class="stars">${[0,1,2].map(i=>STAR).join('')}</div>
- <div class="wstats"><span>Tijd <b>${fmt(gm.el)}</b></span><span>Hints <b>${gm.hints}</b></span><span>Totaal opgelost <b>${S.solved}</b></span></div>
+ <div class="wstats"><span>Tijd <b>${fmt(gm.el)}</b>${gm.rec?' <i class="rec">Nieuw record!</i>':''}</span><span>Hints <b>${gm.hints}</b>${gm.tips?` · tips <b>${gm.tips}</b>`:''}</span><span>Totaal opgelost <b>${S.solved}</b></span></div>
+ ${gm.dstreak?`<div class="dline">${FLAME}<span>Zaak van de dag opgelost! <b>${gm.dstreak} ${gm.dstreak===1?'dag':'dagen'} op rij</b></span></div>`:''}
+ <div class="xpline"><div class="xpt"><span>${gm.xpg?`<b>+${gm.xpg} ★</b> · `:''}${esc(rk.name)}</span><span>${rk.next?`nog ${rk.need} ★ tot ${esc(rk.next)}`:'Hoogste rang!'}</span></div><div class="bar"><i style="width:${rk.pct}%"></i></div></div>
+ ${gm.rankUp&&fresh?`<div class="newb"><span class="nb rk">Nieuwe rang: ${esc(rk.name)}</span></div>`:''}
  ${(gm.earn||[]).length?`<div class="newb">${gm.earn.map(id=>{const b=BADGES.find(x=>x.id===id);return `<span class="nb"><svg viewBox="0 0 24 24">${b.ic}</svg>Nieuw: ${esc(b.n)}</span>`}).join('')}</div>`:''}
  <div class="wact"><button class="btn main" id="wNext">Volgende zaak</button><button class="btn alt" id="wBoard">Bekijk het bord</button></div></div></div>`;
  $('winov').classList.add('on');
- const st=$('winc').querySelectorAll('.stars svg');st.forEach((s,i)=>setTimeout(()=>{if(i<stars){s.classList.add('got');SND.play('tick')}},700+i*280));
- if(fresh){SND.play('win');const b=()=>{FX.boom(innerWidth*.5,innerHeight*.4,90,'big')};b();setTimeout(b,350);setTimeout(()=>FX.boom(innerWidth*.25,innerHeight*.5,50,'big'),700);setTimeout(()=>FX.boom(innerWidth*.75,innerHeight*.5,50,'big'),900)}
+ const D0=fresh?1650:0;const st=$('winc').querySelectorAll('.stars svg');st.forEach((s,i)=>setTimeout(()=>{if(i<stars){s.classList.add('got');SND.play('tick')}},D0+700+i*280));
+ if(fresh){SND.play('whoosh');setTimeout(()=>{SND.play('win');buzz([40,40,90]);const b=()=>{FX.boom(innerWidth*.5,innerHeight*.4,90,'big')};b();setTimeout(b,350);setTimeout(()=>FX.boom(innerWidth*.25,innerHeight*.5,50,'big'),700);setTimeout(()=>FX.boom(innerWidth*.75,innerHeight*.5,50,'big'),900)},D0)}
  $('wNext').onclick=()=>{$('winov').classList.remove('on');newGame();render();msg('Nieuwe zaak! Kies een personage en tik op een vak.');SND.play('whoosh')};
  $('wBoard').onclick=()=>$('winov').classList.remove('on')}
 
-$('hint').onclick=()=>{const gm=S.game;if(gm.solved)return;
- const p=gm.place.findIndex((i,p)=>i!==G.pos[p]);if(p<0){msg('Alle posities kloppen al. Kies de dader!','good');return}
- const nm=names();UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc}));
- gm.hints++;const old=gm.place.indexOf(G.pos[p]);if(old>=0)gm.place[old]=-1;gm.place[p]=G.pos[p];delete gm.x[G.pos[p]];lastPlaced=G.pos[p];save();render();SND.play('place');
- const el=document.querySelector(`.cell[data-i="${G.pos[p]}"]`);if(el){el.classList.add('hint');const rc=el.getBoundingClientRect();FX.boom(rc.left+rc.width/2,rc.top+rc.height/2,24)}
- msg(`Hint: ${esc(nm[p])} staat nu op de goede plek.${old>=0&&old!==p?` ${esc(nm[old])} is daarvoor van dat vak gehaald.`:''}`,'good')};
-$('undo').onclick=()=>{const gm=S.game;if(gm.solved)return;const u=UNDO.pop();if(!u){msg('Er is niets om terug te zetten.');return}const o=JSON.parse(u);gm.place=o.p;gm.x=o.x;gm.acc=o.a;SND.play('remove');save();render()};
+function showBoard(){const b=$('board').getBoundingClientRect();if(b.top<0||b.bottom>innerHeight-120)$('board').scrollIntoView({block:'center',behavior:'smooth'})}
+$('hint').onclick=()=>{const gm=S.game;if(gm.solved||gm.brief)return;const nm=names();const snap=()=>UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc}));
+ const B=n=>`<b style="color:${colOf(n)}">${esc(n)}</b>`;
+ const wrong=gm.place.map((i,p)=>i>=0&&i!==G.pos[p]?p:-1).filter(p=>p>=0);
+ if(wrong.length){snap();gm.tips=(gm.tips||0)+1;wrong.forEach(p=>gm.place[p]=-1);tool=wrong[0];gm.hs=null;HL=[];save();render();SND.play('remove');buzz(20);
+  msg(`Tip: ${wrong.map(p=>B(nm[p])).join(' en ')} ${wrong.length===1?'stond':'stonden'} nog niet goed. Ik heb ${wrong.length===1?'die':'ze'} van het bord gehaald. <span class="hint2">Met Terug zet je ${wrong.length===1?'die':'ze'} terug.</span>`,'good');return}
+ const e=ENG.explain(G,G.clues,gm.place.slice());
+ if(!e){msg('Alle posities kloppen al. Kies de dader!','good');return}
+ const lvl=gm.hs&&gm.hs.p===e.p?gm.hs.l+1:1;gm.hs={p:e.p,l:lvl};const n=nm[e.p];tool=e.p;SND.play('tick');
+ if(lvl===1){gm.tips=(gm.tips||0)+1;HL=[];save();render();
+  msg(`Tip 1: kijk eens goed naar ${B(n)}. Met de aanwijzingen en wat al op het bord staat, kun je die plek vinden. <span class="hint2">Druk nog eens op Hint voor meer hulp.</span>`,'good');return}
+ if(lvl===2){gm.tips=(gm.tips||0)+1;HL=e.cand.slice();save();render();showBoard();
+  msg(e.cand.length===1?`Tip 2: voor ${B(n)} is nog maar één vak over. Zie je welk vak oplicht?`:`Tip 2: ${B(n)} kan alleen nog op een van de <b>${e.cand.length}</b> oplichtende vakken staan. Welke vallen af door de aanwijzingen? <span class="hint2">Nog een keer Hint zet ${esc(n.split(' ').pop())} neer.</span>`,'good');return}
+ snap();gm.hints++;gm.hs=null;HL=[];const old=gm.place.indexOf(e.cell);if(old>=0)gm.place[old]=-1;gm.place[e.p]=e.cell;delete gm.x[e.cell];lastPlaced=e.cell;
+ const nxt=gm.place.findIndex(v=>v<0);tool=nxt>=0?nxt:e.p;save();render();showBoard();SND.play('place');buzz(12);
+ const el=document.querySelector(`.cell[data-i="${e.cell}"]`);if(el){el.classList.add('hint');const rc=el.getBoundingClientRect();FX.boom(rc.left+rc.width/2,rc.top+rc.height/2,24)}
+ msg(`Hint: ${B(n)} staat nu op de goede plek.`,'good')};
+$('undo').onclick=()=>{const gm=S.game;if(gm.solved)return;HL=[];const u=UNDO.pop();if(!u){msg('Er is niets om terug te zetten.');return}const o=JSON.parse(u);gm.place=o.p;gm.x=o.x;gm.acc=o.a;SND.play('remove');save();render()};
 $('clear').onclick=()=>{const gm=S.game;if(gm.solved)return;UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc}));gm.place.fill(-1);gm.x={};gm.acc=null;tool=0;save();render();msg('Het bord is leeg. Met Terug zet je alles weer terug.')};
 $('new').onclick=()=>{newGame();render();msg('Nieuwe zaak! Kies een personage en tik op een vak.');SND.play('whoosh')};
 $('help').onchange=e=>{S.help=e.target.checked;save();render()};
 $('live').onchange=e=>{S.live=e.target.checked;save();render()};
 document.querySelectorAll('#level button').forEach(b=>b.onclick=()=>{if(S.level===b.dataset.l)return;S.level=b.dataset.l;newGame();render();msg('');SND.play('whoosh')});
 document.querySelectorAll('.wcard').forEach(b=>b.onclick=()=>enter(b.dataset.w));
+$('hDaily').onclick=()=>{const D=dailyInfo();S.world=D.w;S.level='gemiddeld';if(!(S.game&&S.game.daily===D.d)){newGame(D.seed);S.game.daily=D.d;save()}enter(D.w)};
 $('back').onclick=toHub;
 document.querySelectorAll('#wsw button').forEach(b=>b.onclick=()=>{if(b.dataset.ws!==S.world){heroShown='';enter(b.dataset.ws);msg('')}});
 function pauseOn(){const gm=S.game;if(gm.solved||gm.pausedAt)return;gm.pausedAt=Date.now();save();document.body.classList.add('paused');$('pauseov').classList.add('on')}
@@ -858,7 +1003,7 @@ $('rotx').onclick=()=>{S.rotOff=1;save();rotTip()};addEventListener('resize',rot
 const sndT=()=>{S.sound=!S.sound;save();if(S.screen==='game')render();else renderHub();SND.play('tick')};$('snd').onclick=sndT;$('hSnd').onclick=sndT;
 // overlays
 function openOv(id){$(id).classList.add('on')}
-document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]')){o.classList.remove('on');if(o.id==='rulov'){S.seenRules=1;save()}}}));
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]')){o.classList.remove('on');if(o.id==='rulov'){S.seenRules=1;save()}if(o.id==='briefov')startCase()}}));
 function renderDos(){document.querySelectorAll('#dsw button').forEach(b=>b.classList.toggle('on',b.dataset.dw===dossW));sprite(dossW);
  $('dgrid').innerHTML=POOL.map(n=>{const c=CHARS[n];return `<div class="dc" style="--c:${c.col}"><div class="art">${bust(n,dossW,'0 20 200 200')}</div><div class="tx"><h4>${esc(n)}</h4><div class="rl2">${esc(c.role)}</div><p>${esc(c.trait)}</p><q>${esc(c.quote)}</q><div class="cnt">${(S.culprit||{})[n]?`${S.culprit[n]}× ontmaskerd als dader`:'Nog nooit ontmaskerd'}</div></div></div>`}).join('')}
 document.querySelectorAll('#dsw button').forEach(b=>b.onclick=()=>{dossW=b.dataset.dw;renderDos()});
@@ -888,9 +1033,9 @@ FX.init($('fx'));
 const reduce=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:true;
 if(!reduce){FX.start();requestAnimationFrame(par)}
 window.claude?.hot?.snapshot?.(()=>S);
-function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0}
+function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt&&!S.game.brief){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0}
  if(S.screen==='game'){sprite(S.world);ensure();document.body.classList.add('in');FX.setWorld(S.world);render()}else{FX.setWorld('hub');renderHub()}
- if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules)openOv('rulov')}
+ if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=2;save()}else if(S.newV!==2){S.newV=2;save();openOv('newov')}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
