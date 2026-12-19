@@ -59,6 +59,28 @@ function deduce(P,clues,target){
  }
  if(!D.every(d=>d.length===1))return false;
  return !target||D.every((d,p)=>d[0]===target[p])}
+
+// Volgende logische stap voor een hint: wie krijgt als eerste een vaste plek, gegeven wat (goed) op het bord staat.
+function explain(P,clues,fixed){
+ const N=P.N,np=N,V=np-1;const D=[];const R_=i=>Math.floor(i/N),C_=i=>i%N;
+ for(let p=0;p<np;p++){if(fixed[p]>=0){D[p]=[fixed[p]];continue}D[p]=[];for(let i=0;i<N*N;i++){if(P.block[i])continue;if(clues.every(cl=>cl.p!==p||!UN.includes(cl.t)||unaryOk(cl,i,P)))D[p].push(i)}}
+ // eenvoudig: wat valt direct af door geplaatste personen
+ const simple=D.map((d,p)=>fixed[p]>=0?d:d.filter(i=>fixed.every((f,q)=>f<0||q===p||(R_(f)!==R_(i)&&C_(f)!==C_(i)&&!(p!==V&&q!==V&&P.room[f]===P.room[i])))));
+ const at=D.map((d,p)=>fixed[p]>=0?-1:null);
+ const bins=clues.filter(cl=>!UN.includes(cl.t));let changed=true,it=0;
+ while(changed&&it<200){changed=false;it++;
+  const set=(p,nd)=>{if(nd.length!==D[p].length){D[p]=nd;changed=true}};
+  for(let p=0;p<np;p++)if(D[p].length===1){const i=D[p][0];
+   for(let q=0;q<np;q++)if(q!==p)set(q,D[q].filter(j=>R_(j)!==R_(i)&&C_(j)!==C_(i)&&!(p!==V&&q!==V&&P.room[j]===P.room[i])))}
+  for(let r=0;r<N;r++){const who=[];for(let p=0;p<np;p++)if(D[p].some(i=>R_(i)===r))who.push(p);if(who.length===1)set(who[0],D[who[0]].filter(i=>R_(i)===r))}
+  for(let c=0;c<N;c++){const who=[];for(let p=0;p<np;p++)if(D[p].some(i=>C_(i)===c))who.push(p);if(who.length===1)set(who[0],D[who[0]].filter(i=>C_(i)===c))}
+  for(const cl of bins){const a=cl.p,b=cl.q;
+   set(a,D[a].filter(i=>D[b].some(j=>R_(j)!==R_(i)&&C_(j)!==C_(i)&&binOk(cl,i,j,P))));
+   set(b,D[b].filter(j=>D[a].some(i=>R_(j)!==R_(i)&&C_(j)!==C_(i)&&binOk(cl,i,j,P))))}
+  for(let p=0;p<np;p++)if(at[p]==null&&D[p].length===1)at[p]=it}
+ let best=-1;for(let p=0;p<np;p++){if(at[p]==null||at[p]<0)continue;if(best<0||at[p]<at[best]||(at[p]===at[best]&&simple[p].length<simple[best].length))best=p}
+ if(best<0)return null;
+ return {p:best,cell:D[best][0],cand:simple[best]}}
 function generate(level,theme,seed){
  const L=LV[level],N=L.N,R=rng(seed);const F=theme.feats;const fk=Object.keys(F);
  const stand=fk.filter(k=>!F[k].block),blk=fk.filter(k=>F[k].block);
@@ -94,5 +116,5 @@ function generate(level,theme,seed){
   const chk=solve(P,clues);if(!deduce(P,clues,pos)||chk.count!==1||chk.first.join()!==pos.join())continue;
   return {N,room,feat,block,K,pos,clues,murderer:same.length?pos.indexOf(same[0]):-1,seed,level,v:4}}
  return null}
-return {generate,solve,deduce,LV}})();
+return {generate,solve,deduce,explain,LV}})();
 if(typeof module!=='undefined')module.exports=ENG;
