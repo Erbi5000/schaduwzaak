@@ -620,6 +620,17 @@ body.splashing{overflow:hidden}
 .sp-in{z-index:2}.sp-raven{z-index:1}
 @media (orientation:portrait){.sp-c{width:62vw;bottom:0}.sp-c.l{left:-14vw}.sp-c.r{right:-14vw}.sp-in{margin-bottom:28vh}}
 .cw-arena{--acc2:#ffb347;--glow:#ff6a2a;--line:rgba(255,150,80,.28);--soft:#d0b7a2;--ink:#f8efe6;background:linear-gradient(180deg,rgba(44,16,6,.94),rgba(14,5,2,.96))!important;border-color:rgba(255,150,80,.35)!important}
+.chap{padding-top:96px}
+.chap::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(4,6,20,.15) 0%,rgba(4,6,20,.7) 45%,rgba(4,6,20,.94) 75%),var(--ci) center 30%/cover}
+.cw-arena .chap::before{background:linear-gradient(180deg,rgba(20,6,2,.1) 0%,rgba(20,6,2,.7) 45%,rgba(16,5,2,.95) 75%),var(--ci) center 30%/cover}
+.chap>*{position:relative;z-index:1}
+.chap.epi{padding-top:150px}.chap.epi.locked::before{filter:blur(8px) grayscale(.8)}
+.chh b{text-shadow:0 2px 10px #000}
+.bimg{height:150px;margin:-22px -22px 14px;background-size:cover;background-position:center 35%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.wscene{position:relative;height:clamp(110px,22vh,190px);margin:-22px -22px 16px;background-size:cover;background-position:center 60%;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+.wscene span{position:absolute;left:18px;bottom:22px;font:700 11px Inter;letter-spacing:.24em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.45)}
+.wscene.rv{animation:scin 1.2s both}
+@keyframes scin{from{opacity:0;transform:scale(1.12);filter:brightness(.3)}}
 </style>
 </head>
 <body class="w-academie">
@@ -774,9 +785,9 @@ const BADGES=[
  {id:'onfeilbaar',n:'Onfeilbaar',d:'Los 3 moeilijke zaken op zonder hints.',ic:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#1a2a6a" stroke="#d9a05e" stroke-width="1.5"/><path d="M8 12l3 3 5-6" stroke="#ffd166" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}];
 const TH={
  academie:{title:'Nachtraaf Academie',tag:'Plattegrond van de academie',victim:'Professor Morrow',
-  rooms:['Bibliotheek','Drankenlokaal','Grote Zaal','Sterrentoren','Kas','Kerker'],
-  colors:['#2c4f96','#5b3f8f','#1d6f78','#6e7896','#8a5a2c','#3e6b3b'],
-  tex:['a_bibliotheek','a_drankenlokaal','a_grotezaal','a_sterrentoren','a_kas','a_kerker'],
+  rooms:['Bibliotheek','Drankenlokaal','Grote Zaal','Sterrentoren','Kas','Kerker','Kapel'],
+  colors:['#2c4f96','#5b3f8f','#1d6f78','#6e7896','#8a5a2c','#3e6b3b','#7a2a3e'],
+  tex:['a_bibliotheek','a_drankenlokaal','a_grotezaal','a_sterrentoren','a_kas','a_kerker','a_kapel'],
   feats:{boek:{n:'boekenkast',block:true},beeld:{n:'standbeeld',block:true},tapijt:{n:'tapijt'},kaars:{n:'kaars'},ketel:{n:'ketel'},kristal:{n:'kristal'}},
   cases:[
    {story:(v,k)=>`Middernacht. <b>${v}</b> is dood gevonden in de oude academie. Nog ${k} leerlingen waren wakker. Waar stond iedereen, en wie is de dader?`,win:'Mysterie ontrafeld'},
@@ -784,9 +795,9 @@ const TH={
    {story:(v,k)=>`De oude sterrenkaart van <b>${v}</b> is verdwenen. Hij was even ingedut en merkte niets. Nog ${k} leerlingen waren wakker. Wie is de dief?`,win:'Dief ontmaskerd'},
    {story:(v,k)=>`Iemand deed een slaapdrank in de thee van <b>${v}</b>. Nu ligt hij bewusteloos en is zijn toverstaf weg. Nog ${k} leerlingen waren wakker. Wie zat erachter?`,win:'Mysterie ontrafeld'}]},
  arena:{title:'Arena Zero',tag:'Sectorkaart',victim:'Mentor Kael',
-  rooms:['Bos','Rivieroever','Rotsen','Voorraadkamp','Moeras','Grotten'],
-  colors:['#2f6a38','#2c5a8a','#6a6560','#a3532e','#7f7a2c','#54406e'],
-  tex:['b_bos','b_rivieroever','b_rotsen','b_voorraadkamp','b_moeras','b_grotten'],
+  rooms:['Bos','Rivieroever','Rotsen','Voorraadkamp','Moeras','Grotten','Ruïne'],
+  colors:['#2f6a38','#2c5a8a','#6a6560','#a3532e','#7f7a2c','#54406e','#8a7448'],
+  tex:['b_bos','b_rivieroever','b_rotsen','b_voorraadkamp','b_moeras','b_grotten','b_ruine'],
   feats:{boom:{n:'boom',block:true},rots:{n:'rotsblok',block:true},water:{n:'waterplas',block:true},vuur:{n:'kampvuur'},kist:{n:'voorraadkist'},struik:{n:'bessenstruik'}},
   cases:[
    {story:(v,k,K)=>`Dag 3 in de arena. Bij zonsopgang is <b>${v}</b> uitgeschakeld gevonden. ${K} spelers waren in de buurt. Reconstrueer de nacht en ontmasker de dader.`,win:'Dader ontmaskerd'},
@@ -820,6 +831,7 @@ const CAMP={academie:{title:'Het geheim van de Nachtraaf',ch:[
  {n:'Ronde I',t:'De eerste dag',d:'De Spelen beginnen. Mentor Kael houdt alles in de gaten, maar niet lang.',lv:'makkelijk'},
  {n:'Ronde II',t:'Het moeras',d:'Bondgenoten worden rivalen. Vertrouw alleen op de feiten.',lv:'gemiddeld'},
  {n:'Ronde III',t:'De finale',d:'Nog maar een paar spelers over. Ontmasker de laatste dader.',lv:'moeilijk'}]}};
+const WL=w=>w==='arena'?'b':'a';const storyImg=(w,i)=>`art/story/${WL(w)}${i+1}.webp`;const sceneImg=(w,k)=>k<6?`art/scene/${WL(w)}${k}.webp`:null;
 const campSeed=(w,k)=>{let h=2166136261;for(const ch of w+':verhaal:'+k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return (h%999999999)+1};
 const campCount=()=>['academie','arena'].reduce((a,w)=>{(S.camp[w]||[]).forEach(v=>{if(v){a.n++;a.s+=v}});return a},{n:0,s:0});
 const BOOK='<svg viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0z" fill="#3b5bb0" stroke="#d9a05e"/><path d="M21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z" fill="#7a2a3a" stroke="#d9a05e"/><path d="M5 8c2-.6 3.5-.6 5 0M5 11c2-.6 3.5-.6 5 0M14 8c2-.6 3.5-.6 5 0M14 11c2-.6 3.5-.6 5 0" stroke="#ffe2a8" stroke-width=".8"/></svg>';
@@ -875,7 +887,7 @@ function newGame(seed){UNDO=[];lastPlaced=-1;
 let HL=[],LP=0;
 function showBrief(){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];
  const cp=gm.camp!=null?CAMP[S.world].ch[Math.floor(gm.camp/4)]:null;
- $('briefc').innerHTML=`<span class="kick">${cp?`${cp.n} · zaak ${gm.camp%4+1} van 4`:(gm.daily?'Zaak van de dag · ':'')+'Zaak #'+G.seed} · ${esc(S.level)} · ${N}×${N}</span>
+ $('briefc').innerHTML=`${cp?`<div class="bimg" style="background-image:url(${storyImg(S.world,Math.floor(gm.camp/4))})"></div>`:''}<span class="kick">${cp?`${cp.n} · zaak ${gm.camp%4+1} van 4`:(gm.daily?'Zaak van de dag · ':'')+'Zaak #'+G.seed} · ${esc(S.level)} · ${N}×${N}</span>
  <h2>${cp?esc(gm.camp===11?'Finale: '+cp.t:cp.t):(S.world==='arena'?'Nieuwe opdracht':'Een nieuw mysterie')}</h2>${cp&&gm.camp%4===0?`<p class="bchap">${esc(cp.d)}</p>`:''}
  <div class="bvic"><div class="vic">${face(t.victim)}</div><p class="story">${CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()))}</p></div>
  <div class="bsub">${S.world==='arena'?'De spelers':'De verdachten'}</div>
@@ -903,9 +915,10 @@ function renderCamp(){const w=campW,C=CAMP[w],arr=S.camp[w];const tot=arr.filter
  $('campc').innerHTML=`<button class="ib x-close" data-close>✕</button><span class="kick">Verhaal</span><h2>${esc(C.title)}</h2>
  <div class="seg dswitch" id="csw"><button data-cw="academie" class="${w==='academie'?'on':''}">Academie</button><button data-cw="arena" class="${w==='arena'?'on':''}">Arena</button></div>
  <div class="cprog">${tot} van 12 zaken · ${st} van 36 ★</div>
- ${C.ch.map((ch,c)=>{const open=c===0||arr[c*4-1];return `<section class="chap${open?'':' locked'}"><div class="chh"><span class="chn">${esc(ch.n)}</span><b>${esc(ch.t)}</b><small>${open?esc(ch.d):(w==='arena'?'Win eerst de vorige ronde.':'Los eerst het vorige hoofdstuk op.')}</small></div>
+ ${C.ch.map((ch,c)=>{const open=c===0||arr[c*4-1];return `<section class="chap${open?'':' locked'}" style="--ci:url(${storyImg(w,c)})"><div class="chh"><span class="chn">${esc(ch.n)}</span><b>${esc(ch.t)}</b><small>${open?esc(ch.d):(w==='arena'?'Win eerst de vorige ronde.':'Los eerst het vorige hoofdstuk op.')}</small></div>
   <div class="nodes">${[0,1,2,3].map(j=>{const k=c*4+j,un=k===0||arr[k-1],sv=arr[k]||0,fin=k===11;
-   return `<button class="node${un?'':' lk'}${sv?' ok':''}${fin?' fin':''}" data-k="${k}" ${un?'':'disabled'}><span class="nn">${un?(fin?CROWN:k+1):LOCK}</span><span class="ns">${[0,1,2].map(i=>`<i class="${i<sv?'g':''}"></i>`).join('')}</span></button>`}).join('<span class="link"></span>')}</div></section>`}).join('')}`;
+   return `<button class="node${un?'':' lk'}${sv?' ok':''}${fin?' fin':''}" data-k="${k}" ${un?'':'disabled'}><span class="nn">${un?(fin?CROWN:k+1):LOCK}</span><span class="ns">${[0,1,2].map(i=>`<i class="${i<sv?'g':''}"></i>`).join('')}</span></button>`}).join('<span class="link"></span>')}</div></section>`}).join('')}
+ <section class="chap epi${arr[11]?'':' locked'}" style="--ci:url(${storyImg(w,3)})"><div class="chh"><span class="chn">Epiloog</span><b>${arr[11]?(w==='arena'?'De winnaar van Zero':'De Nachtraaf is verslagen'):'???'}</b><small>${arr[11]?(w==='arena'?'De rook trekt op. De vlam is van jou.':'De zon komt op boven de academie. Dankzij jou.'):'Speel de finale om het einde te zien.'}</small></div></section>`;
  $('campc').querySelectorAll('[data-cw]').forEach(b=>b.onclick=()=>{campW=b.dataset.cw;SND.play('tick');renderCamp()});
  $('campc').querySelectorAll('.node:not(.lk)').forEach(b=>b.onclick=()=>{$('campov').classList.remove('on');startCamp(w,+b.dataset.k)})}
 const LOCK='<svg viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
@@ -1081,8 +1094,10 @@ $('check').onclick=()=>{const gm=S.game;if(gm.solved){showWin(false);return}cons
 
 function showWin(fresh){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];const m=nm[G.murderer],c=CHARS[m];
  const stars=starsOf(gm);const rk=rankOf(S.xp);
- $('winc').innerHTML=`<div class="wbox${fresh?' reveal':''}"><div class="wpf" style="--c:${c.col}">${bust(m)}<span class="qm">?</span><span class="stamp">Dader</span></div>
- <div class="wt"><span class="kick">Zaak #${G.seed} · ${S.level}</span><h2>${CASE().win}</h2>
+ const rk0=G.room[G.pos[N-1]],fin=gm.camp===11,sc=fin?storyImg(S.world,3):sceneImg(S.world,rk0);
+ $('winc').innerHTML=`${sc?`<div class="wscene${fresh?' rv':''}" style="background-image:url(${sc})"><span>${fin?'Epiloog':'Plaats delict · '+esc(t.rooms[rk0])}</span></div>`:''}<div class="wbox${fresh?' reveal':''}"><div class="wpf" style="--c:${c.col}">${bust(m)}<span class="qm">?</span><span class="stamp">Dader</span></div>
+ <div class="wt"><span class="kick">${gm.camp!=null?esc(CAMP[S.world].ch[Math.floor(gm.camp/4)].n)+' · zaak '+(gm.camp%4+1)+' van 4':'Zaak #'+G.seed} · ${S.level}</span><h2>${fin?(S.world==='arena'?'Winnaar van Zero!':'De Nachtraaf is ontmaskerd!'):CASE().win}</h2>
+ ${fin?`<p class="bchap" style="margin:4px 0 8px">${S.world==='arena'?'De rook trekt op boven de arena. De gouden vlam is van jou.':'De zon komt op boven de academie. Dankzij jouw scherpe blik is het geheim van de Nachtraaf opgelost.'}</p>`:''}
  <p><b style="color:${c.col}">${esc(m)}</b>, ${esc(c.role.toLowerCase())}, was de enige die met ${esc(nm[N-1])} in de kamer <b>${esc(t.rooms[G.room[G.pos[N-1]]])}</b> stond.</p>
  <p style="font:italic 500 18px 'Cormorant Garamond',serif;color:var(--soft);margin:4px 0">"${esc(c.quote)}"</p>
  <div class="stars">${[0,1,2].map(i=>STAR).join('')}</div>
