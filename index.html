@@ -338,6 +338,71 @@ body.paused #board{filter:blur(14px)}
 @keyframes talk{from{opacity:0;transform:translateY(6px)}}
 .bubble.bad #btext{color:#ffb3c0}
 @media (max-width:900px){.glay{grid-template-areas:"H" "L" "R" "A"}}
+.pvt{display:none}
+@media (max-width:900px) and (orientation:portrait){.glay{grid-template-areas:"H" "T" "L" "R" "A"}
+ .pvt{display:flex;grid-area:T;position:sticky;top:6px;z-index:7;justify-self:center;background:rgba(8,8,22,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+ .pvt button{min-width:120px}.pvn{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:rgba(0,0,0,.35);font-size:11.5px}
+ body:not(.pv-c) .glay>.left>.case{display:none} body.pv-c .glay>.left{display:none}body:not(.pv-c) .glay>.right{display:none}
+ body.pv-c .glay>.right{animation:pvin .35s cubic-bezier(.2,.9,.2,1)}body:not(.pv-c) .glay>.left{animation:pvin .35s cubic-bezier(.2,.9,.2,1)}}
+@keyframes pvin{from{opacity:0;transform:translateY(10px)}}
+/* notities */
+.nts{position:absolute;inset:6%;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:flex-end;gap:2px;z-index:3;pointer-events:none}
+.nts i{width:clamp(11px,30%,18px);aspect-ratio:1;border-radius:50%;background:var(--c);color:#0a0a14;font:800 clamp(7px,1.6vw,10px)/1 Inter;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 8px var(--c);animation:ntpop .25s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ntpop{from{transform:scale(0)}}
+.sus.notb{--c:#ffd166}.sus.notb .pf{color:#ffd166;background:rgba(255,209,102,.1)}.sus.notb.on{box-shadow:0 0 0 2px #ffd166,0 0 22px rgba(255,209,102,.6)}
+body.noting .board{box-shadow:0 0 0 2px #ffd166,0 0 28px rgba(255,209,102,.45)}
+/* munten, schatkamer, weekopdrachten */
+.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;filter:drop-shadow(0 0 4px rgba(255,200,90,.6))}
+.coinp{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-weight:800}
+.hb.shopb{background:linear-gradient(135deg,rgba(255,209,102,.28),rgba(255,122,58,.18));border-color:rgba(255,209,102,.7);box-shadow:0 0 22px rgba(255,190,90,.25)}
+.daily.weekc{background:linear-gradient(110deg,rgba(60,170,130,.28),rgba(20,30,40,.6) 55%,rgba(255,209,102,.2));border-color:rgba(150,235,200,.45);margin-top:0}
+.daily.weekc .dic{border-color:rgba(150,235,200,.5)}.daily.weekc .dic svg{filter:drop-shadow(0 0 8px #5fe0b0)}
+.daily.weekc .dtx .kick{color:#a6f0d2}.daily.weekc .dgo{background:linear-gradient(135deg,#d8fff0,#6fd6ae);color:#062a1e}
+.wdot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #a6f0d2;margin-right:3px;vertical-align:-1px}.wdot.ok{background:#6fd6ae;box-shadow:0 0 8px #6fd6ae}
+.wch{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--line);margin-bottom:10px;text-align:left}
+.wch.ok{border-color:rgba(111,214,174,.7);background:rgba(111,214,174,.1)}
+.wct{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}.wct span{color:var(--soft);font-weight:700;white-space:nowrap}.wch.ok .wct span{color:#6fd6ae}
+.wch small{display:block;margin-top:6px;color:#ffd98a;font-weight:700}
+.coinl{margin-top:10px;display:flex;align-items:center;gap:6px;justify-content:center;font-size:15px;animation:rise .6s .9s both}.coinl b{color:#ffd166;font-size:18px}
+.shop{width:min(720px,100%);text-align:center}
+.coinbar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px;font-size:15px}.coinbar .coin{width:26px;height:26px}.coinbar b{font-size:24px;color:#ffd166}
+.coinbar small{flex-basis:100%;color:var(--soft);font-size:12.5px}
+#stab{margin:0 auto 14px;max-width:100%;overflow-x:auto}#stab button{white-space:nowrap}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.sitem{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--line);transition:.25s}
+.sitem.eq{border-color:#ffd166;box-shadow:0 0 0 1px #ffd166,0 0 24px rgba(255,209,102,.3)}
+.sitem b{font-size:13.5px}
+.prev{width:100%;height:84px;display:grid;place-items:center;border-radius:12px;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.07),rgba(0,0,0,.35));font-size:26px}
+.prev em{font-style:normal;display:inline-block;animation:fl 2.4s ease-in-out infinite}.prev em:nth-child(2){animation-delay:.4s}.prev em:nth-child(3){animation-delay:.8s}
+@keyframes fl{50%{transform:translateY(-6px) rotate(12deg)}}
+.mini{width:62px;height:62px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:5px;border-radius:10px;background:#1c2340;box-shadow:0 0 0 2px #4a5585}
+.mini i{background:#3a4a8a;border-radius:3px}.mini i:nth-child(2),.mini i:nth-child(3){background:#5a3a6a}
+.mtok{position:relative;inset:auto;width:58px;height:58px}
+.sb{padding:7px 14px;border-radius:99px;font-weight:800;font-size:13px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff;display:inline-flex;align-items:center;gap:5px}
+.sb.on{background:none;border-color:#ffd166;color:#ffd166}
+.sb.buy{background:linear-gradient(135deg,#ffd166,#ff8a3a);color:#2a1200;border:0}.sb.buy .coin{filter:none}
+.sb.poor{opacity:.55}.sb.nope{animation:nope .4s}
+@keyframes nope{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.brst{position:fixed;z-index:9000;pointer-events:none;transform:translate(-50%,-50%);animation:brst 1.1s cubic-bezier(.15,.8,.3,1) forwards;text-shadow:0 0 10px currentColor}
+@keyframes brst{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1)}}
+/* bordlijsten */
+@property --hue{syntax:'<angle>';inherits:false;initial-value:0deg}
+body.fr-goud .frame,.mini.fr-goud{box-shadow:0 0 0 2px #fff1b8,0 0 0 6px #b8860b,0 0 0 8px #ffe08a,0 0 40px rgba(255,200,80,.55),0 30px 70px rgba(0,0,0,.7)!important}
+body.fr-zilver .frame,.mini.fr-zilver{box-shadow:0 0 0 2px #fff,0 0 0 6px #8e9aaf,0 0 0 8px #e6ecf5,0 0 40px rgba(200,220,255,.55),0 30px 70px rgba(0,0,0,.7)!important}
+body.fr-smaragd .frame,.mini.fr-smaragd{box-shadow:0 0 0 2px #b7ffd8,0 0 0 6px #0f6b45,0 0 0 8px #3ddc97,0 0 44px rgba(61,220,151,.5),0 30px 70px rgba(0,0,0,.7)!important}
+body.fr-obsidiaan .frame,.mini.fr-obsidiaan{box-shadow:0 0 0 2px #6b5a8e,0 0 0 7px #08060e,0 0 0 9px #3b2f5a,0 0 50px rgba(120,80,200,.45),0 30px 70px rgba(0,0,0,.8)!important}
+body.fr-vuur .frame,.mini.fr-vuur{animation:vuur 1.6s ease-in-out infinite!important}
+@keyframes vuur{0%,100%{box-shadow:0 0 0 2px #ffe08a,0 0 0 6px #c2410c,0 0 30px #ff7a1a,0 0 60px rgba(255,80,0,.4)}50%{box-shadow:0 0 0 2px #fff3c4,0 0 0 6px #ea580c,0 0 46px #ffa53a,0 0 90px rgba(255,120,0,.55)}}
+body.fr-prisma .frame,.mini.fr-prisma{animation:prisma 4s linear infinite!important}
+@keyframes prisma{to{--hue:360deg}}
+body.fr-prisma .frame,.mini.fr-prisma{box-shadow:0 0 0 2px #fff,0 0 0 6px hsl(var(--hue) 90% 60%),0 0 0 9px hsl(calc(var(--hue) + 120deg) 90% 65%),0 0 50px hsl(calc(var(--hue) + 240deg) 90% 60%)!important}
+body[class*="fr-"]:not(.fr-std) .ring{opacity:.35}
+/* portretranden */
+body.rg-goud .tok,.rg-goud .tok{border-color:#ffd166;box-shadow:0 0 0 2px #7a5418,0 0 0 4px #ffe7a0,0 0 18px #ffb347,0 6px 12px rgba(0,0,0,.6)}
+body.rg-neon .tok,.rg-neon .tok{border-color:#fff;box-shadow:0 0 0 2px var(--c),0 0 12px var(--c),0 0 28px var(--c),0 6px 12px rgba(0,0,0,.6)}
+body.rg-runen .tok,.rg-runen .tok{animation:runen 2s ease-in-out infinite}
+@keyframes runen{50%{box-shadow:0 0 0 3px rgba(150,190,255,.9),0 0 26px #7aa2ff,0 0 44px rgba(122,162,255,.5)}0%,100%{box-shadow:0 0 0 2px rgba(150,190,255,.5),0 0 10px #7aa2ff}}
+body.rg-schaduw .tok,.rg-schaduw .tok{border-color:#1a1028;box-shadow:0 0 0 2px #6b3fa0,0 0 14px #b14bff,0 0 30px #3a0a5a,0 -6px 18px rgba(177,75,255,.55)}
 @media (min-width:901px){.glay{grid-template-areas:"H H" "L R" "L A" "L ."}}
 /* dialoog */
 .clue{position:relative;align-items:flex-start;padding:9px 8px}
@@ -664,11 +729,12 @@ button:active:not(:disabled){transform:scale(.95)}
  <div class="rank" id="hRank"></div>
  <button class="daily" id="hDaily"></button>
  <button class="daily storyc" id="hStory"></button>
+ <button class="daily weekc" id="hWeek"></button>
  <div class="worlds">
   <button class="wcard" data-w="academie"><div class="hero" id="heroA"></div><div class="wtxt"><span class="kick">Wereld I</span><h2>Nachtraaf Academie</h2><p>Mysterieus, elegant en vol magie.</p><span class="go">Betreed de academie</span><span class="wprog" id="progA"></span></div></button>
   <button class="wcard" data-w="arena"><div class="hero" id="heroB"></div><div class="wtxt"><span class="kick">Wereld II</span><h2>Arena Zero</h2><p>Overleven. Vechten. Ontmaskeren.</p><span class="go">Stap de arena in</span><span class="wprog" id="progB"></span></div></button>
  </div>
-  <div class="hubbar"><button class="hb" id="hDos">Dossiers</button><button class="hb" id="hBad">Badges <span class="pill" id="bcount">0/9</span></button><button class="hb" id="hRules">Zo speel je</button><button class="hb" id="hSnd"></button><button class="hb fsb" id="hFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Volledig scherm</button></div>
+  <div class="hubbar"><button class="hb shopb" id="hShop">Schatkamer</button><button class="hb" id="hDos">Dossiers</button><button class="hb" id="hBad">Badges <span class="pill" id="bcount">0/9</span></button><button class="hb" id="hRules">Zo speel je</button><button class="hb" id="hSnd"></button><button class="hb fsb" id="hFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Volledig scherm</button></div>
 </main>
 
 <main id="game" class="screen">
@@ -686,6 +752,7 @@ button:active:not(:disabled){transform:scale(.95)}
  </header>
  <div class="glay">
   <div class="hero2" id="hero2"><div class="hface" id="hface"></div><div class="hart" id="hart"></div><div class="hname" id="hname"></div><div class="bubble glass" id="bubble"><span id="btext"></span></div></div>
+  <div class="seg pvt" id="pvt"><button data-pv="b">Bord</button><button data-pv="c">Aanwijzingen <span class="pvn" id="pvn"></span></button></div>
   <section class="left">
    <div class="case glass"><div class="vic" id="vic"></div><div><div class="caseno" id="caseno"></div><p class="story" id="story"></p></div></div>
    <div class="fwrap"><svg class="ring" id="ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
@@ -735,6 +802,8 @@ button:active:not(:disabled){transform:scale(.95)}
 <div class="ov" id="sndov"><div class="ovc glass" style="width:min(420px,100%)"><button class="ib x-close" data-close>✕</button><h2>Geluid</h2>
 <button class="swr" id="swMus"><span>Muziek</span><i></i></button><button class="swr" id="swSfx"><span>Geluidseffecten</span><i></i></button>
 <button class="btn main" data-close style="min-width:160px;margin-top:10px">Klaar</button></div></div>
+<div class="ov" id="shopov"><div class="ovc glass shop" id="shopc"></div></div>
+<div class="ov" id="weekov"><div class="ovc glass" style="width:min(560px,100%)" id="weekc"></div></div>
 <div class="ov" id="campov"><div class="ovc glass camp" id="campc"></div></div>
 <div id="wipe"><div class="wp"></div><div class="we" id="wemb"></div></div>
 <div id="splash"><div class="sp-bg"><i class="a"></i><i class="b"></i></div><img class="sp-c l" src="art/char_Raven.webp" alt=""><img class="sp-c r" src="art/char_Kaida.webp" alt=""><svg class="sp-raven" viewBox="0 0 40 40"><path d="M2 24c6-1 10-5 12-9 2-3 5-5 8-4.5l5-2-3 4c1 4-1 8-5 11l3 7-5-3-2 5-1-5c-4 1-9 .7-12-3.5z" fill="#05060f"/></svg>
@@ -742,6 +811,9 @@ button:active:not(:disabled){transform:scale(.95)}
 <div class="ov" id="briefov"><div class="ovc glass brief" id="briefc"></div></div>
 <div class="ov" id="newov"><div class="ovc glass" style="width:min(560px,100%)"><button class="ib x-close" data-close>✕</button><h2>Nieuw in Schaduwzaak</h2>
 <ul class="newl">
+<li><b>Schatkamer.</b> Verdien Schaduwmunten en koop bordlijsten, neerzeteffecten en portretranden.</li>
+<li><b>Weekopdrachten.</b> Elke week drie nieuwe uitdagingen met extra munten.</li>
+<li><b>Notitiemodus.</b> Zet met het potlood kleine stipjes voor personages die ergens misschien staan.</li>
 <li><b>Verhaal.</b> Twee verhaallijnen met elk 12 zaken in 3 hoofdstukken. Verdien sterren en speel de volgende zaak vrij, tot aan de finale.</li>
 <li><b>Muziek.</b> Elke wereld heeft eigen sfeermuziek. Muziek en geluidseffecten zet je los aan of uit met de luidsprekerknop.</li>
 <li><b>Zaak van de dag</b> met een reeks, <b>rangen</b> en <b>records</b>.</li>
@@ -831,7 +903,7 @@ const KEY='schaduwzaak.v1';
 let S={world:'academie',level:'makkelijk',help:true,stats:{},game:null,screen:'hub',sound:true,badges:{},solved:0,worlds:{},hardClean:0,culprit:{},best:{},daily:{},xp:null,music:true,camp:{academie:[],arena:[]}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-if(S.xp==null)S.xp=(S.solved||0)*2;if(S.music==null)S.music=true;S.camp=S.camp||{};S.camp.academie=S.camp.academie||[];S.camp.arena=S.camp.arena||[];S.best=S.best||{};S.daily=S.daily||{};
+if(S.xp==null)S.xp=(S.solved||0)*2;if(S.music==null)S.music=true;if(S.coins==null)S.coins=(S.xp||0)*10;S.own=S.own||{frame:['std'],fx:['std'],ring:['std']};S.eq=S.eq||{frame:'std',fx:'std',ring:'std'};S.week=S.week||{};S.camp=S.camp||{};S.camp.academie=S.camp.academie||[];S.camp.arena=S.camp.arena||[];S.best=S.best||{};S.daily=S.daily||{};
 const buzz=p=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const today=()=>ymd(new Date());
@@ -855,6 +927,31 @@ const WL=w=>w==='arena'?'b':'a';const storyImg=(w,i)=>`art/story/${WL(w)}${i+1}.
 const campSeed=(w,k)=>{let h=2166136261;for(const ch of w+':verhaal:'+k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return (h%999999999)+1};
 const campCount=()=>['academie','arena'].reduce((a,w)=>{(S.camp[w]||[]).forEach(v=>{if(v){a.n++;a.s+=v}});return a},{n:0,s:0});
 const BOOK='<svg viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0z" fill="#3b5bb0" stroke="#d9a05e"/><path d="M21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z" fill="#7a2a3a" stroke="#d9a05e"/><path d="M5 8c2-.6 3.5-.6 5 0M5 11c2-.6 3.5-.6 5 0M14 8c2-.6 3.5-.6 5 0M14 11c2-.6 3.5-.6 5 0" stroke="#ffe2a8" stroke-width=".8"/></svg>';
+const SHOP={
+ frame:{t:'Bordlijsten',items:[['std','Standaard',0],['goud','Gouden lijst',150],['zilver','Maanzilver',150],['smaragd','Smaragd',250],['obsidiaan','Obsidiaan',250],['vuur','Vuurgloed',300],['prisma','Prisma',500]]},
+ fx:{t:'Neerzeteffecten',items:[['std','Vonken',0],['sterren','Sterrenregen',120],['harten','Hartjes',150],['rozen','Rozenblaadjes',150],['sneeuw','Sneeuwvlokken',200],['bliksem','Bliksem',250],['veren','Ravenveren',350]]},
+ ring:{t:'Portretranden',items:[['std','Klassiek',0],['goud','Gouden rand',100],['neon','Neon',200],['runen','Runengloed',250],['schaduw','Schaduwvuur',350]]}};
+const FXG={sterren:['✦','★','✧'],harten:['❤','♥'],rozen:['❀','✿'],sneeuw:['❄','❅','✻'],bliksem:['⚡','ϟ'],veren:['🪶','❧']};
+const FXC={sterren:['#ffe08a','#fff','#9fb8ff'],harten:['#ff5c8a','#ff9ab5','#ffd1dc'],rozen:['#ff6f91','#ffb3c6','#c9184a'],sneeuw:['#e6f7ff','#bfe7ff','#fff'],bliksem:['#fff36b','#9be7ff','#fff'],veren:['#2b2d42','#5a5a7a','#8d99ae']};
+function burst(x,y,big){const t=S.eq.fx;if(t==='std'||!FXG[t]){FX.boom(x,y,big?24:14);return}const n=big?18:12;
+ for(let k=0;k<n;k++){const e=document.createElement('span');e.className='brst';const a=Math.random()*Math.PI*2,d=40+Math.random()*(big?110:70);
+  e.textContent=FXG[t][k%FXG[t].length];e.style.cssText=`left:${x}px;top:${y}px;color:${FXC[t][k%3]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-(t==='sneeuw'?-20:30)}px;--r:${(Math.random()*2-1)*220}deg;font-size:${12+Math.random()*12}px;animation-delay:${Math.random()*80}ms`;
+  document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}}
+function applyCos(){const b=document.body;[...b.classList].filter(c=>/^(fr|rg)-/.test(c)).forEach(c=>b.classList.remove(c));b.classList.add('fr-'+S.eq.frame,'rg-'+S.eq.ring)}
+const isoWeek=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w1=new Date(d.getFullYear(),0,4);return d.getFullYear()+'-W'+(1+Math.round(((d-w1)/864e5-3+(w1.getDay()+6)%7)/7))};
+const CHAL=[
+ {id:'moei3',t:'Los 3 moeilijke zaken op',g:3,r:120,f:(gm)=>S.level==='moeilijk'?1:0},
+ {id:'clean2',t:'Los 2 zaken op zonder hints of tips',g:2,r:100,f:(gm)=>!gm.hints&&!gm.tips?1:0},
+ {id:'snel1',t:'Los een zaak op binnen 2 minuten',g:1,r:80,f:(gm)=>gm.el<120000?1:0},
+ {id:'arena4',t:'Los 4 zaken op in Arena Zero',g:4,r:90,f:()=>S.world==='arena'?1:0},
+ {id:'acad4',t:'Los 4 zaken op in de Academie',g:4,r:90,f:()=>S.world==='academie'?1:0},
+ {id:'camp2',t:'Speel 2 zaken uit het verhaal',g:2,r:80,f:(gm)=>gm.camp!=null?1:0},
+ {id:'dag2',t:'Los 2 keer de zaak van de dag op',g:2,r:100,f:(gm)=>gm.daily?1:0},
+ {id:'ster12',t:'Verdien 12 sterren',g:12,r:100,f:(gm)=>starsOf(gm)},
+ {id:'gem3',t:'Los 3 gemiddelde zaken op',g:3,r:90,f:()=>S.level==='gemiddeld'?1:0}];
+function weekCh(){const id=isoWeek();if(S.week.id!==id)S.week={id,prog:{},done:{}};let h=2166136261;for(const ch of id)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;
+ const pool=CHAL.slice(),out=[];while(out.length<3){const k=h%pool.length;out.push(pool.splice(k,1)[0]);h=Math.imul(h^0x9e37,16777619)>>>0}return out}
+const COIN='<svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#d9a441" stroke="#7a5418" stroke-width="1.5"/><circle cx="12" cy="12" r="7" fill="none" stroke="#ffe7a0" stroke-width="1"/><path d="M12 6l1.8 4 4.2.4-3.2 2.8 1 4.2L12 15.2 8.2 17.4l1-4.2L6 10.4l4.2-.4z" fill="#ffe7a0"/></svg>';
 const FLAME='<svg viewBox="0 0 24 24"><path d="M12 2c4 4 6 8 3.5 13-1.4 2.8-5.6 2.8-7 0C6.5 11 8.5 8 10 6c0 2.6 1 4 2.2 4C12.2 6.4 10.8 4.6 12 2z" fill="#ff7a3a"/><path d="M12 11c1.6 1.8 2 3.4 1 4.6-.8.8-2.2.7-2.6-.4-.4-1.4.6-2.4 1.6-4.2z" fill="#ffd166"/></svg>';
 let tool=0,G=null,UNDO=[],lastPlaced=-1,dossW='academie';
 
@@ -904,7 +1001,7 @@ function newGame(seed){UNDO=[];lastPlaced=-1;
  const t=TH[S.world];const sd=seed||Math.floor(Math.random()*1e9)+1;
  const g=ENG.generate(S.level,t,sd);if(!g){return newGame()}
  S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,tips:0,t0:Date.now(),el:0,solved:false,acc:null,brief:true,pausedAt:Date.now()};G=g;tool=0;HL=[];save()}
-let HL=[],LP=0;
+let HL=[],LP=0,NOTE=false;
 function showBrief(){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];
  const cp=gm.camp!=null?CAMP[S.world].ch[Math.floor(gm.camp/4)]:null;
  $('briefc').innerHTML=`${cp?`<div class="bimg" style="background-image:url(${storyImg(S.world,Math.floor(gm.camp/4))})"></div>`:''}<span class="kick">${cp?`${cp.n} · zaak ${gm.camp%4+1} van 4`:(gm.daily?'Zaak van de dag · ':'')+'Zaak #'+G.seed} · ${esc(S.level)} · ${N}×${N}</span>
@@ -922,13 +1019,34 @@ function ensure(){if(!S.game||S.game.g.v!==4||S.game.g.level!==S.level||S.game.w
 // schermen
 function setWorldClass(){document.body.classList.toggle('w-academie',S.world!=='arena');document.body.classList.toggle('w-arena',S.world==='arena')}
 function enter(w){MUS.set(S.music,w);setTimeout(()=>{try{rotTip()}catch(e){}},0);S.world=w;S.screen='game';setWorldClass();sprite(w);ensure();save();SND.play('whoosh');
- document.body.classList.add('in');FX.setWorld(w);render();scrollTo(0,0)}
+ document.body.classList.add('in');applyCos();setPV(S.pv||'b');FX.setWorld(w);render();scrollTo(0,0)}
 function toHub(){S.screen='hub';save();document.body.classList.remove('in');FX.setWorld('hub');renderHub();MUS.set(S.music,'hub');scrollTo(0,0)}
 const RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 function wipe(w,fn){if(RM){fn();return}const W=$('wipe');W.className='on wp-'+w;$('wemb').innerHTML=w==='hub'?'<div class="wlogo">Schaduwzaak</div>':EMB[w];SND.play('whoosh');
  W.firstElementChild.style.animation='none';$('wemb').style.animation='none';void W.offsetWidth;W.firstElementChild.style.animation='';$('wemb').style.animation='';
  setTimeout(fn,470);setTimeout(()=>{W.className=''},1050)}
 function goWorld(w){wipe(w,()=>{enter(w);if(S.game.brief)$('briefov').classList.add('on')})}
+function setPV(v,go){S.pv=v;document.body.classList.toggle('pv-c',v==='c');document.querySelectorAll('[data-pv]').forEach(b=>b.classList.toggle('on',b.dataset.pv===v));save();const g=document.querySelector('#game .glay');if(g&&matchMedia('(max-width:900px) and (orientation:portrait)').matches){const y=$('pvt').getBoundingClientRect().top+scrollY-8;if(go||scrollY>y)scrollTo({top:y,behavior:'smooth'})}}
+document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{SND.play('tick');buzz(6);setPV(b.dataset.pv,1)});
+let shopT='frame';
+function renderShop(){const T=SHOP[shopT];
+ $('shopc').innerHTML=`<button class="ib x-close" data-close>✕</button><span class="kick">Schatkamer</span><h2>Maak het spel van jou</h2>
+ <div class="coinbar">${COIN}<b>${S.coins}</b> Schaduwmunten <small>Verdien munten met elke opgeloste zaak, de zaak van de dag en weekopdrachten.</small></div>
+ <div class="seg dswitch" id="stab">${Object.keys(SHOP).map(k=>`<button data-st="${k}" class="${k===shopT?'on':''}">${SHOP[k].t}</button>`).join('')}</div>
+ <div class="sgrid">${T.items.map(([id,n,pr])=>{const own=S.own[shopT].includes(id),eq=S.eq[shopT]===id;
+  return `<div class="sitem${eq?' eq':''}"><div class="prev pv-${shopT} pv-${shopT}-${id}">${prevHTML(shopT,id)}</div><b>${esc(n)}</b>
+  ${eq?'<span class="sb on">Gekozen</span>':own?`<button class="sb" data-eq="${id}">Kies</button>`:`<button class="sb buy${S.coins<pr?' poor':''}" data-buy="${id}" data-pr="${pr}">${COIN}${pr}</button>`}</div>`}).join('')}</div>`;
+ $('shopc').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{shopT=b.dataset.st;SND.play('tick');renderShop()});
+ $('shopc').querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{S.eq[shopT]=b.dataset.eq;save();applyCos();SND.play('place');if(shopT==='fx'){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,true)}renderShop()});
+ $('shopc').querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const pr=+b.dataset.pr;if(S.coins<pr){SND.play('bad');b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');return}
+  S.coins-=pr;S.own[shopT].push(b.dataset.buy);S.eq[shopT]=b.dataset.buy;save();applyCos();SND.play('win');const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,true);FX.boom(r.left+r.width/2,r.top,30);renderShop();renderHub()})}
+function prevHTML(t,id){if(t==='frame')return `<div class="mini fr-${id}"><i></i><i></i><i></i><i></i></div>`;
+ if(t==='fx')return id==='std'?'<span style="color:#ffd166">✺ ✺ ✺</span>':`<span>${FXG[id].concat(FXG[id]).slice(0,3).map((g,k)=>`<em style="color:${FXC[id][k]}">${g}</em>`).join(' ')}</span>`;
+ return `<div class="rg-${id}"><div class="tok mtok" style="--c:#9fb8ff">${face('Raven')}</div></div>`}
+function renderWeek(){const wc=weekCh();
+ $('weekc').innerHTML=`<button class="ib x-close" data-close>✕</button><span class="kick">Deze week</span><h2>Weekopdrachten</h2><p style="color:var(--soft);margin:0 0 12px">Elke maandag drie nieuwe opdrachten. Voltooi ze voor extra Schaduwmunten.</p>
+ ${wc.map(c=>{const pg=Math.min(c.g,S.week.prog[c.id]||0),dn=S.week.done[c.id];return `<div class="wch${dn?' ok':''}"><div class="wct"><b>${esc(c.t)}</b><span>${dn?'✓ Voltooid':`${pg} / ${c.g}`}</span></div><div class="bar"><i style="width:${pg/c.g*100}%"></i></div><small>${COIN}${c.r} munten</small></div>`}).join('')}
+ <button class="btn main" data-close style="min-width:160px;margin-top:8px">Aan de slag</button>`}
 function openCamp(w){campW=w;renderCamp();openOv('campov')}
 let campW='academie';
 function renderCamp(){const w=campW,C=CAMP[w],arr=S.camp[w];const tot=arr.filter(Boolean).length,st=arr.reduce((a,v)=>a+(v||0),0);
@@ -953,6 +1071,9 @@ function renderHub(){sprite('academie');sprite('arena');
  $('progB').textContent=w.arena?`${w.arena} ${w.arena===1?'zaak':'zaken'} opgelost`:'Nog geen zaken opgelost';
  $('bcount').textContent=`${Object.keys(S.badges||{}).length}/${BADGES.length}`;
  const rk=rankOf(S.xp);$('hRank').innerHTML=`<div class="rt"><b>${esc(rk.name)}</b><span>${S.xp} ★${rk.next?` · nog ${rk.need} tot ${esc(rk.next)}`:''}</span></div><div class="bar"><i style="width:${rk.pct}%"></i></div>`;
+ const wc=weekCh(),wd=wc.filter(c=>S.week.done[c.id]).length;
+ $('hWeek').innerHTML=`<span class="dic">${CROWN}</span><span class="dtx"><span class="kick">Weekopdrachten</span><b>${wd} van 3 voltooid</b><small>${wc.map(c=>`<i class="wdot${S.week.done[c.id]?' ok':''}"></i>`).join('')} Beloning tot ${wc.reduce((a,c)=>a+c.r,0)} munten</small></span><span class="dgo">Bekijk</span>`;
+ $('hShop').innerHTML=`Schatkamer <span class="pill coinp">${COIN}${S.coins}</span>`;
  const cc=campCount();$('hStory').innerHTML=`<span class="dic">${BOOK}</span><span class="dtx"><span class="kick">Verhaal</span><b>Het geheim van de Nachtraaf · De Spelen van Zero</b><small>${cc.n} van 24 zaken · ${cc.s} van 72 ★</small></span><span class="dgo">${cc.n?'Verder':'Start'}</span>`;
  const D=dailyInfo(),done=S.daily.last===D.d,sk=streakNow();
  $('hDaily').className='daily'+(done?' done':'')+' dw-'+D.w;
@@ -1040,10 +1161,12 @@ function render(){
   h+=`<div class="cell${DEAL?' deal':''}${G.block[i]?' blk':''}${dim?' dim':''}${HL.includes(i)?' cand':''}" data-i="${i}" style="${DEAL?`--d:${(r+c)*55}ms;`:''}background:${t.colors[k]}${ART['board_'+W]?'b0':''};${t.tex?`background-image:url(art/tex/${t.tex[k]}.webp);`:''}${st}" role="button" aria-label="Vak ${'ABCDEF'[c]}${r+1}, ${esc(t.rooms[k])}${who>=0?', '+esc(nm[who]):''}">
   ${first[k]===i?`<span class="rl">${esc(t.rooms[k])}</span>`:''}
   ${G.feat[i]?`<svg class="ic" viewBox="0 0 24 24">${ICON[G.feat[i]]}</svg>`:''}
+  ${who<0&&gm.nt&&gm.nt[i]&&gm.nt[i].length?`<div class="nts">${gm.nt[i].map(q=>`<i style="--c:${colOf(nm[q])}">${esc(nm[q][0])}</i>`).join('')}</div>`:''}
   ${gm.x[i]&&who<0?'<svg class="x" viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>':''}
   ${who>=0?`<div class="tok${who===N-1?' v':''}${i===lastPlaced?' pop':''}" style="--c:${colOf(nm[who])}">${face(nm[who])}</div>`:''}</div>`}
  $('board').innerHTML=h;lastPlaced=-1;
  $('tools').innerHTML=nm.map((n,p)=>{const v=p===N-1;return `<button class="sus${tool===p?' on':''}${gm.place[p]>=0?' placed':''}${v?' vt':''}" data-t="${p}" style="--c:${colOf(n)}"><span class="pf">${bust(n,S.world,'34 40 132 158')}</span><b>${esc(v?n.split(' ').pop():n)}</b><small>${v?'slachtoffer':esc(CHARS[n].role.replace('De ',''))}</small></button>`}).join('')
+  +`<button class="sus notb${NOTE?' on':''}" id="noteB" style="--c:#ffd166"><span class="pf" style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>Notitie</b><small>${NOTE?'aan':'uit'}</small></button>`
   +`<button class="sus${tool==='x'?' on':''}" data-t="x" style="--c:#8a90a8"><span class="pf" style="display:grid;place-items:center;font:800 24px Inter">✕</span><b>Streep</b><small>vak weg</small></button>`;
  const fz=$('focus');if(typeof tool==='number'&&!gm.solved){const n=nm[tool];fz.hidden=false;fz.style.setProperty('--c',colOf(n));
   fz.innerHTML=`<div class="fh"><span class="pf">${face(n)}</span><b>${esc(tool===N-1?'Sporen rond '+n:n)}</b>${gm.place[tool]>=0?'<i>staat op het bord</i>':''}</div>${myClues(tool,nm)||`<span class="mc">${tool===N-1?'Geen sporen.':'Geen eigen aanwijzingen. Gebruik de regels!'}</span>`}`}else fz.hidden=true;
@@ -1053,7 +1176,7 @@ function render(){
  const selN=typeof tool==='number'?tool:-1;
  $('clues').innerHTML=byP.map(({c,i})=>{const n=nm[c.p],vic=c.p===N-1,st=S.live?clueState(c,gm.place):'',inv=selN>=0&&(c.p===selN||c.q===selN);
   return `<div class="clue${gm.done[i]?' done':''}${st?' st-'+st:''}${KEYT[c.t]?' key':''}${inv?' inv':''}" data-c="${i}" style="--c:${colOf(n)}"><button class="pf" data-cp="${c.p}" aria-label="Kies ${esc(n)}">${face(n)}</button><span class="ct"><span class="who">${esc(vic?'Sporenonderzoek':n)}${KEYT[c.t]?'<i class="ktag">Sleutel</i>':''}</span>${vic?clueHTML(c,nm):'<q>'+firstP(c,nm)+'</q>'}</span><span class="stt">${st==='ok'?'✓':st==='bad'?'!':''}</span></div>`}).join('');
- const nd=Object.values(gm.done).filter(Boolean).length;$('ccount').textContent=`${nd}/${G.clues.length} afgestreept`;
+ const nd=Object.values(gm.done).filter(Boolean).length;$('ccount').textContent=`${nd}/${G.clues.length} afgestreept`;if($('pvn'))$('pvn').textContent=G.clues.length-nd;document.body.classList.toggle('noting',NOTE);
  const all=gm.place.every(i=>i>=0);
  $('accuse').innerHTML=all&&!gm.solved?`<div class="accq">Iedereen staat. Wie is de dader?</div><div class="accs">${nm.slice(0,N-1).map((n,p)=>`<button class="sus${gm.acc===p?' on':''}" data-a="${p}" style="--c:${colOf(n)}"><span class="pf">${face(n)}</span><b>${esc(n)}</b></button>`).join('')}</div>`:'';
  $('timer').textContent=fmt(gm.solved?gm.el:(gm.pausedAt||Date.now())-gm.t0);
@@ -1070,19 +1193,22 @@ function bind(){
  document.querySelectorAll('.cell').forEach(el=>el.onclick=()=>{if(gm.solved||Date.now()-LP<800)return;const i=+el.dataset.i;if(G.block[i]){SND.play('bad');buzz(25);return}HL=[];
   const who=gm.place.indexOf(i);
   UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc}));if(UNDO.length>80)UNDO.shift();
+  if(who>=0&&NOTE){UNDO.pop();return}
   if(who>=0){gm.place[who]=-1;tool=who;SND.play('remove')}
   else if(gm.x[i]){delete gm.x[i];SND.play('tick')}
   else if(tool==='x'){gm.x[i]=true;SND.play('tick')}
-  else{const p=tool;gm.place[p]=i;lastPlaced=i;SND.play('place');buzz(12);setTimeout(()=>jolt('thud'),0);const rc=el.getBoundingClientRect();FX.boom(rc.left+rc.width/2,rc.top+rc.height/2,14);
+  else if(NOTE){UNDO.pop();UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc,n:gm.nt||{}}));gm.nt=gm.nt||{};const a=gm.nt[i]||[];const k=a.indexOf(tool);if(k>=0)a.splice(k,1);else a.push(tool);if(a.length)gm.nt[i]=a;else delete gm.nt[i];SND.play('tick');buzz(8)}
+  else{const p=tool;gm.place[p]=i;lastPlaced=i;if(gm.nt)for(const k in gm.nt){gm.nt[k]=gm.nt[k].filter(q=>q!==p);if(!gm.nt[k].length)delete gm.nt[k]}SND.play('place');buzz(12);setTimeout(()=>jolt('thud'),0);const rc=el.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+rc.height/2);
    const nm=names();const badC=S.live&&G.clues.find(cl=>(cl.p===p||cl.q===p)&&clueState(cl,gm.place)==='bad');
    const nxt=gm.place.findIndex(v=>v<0);if(nxt>=0)tool=nxt;msg('');
    if(badC){const who=nm[badC.p];if(CHARS[who])say(who,`${esc(pickL(LINES[who].bad))} <span class="hint2">"${firstP(badC,nm).replace(/<[^>]+>/g,'')}"</span>`,'bad');else say(GUIDE[S.world],`De sporen rond ${esc(who)} kloppen zo niet.`,'bad');SND.play('bad')}
    else if(p<G.N-1)say(nm[p],`"${esc(pickL(LINES[nm[p]].place))}"`,'',1800);
    save();render();return}
   msg('');save();render()});
+ const nb=$('noteB');if(nb)nb.onclick=()=>{NOTE=!NOTE;if(NOTE&&typeof tool!=='number')tool=gm.place.findIndex(v=>v<0)>=0?gm.place.findIndex(v=>v<0):0;SND.play('tick');msg(NOTE?'Notitiemodus: tik vakken voor een stipje.':'');render()};
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=b.dataset.t==='x'?'x':+b.dataset.t;SPK=null;msg('');SND.play('tick');render()});
  document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(gm.solved)return;const p=+b.dataset.cp;tool=p;const nm=names();
-  SPK=null;msg('');SND.play('tick');render()});
+  SPK=null;msg('');SND.play('tick');if(document.body.classList.contains('pv-c'))setPV('b');render()});
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{gm.done[b.dataset.c]=!gm.done[b.dataset.c];SND.play('tick');save();render()});
  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{gm.acc=+b.dataset.a;SND.play('tick');save();render();msg('Goed gekozen? Druk op Controleer om je beschuldiging te bevestigen.')});
 }
@@ -1124,6 +1250,9 @@ $('check').onclick=()=>{const gm=S.game;if(gm.solved){showWin(false);return}cons
  if(gm.camp!=null){const arr=S.camp[S.world];const prev=arr[gm.camp]||0;arr[gm.camp]=Math.max(prev,starsOf(gm));gm.chDone=gm.camp%4===3&&!prev;if(gm.camp===11)give(S.world==='arena'?'zero':'nachtraaf')}
  if(gm.daily){const dl=S.daily;if(dl.last!==gm.daily){dl.streak=dl.last===dayOff(gm.daily,-1)?(dl.streak||0)+1:1;dl.last=gm.daily;dl.best=Math.max(dl.best||0,dl.streak);gm.dstreak=dl.streak;give('dag');if(dl.streak>=7)give('week')}}if(gm.el<180000&&gm.hints<=1)give('snel');if(S.level==='gemiddeld')give('gem');if(S.level==='moeilijk')give('moeilijk');
  if(S.worlds.academie&&S.worlds.arena)give('werelden');if(S.solved>=5)give('vijf');if(S.solved>=10)give('tien');if((S.hardClean||0)>=3)give('onfeilbaar');
+ let coin=starsOf(gm)*15+(gm.dstreak?40:0);const wc=weekCh();gm.chalDone=[];
+ wc.forEach(c=>{if(S.week.done[c.id])return;S.week.prog[c.id]=(S.week.prog[c.id]||0)+c.f(gm);if(S.week.prog[c.id]>=c.g){S.week.done[c.id]=1;coin+=c.r;gm.chalDone.push(c.t)}});
+ S.coins+=coin;gm.coins=coin;
  gm.earn=earn;save();render();msg('');showWin(true)};
 
 function showWin(fresh){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];const m=nm[G.murderer],c=CHARS[m];
@@ -1137,6 +1266,8 @@ function showWin(fresh){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];const m=n
  <div class="stars">${[0,1,2].map(i=>STAR).join('')}</div>
  <div class="wstats"><span>Tijd <b>${fmt(gm.el)}</b>${gm.rec?' <i class="rec">Nieuw record!</i>':''}</span><span>Hints <b>${gm.hints}</b>${gm.tips?` · tips <b>${gm.tips}</b>`:''}</span><span>Totaal opgelost <b>${S.solved}</b></span></div>
  ${gm.dstreak?`<div class="dline">${FLAME}<span>Zaak van de dag opgelost! <b>${gm.dstreak} ${gm.dstreak===1?'dag':'dagen'} op rij</b></span></div>`:''}
+ ${gm.coins?`<div class="coinl">${COIN}<b>+${gm.coins}</b> Schaduwmunten${(gm.chalDone||[]).length?` <span class="hint2">(waarvan een weekopdracht!)</span>`:''}</div>`:''}
+ ${(gm.chalDone||[]).length&&fresh?`<div class="newb">${gm.chalDone.map(t=>`<span class="nb">${CROWN.replace('width="24" height="24"','width="22" height="22"')}Opdracht voltooid: ${esc(t)}</span>`).join('')}</div>`:''}
  <div class="xpline"><div class="xpt"><span>${gm.xpg?`<b>+${gm.xpg} ★</b> · `:''}${esc(rk.name)}</span><span>${rk.next?`nog ${rk.need} ★ tot ${esc(rk.next)}`:'Hoogste rang!'}</span></div><div class="bar"><i style="width:${rk.pct}%"></i></div></div>
  ${gm.rankUp&&fresh?`<div class="newb"><span class="nb rk">Nieuwe rang: ${esc(rk.name)}</span></div>`:''}
  ${(gm.earn||[]).length?`<div class="newb">${gm.earn.map(id=>{const b=BADGES.find(x=>x.id===id);return `<span class="nb"><svg viewBox="0 0 24 24">${b.ic}</svg>Nieuw: ${esc(b.n)}</span>`}).join('')}</div>`:''}
@@ -1180,14 +1311,16 @@ $('hint').onclick=()=>{const gm=S.game;if(gm.solved||gm.brief)return;const nm=na
  const nxt=gm.place.findIndex(v=>v<0);tool=nxt>=0?nxt:e.p;save();render();showBoard();SND.play('place');buzz(12);
  const el=document.querySelector(`.cell[data-i="${e.cell}"]`);if(el){el.classList.add('hint');const rc=el.getBoundingClientRect();FX.boom(rc.left+rc.width/2,rc.top+rc.height/2,24)}
  msg(`Hint: ${B(n)} staat nu op de goede plek.`,'good')};
-$('undo').onclick=()=>{const gm=S.game;if(gm.solved)return;HL=[];const u=UNDO.pop();if(!u){msg('Er is niets om terug te zetten.');return}const o=JSON.parse(u);gm.place=o.p;gm.x=o.x;gm.acc=o.a;SND.play('remove');save();render()};
-$('clear').onclick=()=>{const gm=S.game;if(gm.solved)return;UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc}));gm.place.fill(-1);gm.x={};gm.acc=null;tool=0;save();render();msg('Het bord is leeg. Met Terug zet je alles weer terug.')};
+$('undo').onclick=()=>{const gm=S.game;if(gm.solved)return;HL=[];const u=UNDO.pop();if(!u){msg('Er is niets om terug te zetten.');return}const o=JSON.parse(u);gm.place=o.p;gm.x=o.x;gm.acc=o.a;if(o.n)gm.nt=o.n;SND.play('remove');save();render()};
+$('clear').onclick=()=>{const gm=S.game;if(gm.solved)return;UNDO.push(JSON.stringify({p:gm.place,x:gm.x,a:gm.acc}));gm.place.fill(-1);gm.x={};gm.nt={};gm.acc=null;tool=0;save();render();msg('Het bord is leeg. Met Terug zet je alles weer terug.')};
 $('new').onclick=()=>{newGame();render();msg('Nieuwe zaak! Kies een personage en tik op een vak.');SND.play('whoosh')};
 $('help').onchange=e=>{S.help=e.target.checked;save();render()};
 $('live').onchange=e=>{S.live=e.target.checked;save();render()};
 document.querySelectorAll('#level button').forEach(b=>b.onclick=()=>{if(S.level===b.dataset.l)return;S.level=b.dataset.l;newGame();render();msg('');SND.play('whoosh')});
 document.querySelectorAll('.wcard').forEach(b=>b.onclick=()=>goWorld(b.dataset.w));
 $('hDaily').onclick=()=>{const D=dailyInfo();S.world=D.w;S.level='gemiddeld';if(!(S.game&&S.game.daily===D.d)){newGame(D.seed);S.game.daily=D.d;save()}goWorld(D.w)};
+$('hWeek').onclick=()=>{renderWeek();openOv('weekov')};
+$('hShop').onclick=()=>{shopT='frame';renderShop();openOv('shopov')};
 $('hStory').onclick=()=>openCamp(S.camp.arena.filter(Boolean).length>S.camp.academie.filter(Boolean).length?'arena':'academie');
 $('back').onclick=()=>wipe('hub',toHub);
 document.querySelectorAll('#wsw button').forEach(b=>b.onclick=()=>{if(b.dataset.ws!==S.world){heroShown='';goWorld(b.dataset.ws);msg('')}});
@@ -1234,7 +1367,7 @@ if(!reduce){FX.start();requestAnimationFrame(par)}
 window.claude?.hot?.snapshot?.(()=>S);
 function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt&&!S.game.brief){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0}
  if(S.screen==='game'){sprite(S.world);ensure();document.body.classList.add('in');FX.setWorld(S.world);render()}else{FX.setWorld('hub');renderHub()}
- if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=3;save()}else if(S.newV!==3){S.newV=3;save();openOv('newov')}}
+ if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=4;save()}else if(S.newV!==4){S.newV=4;save();openOv('newov')}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 $('spLogo').innerHTML=[...'Schaduwzaak'].map((c,i)=>`<span style="animation-delay:${.15+i*.07}s">${c}</span>`).join('');
 document.body.classList.add('splashing');
