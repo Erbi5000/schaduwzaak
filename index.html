@@ -534,6 +534,8 @@ img.aib{object-position:50% 8%}
 .w-arena .cell .rl{background:#1a120c;border-left:3px solid #ff8a3a;border-radius:0;color:#ffe2c4}
 .w-academie .board{--border:#7a5a32}
 .cell .ic{filter:drop-shadow(0 3px 3px rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(0,0,0,.35))}
+.w-academie .cell .ic{filter:url(#pA) drop-shadow(0 3px 3px rgba(0,0,0,.6)) drop-shadow(0 0 8px rgba(120,150,255,.25))}
+.w-arena .cell .ic{filter:url(#pB) drop-shadow(0 3px 3px rgba(0,0,0,.65)) drop-shadow(0 0 8px rgba(255,140,60,.2))}
 /* v2: aanwijzingen in de ballon */
 .bubble .mc{display:block;margin:1px 0}
 .bubble .mc.o{color:var(--soft)}
@@ -721,6 +723,37 @@ button:active:not(:disabled){transform:scale(.95)}
 <body class="w-academie">
 <div id="bg"><div class="sc" id="scA"></div><div class="sc" id="scB"></div><canvas id="fx"></canvas><div class="vign"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="spr"></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="pA" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="3" seed="4" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale=".55" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feGaussianBlur in="d" stdDeviation=".18" result="s"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="ab"/>
+ <feDiffuseLighting in="ab" surfaceScale="3" diffuseConstant="1.15" lighting-color="#e6ecff" result="lt"><feDistantLight azimuth="235" elevation="38"/></feDiffuseLighting>
+ <feComposite in="s" in2="lt" operator="arithmetic" k1="1.05" k2="0" k3="0" k4="0" result="sh"/>
+ <feColorMatrix in="n" type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1 0 0 0 -.45" result="g"/>
+ <feComposite in="g" in2="sh" operator="in" result="g2"/>
+ <feBlend in="sh" in2="g2" mode="overlay" result="tx"/>
+ <feColorMatrix in="tx" type="matrix" values=".78 .1 .06 0 0  .06 .8 .1 0 0  .08 .12 .95 0 .02  0 0 0 1 0" result="gr"/>
+ <feMorphology in="SourceAlpha" operator="dilate" radius=".35" result="ol"/>
+ <feFlood flood-color="#0a0b1c" flood-opacity=".85"/><feComposite in2="ol" operator="in" result="olc"/>
+ <feMerge><feMergeNode in="olc"/><feMergeNode in="gr"/></feMerge></filter>
+<filter id="pB" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="3" seed="9" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale=".55" xChannelSelector="R" yChannelSelector="G" result="d"/>
+ <feGaussianBlur in="d" stdDeviation=".18" result="s"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="ab"/>
+ <feDiffuseLighting in="ab" surfaceScale="3" diffuseConstant="1.15" lighting-color="#ffe2c2" result="lt"><feDistantLight azimuth="300" elevation="35"/></feDiffuseLighting>
+ <feComposite in="s" in2="lt" operator="arithmetic" k1="1.05" k2="0" k3="0" k4="0" result="sh"/>
+ <feColorMatrix in="n" type="matrix" values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1 0 0 0 -.4" result="g"/>
+ <feComposite in="g" in2="sh" operator="in" result="g2"/>
+ <feBlend in="sh" in2="g2" mode="overlay" result="tx"/>
+ <feColorMatrix in="tx" type="matrix" values=".95 .07 .02 0 .02  .04 .9 .04 0 0  .02 .06 .86 0 0  0 0 0 1 0" result="gr"/>
+ <feMorphology in="SourceAlpha" operator="dilate" radius=".35" result="ol"/>
+ <feFlood flood-color="#160a04" flood-opacity=".9"/><feComposite in2="ol" operator="in" result="olc"/>
+ <feMerge><feMergeNode in="olc"/><feMergeNode in="gr"/></feMerge></filter>
+</defs></svg>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="igWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3418"/><stop offset=".5" stop-color="#8a5a2e"/><stop offset="1" stop-color="#4a2a12"/></linearGradient><linearGradient id="igWoodL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b47a44"/><stop offset="1" stop-color="#6e4420"/></linearGradient><linearGradient id="igStone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa1ad"/><stop offset=".45" stop-color="#e2e6ec"/><stop offset="1" stop-color="#7f8794"/></linearGradient><linearGradient id="igStoneD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a828f"/><stop offset=".45" stop-color="#c3c9d2"/><stop offset="1" stop-color="#666e7b"/></linearGradient><radialGradient id="igMarble" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d4d9e2"/><stop offset="1" stop-color="#8a93a3"/></radialGradient><radialGradient id="igRug" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#b8324a"/><stop offset="1" stop-color="#7a1a2e"/></radialGradient><radialGradient id="igGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></radialGradient><linearGradient id="igBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#8a5f1a"/></linearGradient><linearGradient id="igWax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9cdb4"/><stop offset=".4" stop-color="#fffaf0"/><stop offset="1" stop-color="#c9b996"/></linearGradient><linearGradient id="igFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0301a"/><stop offset=".45" stop-color="#ff8a2a"/><stop offset="1" stop-color="#ffd166"/></linearGradient><radialGradient id="igIron" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#5a5e6e"/><stop offset=".6" stop-color="#2a2c36"/><stop offset="1" stop-color="#101016"/></radialGradient><radialGradient id="igPotion" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#b8ffcf"/><stop offset=".5" stop-color="#3fe07a"/><stop offset="1" stop-color="#138a44"/></radialGradient><radialGradient id="igCGlow"><stop offset="0" stop-color="#7fdcff" stop-opacity=".55"/><stop offset="1" stop-color="#7fdcff" stop-opacity="0"/></radialGradient><linearGradient id="igCrys" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6fd2f5"/><stop offset=".5" stop-color="#bff1ff"/><stop offset=".51" stop-color="#4fb8e6"/><stop offset="1" stop-color="#2a86bf"/></linearGradient><linearGradient id="igPine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a7a3c"/><stop offset="1" stop-color="#1a5a2a"/></linearGradient><linearGradient id="igPineL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a9a4a"/><stop offset="1" stop-color="#236a32"/></linearGradient><linearGradient id="igPineD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22663a"/><stop offset="1" stop-color="#134a22"/></linearGradient><radialGradient id="igRock" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#c8ccd2"/><stop offset=".6" stop-color="#8a8f96"/><stop offset="1" stop-color="#55595f"/></radialGradient><radialGradient id="igWater" cx=".55" cy=".4" r=".75"><stop offset="0" stop-color="#5cb8e8"/><stop offset=".6" stop-color="#2d6fa3"/><stop offset="1" stop-color="#143c63"/></radialGradient><radialGradient id="igFGlow"><stop offset="0" stop-color="#ffb347" stop-opacity=".6"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient><radialGradient id="igLeaf" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#7ac65a"/><stop offset="1" stop-color="#2f7a2a"/></radialGradient><radialGradient id="igLeafD" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#4f9a3a"/><stop offset="1" stop-color="#1f5a1e"/></radialGradient><radialGradient id="igBerry" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a8a"/><stop offset=".6" stop-color="#d42a3a"/><stop offset="1" stop-color="#7a0a1a"/></radialGradient></defs></svg>
 
 <main id="hub" class="screen">
