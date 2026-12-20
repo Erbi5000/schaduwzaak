@@ -973,6 +973,8 @@ button:active:not(:disabled){transform:scale(.95)}
 <div class="ov" id="briefov"><div class="ovc glass brief" id="briefc"></div></div>
 <div class="ov" id="newov"><div class="ovc glass" style="width:min(560px,100%)"><button class="ib x-close" data-close>✕</button><h2>Nieuw in Schaduwzaak</h2>
 <ul class="newl">
+<li><b>Zes nieuwe slachtoffers.</b> Professor Vael, Meester Ashby en Madame Duval in de academie, Coach Brann, Dokter Holt en Silas Vane in de arena. In het verhaal blijven Morrow en Kael.</li>
+<li><b>Bewegende verhaalscènes</b> aan het begin van elke verhaalzaak, en een introfilmpje op het startscherm.</li>
 <li><b>Twee nieuwe personages: Milou en Olaf.</b> Milou, de bolleboos met haar boek, en Olaf, de stoerste van allemaal. Je komt ze tegen in beide werelden. Bekijk ze bij Dossiers.</li>
 <li><b>Rustiger spelscherm.</b> Het hele bord, alle personages en de knoppen passen nu in één scherm. De moeilijkheid kies je voortaan als je een nieuwe zaak start.</li>
 <li><b>Je eigen zaaknummers.</b> Geen lange codes meer: gewoon Zaak 1, 2, 3 en verder.</li>
@@ -1052,9 +1054,9 @@ const TH={
    {story:(v,k)=>`Middernacht. <b>${v}</b> ligt in een diepe, betoverde slaap. Iemand heeft een vloek over hem uitgesproken. Nog ${k} leerlingen waren wakker. Wie was het?`,win:'Vloek verbroken'},
    {story:(v,k)=>`De oude sterrenkaart van <b>${v}</b> is verdwenen. Hij was even ingedut en merkte niets. Nog ${k} leerlingen waren wakker. Wie is de dief?`,win:'Dief ontmaskerd'},
    {story:(v,k)=>`Iemand deed een slaapdrank in de thee van <b>${v}</b>. Nu ligt hij bewusteloos en is zijn toverstaf weg. Nog ${k} leerlingen waren wakker. Wie zat erachter?`,win:'Mysterie ontrafeld'},
-   {story:(v,k)=>`De gouden zandloper uit het kantoor van <b>${v}</b> is verdwenen. Zonder zandloper staat de tijd in de academie stil. Nog ${k} leerlingen waren wakker. Wie heeft hem?`,win:'Dief ontmaskerd'},
+   {story:(v,k)=>`De gouden zandloper uit het kantoor van <b>${v}</b> is verdwenen. Zonder zandloper staat de tijd in de academie stil. Nog ${k} leerlingen waren wakker. Wie heeft de zandloper?`,win:'Dief ontmaskerd'},
    {story:(v,k)=>`<b>${v}</b> ligt bewusteloos onder aan de wenteltrap. Hij is niet gevallen: iemand gaf hem een duw. Nog ${k} leerlingen waren wakker. Wie was het?`,win:'Dader ontmaskerd'},
-   {story:(v,k)=>`Alle cijfers in het examenboek van <b>${v}</b> zijn vannacht veranderd, in een handschrift dat bijna op het zijne lijkt. Nog ${k} leerlingen waren wakker. Wie is de vervalser?`,win:'Vervalser ontmaskerd'},
+   {story:(v,k)=>`Alle cijfers in het examenboek van <b>${v}</b> werden vannacht veranderd, in een handschrift dat bijna op het zijne lijkt. Nog ${k} leerlingen waren wakker. Wie is de vervalser?`,win:'Vervalser ontmaskerd'},
    {story:(v,k)=>`De kooi van Nox, de zilveren raaf van <b>${v}</b>, staat open en de raaf is gevlogen. Nog ${k} leerlingen waren wakker. Wie opende de kooi?`,win:'Mysterie ontrafeld'},
    {story:(v,k)=>`<b>${v}</b> is in steen veranderd, midden in een zin. Alleen wie de spreuk uitsprak, kan hem terugtoveren. Nog ${k} leerlingen waren wakker. Wie was het?`,win:'Betovering verbroken'},
    {story:(v,k)=>`Het zegel van een geheime brief aan <b>${v}</b> is verbroken en de brief is gelezen. Nog ${k} leerlingen waren wakker. Wie is de spion?`,win:'Spion ontmaskerd'},
@@ -1155,7 +1157,12 @@ const POOL=['Raven','Lillith','Kaida','Nyra','Luna','Elian','Kaden','Devi','Milo
 const NUMW=['nul','één','twee','drie','vier','vijf','zes'];
 function cast(){let x=(G.seed>>>0)||1;const r=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296};
  const a=POOL.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,G.N-1)}
-function names(){return [...cast(),TH[S.world].victim]}
+const VLIST={academie:[{n:'Professor Morrow',k:'victim_academie'},{n:'Professor Vael',k:'v_vael',f:1},{n:'Meester Ashby',k:'v_ashby'},{n:'Madame Duval',k:'v_duval',f:1}],
+ arena:[{n:'Mentor Kael',k:'victim_arena'},{n:'Coach Brann',k:'v_brann'},{n:'Dokter Holt',k:'v_holt',f:1},{n:'Silas Vane',k:'v_vane'}]};
+const VIC=(w=S.world)=>{const L=VLIST[w];const g=S.game;return L[(g&&g.world===w&&g.vk)||0]||L[0]};
+const vicOf=(n,w)=>VLIST[w].find(v=>v.n===n);
+const gend=t=>!VIC().f?t:t.replace(/\bHij\b/g,'Zij').replace(/\bhij\b/g,'zij').replace(/\bhem\b/g,'haar').replace(/\bzijn\b/g,'haar').replace(/het zijne/g,'het hare');
+function names(){return [...cast(),VIC().n]}
 
 // sprite met portretten
 const built={};
@@ -1163,8 +1170,8 @@ function sprite(world){if(built[world])return;built[world]=1;let h='';
  POOL.forEach(n=>h+=`<symbol id="P-${n}-${world}" viewBox="0 0 200 240">${portraitSVG(n,world)}</symbol>`);
  h+=`<symbol id="V-${world}" viewBox="0 0 200 240">${victimSVG(world)}</symbol>`;
  $('spr').insertAdjacentHTML('beforeend',h)}
-const ref=(n,w)=>n===TH[w].victim?`V-${w}`:`P-${n}-${w}`;
-const artKey=(n,w)=>n===TH[w].victim?'victim_'+w:n;
+const ref=(n,w)=>vicOf(n,w)?`V-${w}`:`P-${n}-${w}`;
+const artKey=(n,w)=>{const v=vicOf(n,w);return v?v.k:n};
 const face0=(n,w=S.world)=>`<svg viewBox="52 62 96 96" aria-hidden="true"><use href="#${ref(n,w)}" width="200" height="240"/></svg>`;
 const bust0=(n,w=S.world,vb='0 0 200 240')=>`<svg viewBox="${vb}" aria-hidden="true"><use href="#${ref(n,w)}" width="200" height="240"/></svg>`;
 const face=(n,w=S.world)=>{const k=artKey(n,w);return ART['face_'+k]?`<img class="ai" src="${ART['face_'+k]}" alt="">`:ART['char_'+k]?`<img class="ai aif" src="${ART['char_'+k]}" alt="">`:face0(n,w)};
@@ -1196,7 +1203,7 @@ function clueHTML(cl,nm){const t=TH[S.world];const B=n=>`<b style="--c2:${colOf(
 function newGame(seed){UNDO=[];lastPlaced=-1;
  const t=TH[S.world];const sd=seed||Math.floor(Math.random()*1e9)+1;
  const g=ENG.generate(S.level,t,sd);if(!g){return newGame()}
- S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,tips:0,t0:Date.now(),el:0,solved:false,acc:null,brief:true,pausedAt:Date.now()};if(!seed){S.cn=(S.cn==null?(S.solved||0):S.cn)+1;S.game.no=S.cn}
+ S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,tips:0,t0:Date.now(),el:0,solved:false,acc:null,brief:true,pausedAt:Date.now()};if(!seed){S.cn=(S.cn==null?(S.solved||0):S.cn)+1;S.game.no=S.cn;S.game.vk=Math.floor(Math.random()*VLIST[S.world].length)}
  if(!seed){const n=t.cases.length;S.rc=S.rc||{};const r=S.rc[S.world]=(S.rc[S.world]||[]).filter(x=>x<n);const free=[...Array(n).keys()].filter(x=>!r.includes(x));const ci=free[Math.floor(Math.random()*free.length)];S.game.ci=ci;r.push(ci);while(r.length>Math.min(8,n-2))r.shift()}G=g;tool=0;HL=[];save()}
 let HL=[],LP=0,NOTE=false;
 function caseLbl(gm){if(gm.daily)return 'Zaak van de dag';if(gm.camp!=null){const cp=CAMP[S.world].ch[Math.floor(gm.camp/4)];return cp.n+' · zaak '+(gm.camp%4+1)}if(!gm.no){S.cn=(S.cn==null?(S.solved||0):S.cn)+1;gm.no=S.cn}return 'Zaak '+gm.no}
@@ -1205,10 +1212,10 @@ function showBrief(){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];
  $('briefc').innerHTML=`${cp?`<div class="bimg" style="background-image:url(${storyImg(S.world,Math.floor(gm.camp/4))})">${clipV(S.world,gm.camp===11?3:Math.floor(gm.camp/4))}</div>`:''}<span class="kick">${cp?`${cp.n} · zaak ${gm.camp%4+1} van 4`:caseLbl(gm)} · ${N}×${N}</span>
  <h2>${cp?esc(gm.camp===11?'Finale: '+cp.t:cp.t):(S.world==='arena'?'Nieuwe opdracht':'Een nieuw mysterie')}</h2>${cp&&gm.camp%4===0?`<p class="bchap">${esc(cp.d)}</p>`:''}
  ${cp||gm.daily?`<p class="bchap">Niveau: ${esc(S.level)}</p>`:`<div class="seg blv" id="blevel">${['makkelijk','gemiddeld','moeilijk'].map(l=>`<button data-l="${l}" class="${S.level===l?'on':''}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>`}
- <div class="bvic"><div class="vic">${face(t.victim)}</div><p class="story">${CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()))}</p></div>
+ <div class="bvic"><div class="vic">${face(VIC().n)}</div><p class="story">${gend(CASE().story(esc(VIC().n),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase())))}</p></div>
  <div class="bsub">${S.world==='arena'?'De spelers':'De verdachten'}</div>
  <div class="bsus">${nm.slice(0,N-1).map((n,k)=>`<div class="bs" style="--c:${colOf(n)};animation-delay:${.25+k*.12}s"><span class="pf">${face(n)}</span><b>${esc(n)}</b><small>${esc(CHARS[n].role.replace('De ',''))}</small></div>`).join('')}</div>
- <p class="bnote">Eén van hen stond als enige bij ${esc(t.victim)} in de kamer. Zet iedereen op de goede plek en ontmasker de dader.</p>
+ <p class="bnote">Eén van hen stond als enige bij ${esc(VIC().n)} in de kamer. Zet iedereen op de goede plek en ontmasker de dader.</p>
  <button class="btn main" id="bStart">${S.world==='arena'?'Start de missie':'Start het onderzoek'}</button>`;
  $('briefov').classList.add('on');$('bStart').onclick=startCase;
  document.querySelectorAll('#blevel button').forEach(b=>b.onclick=()=>{if(S.level===b.dataset.l)return;S.level=b.dataset.l;newGame();S.cn--;S.game.no=S.cn;save();showBrief();render();SND.play('tick')})}
@@ -1366,7 +1373,7 @@ function myClues(p,nm){const N=G.N;const own=G.clues.filter(c=>c.p===p).map(c=>p
  const oth=G.clues.filter(c=>c.q===p).map(c=>`<span class="mc o">${clueHTML(c,nm)}</span>`);return own.concat(oth).join('')}
 
 function renderHero(nm){const W=S.world;const fresh=SPK&&Date.now()-SPK.t<(SPK.d||6000);
- let n=fresh?SPK.n:((typeof tool==='number')?nm[tool]:GUIDE[W]);const v=n===TH[W].victim;if(v&&!fresh)n=GUIDE[W];
+ let n=fresh?SPK.n:((typeof tool==='number')?nm[tool]:GUIDE[W]);const v=n===VIC().n;if(v&&!fresh)n=GUIDE[W];
  const c=CHARS[n]||{col:'#ff3355',role:'Slachtoffer',quote:''};
  const hz=$('hero2');hz.style.setProperty('--hc',c.col);
  if(heroShown!==n+W){$('hart').innerHTML=full(n,W);$('hface').innerHTML=face(n);heroShown=n+W}
@@ -1387,8 +1394,8 @@ function render(){
  document.querySelectorAll('#level button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.level));
  $('help').checked=S.help;$('live').checked=!!S.live;
  const N=G.N,gm=S.game,nm=names();
- $('story').innerHTML=CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()));
- $('vic').innerHTML=face(t.victim);
+ $('story').innerHTML=gend(CASE().story(esc(VIC().n),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase())));
+ $('vic').innerHTML=face(VIC().n);
  const bst=(S.best||{})[S.world+'|'+S.level];$('caseno').innerHTML=`<span>${caseLbl(gm)}</span><span>${S.level} · ${N}×${N}${bst?` · record ${fmt(bst)}`:''}</span>`;
  $('board').style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;$('board').style.gridTemplateRows=`repeat(${N},minmax(0,1fr))`;$('rowLabs').style.gridTemplateRows=`repeat(${N},1fr)`;
  $('rowLabs').innerHTML=[...Array(N)].map((_,r)=>`<span>${r+1}</span>`).join('');
@@ -1637,7 +1644,7 @@ if(!reduce){FX.start();requestAnimationFrame(par)}
 window.claude?.hot?.snapshot?.(()=>S);
 function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt&&!S.game.brief&&S.screen==="game"){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0;S.game.qp=0}
  if(S.screen==='game'){sprite(S.world);ensure();document.body.classList.add('in');FX.setWorld(S.world);render()}else{FX.setWorld('hub');renderHub()}
- if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=7;save()}else if(S.newV!==7){S.newV=7;save();openOv('newov')}}
+ if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=8;save()}else if(S.newV!==8){S.newV=8;save();openOv('newov')}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 $('spLogo').innerHTML=[...'Schaduwzaak'].map((c,i)=>`<span style="animation-delay:${.15+i*.07}s">${c}</span>`).join('');
 document.body.classList.add('splashing');
