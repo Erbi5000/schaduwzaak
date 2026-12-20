@@ -330,7 +330,7 @@ body.paused #board{filter:blur(14px)}
 .w-arena .hero2{border-radius:4px}
 .hnav{flex:none;width:26px;height:44px;border-radius:10px;font:700 24px/1 Inter;color:var(--soft);background:rgba(255,255,255,.06);border:1px solid var(--line);display:grid;place-items:center;padding:0}
 .hnav:active{transform:scale(.9);background:rgba(255,255,255,.15)}
-.hero2{touch-action:pan-y;overflow:hidden;min-height:76px;box-sizing:border-box}.hero2 .bubble{min-width:0}html,body{overflow-x:hidden}@media (max-width:900px) and (orientation:portrait){.hero2{height:90px;min-height:0}.hero2 .bubble{max-height:100%;overflow-y:auto;overflow-x:hidden;padding:0 2px 0 6px!important;overscroll-behavior:contain;scrollbar-width:none}.hero2 .bubble::-webkit-scrollbar{display:none}}.hero2.sl-l .bubble,.hero2.sl-l .hface{animation:slL .3s cubic-bezier(.2,.9,.2,1)}.hero2.sl-r .bubble,.hero2.sl-r .hface{animation:slR .3s cubic-bezier(.2,.9,.2,1)}
+.hero2{touch-action:pan-y;overflow:hidden;min-height:76px;box-sizing:border-box}.hero2 .bubble{min-width:0}html,body{overflow-x:hidden}@media (max-width:900px) and (orientation:portrait){.hero2{height:90px;min-height:0}.hero2 .bubble{max-height:100%;overflow-y:auto;overflow-x:hidden;padding:0 2px 0 6px!important;line-height:1.28;overscroll-behavior:contain;scrollbar-width:none}.hero2 .bubble::-webkit-scrollbar{display:none}}.hero2.sl-l .bubble,.hero2.sl-l .hface{animation:slL .3s cubic-bezier(.2,.9,.2,1)}.hero2.sl-r .bubble,.hero2.sl-r .hface{animation:slR .3s cubic-bezier(.2,.9,.2,1)}
 @keyframes slL{from{opacity:0;transform:translateX(28px)}}@keyframes slR{from{opacity:0;transform:translateX(-28px)}}
 .hero2 .hart{display:none}
 .hero2 .hface{display:block;width:50px;height:50px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--hc);box-shadow:0 0 16px var(--hc);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--hc) 45%,#111),#0a0a14)}
@@ -1313,7 +1313,8 @@ function renderHero(nm){const W=S.world;const fresh=SPK&&Date.now()-SPK.t<(SPK.d
  else if($('msg').textContent){$('btext').innerHTML=$('msg').innerHTML}
  else if(typeof tool==='number'){const mc=myClues(tool,nm);const tn=nm[tool];
   $('btext').innerHTML=(tool===G.N-1?`<span class="hint2">Sporenonderzoek rond ${esc(tn)}:</span>`:'')+(mc||`<span class="mc">${tool===G.N-1?'Geen sporen.':'"Over mij weet je niets. Gebruik de regels!"'}</span>`)+`<span class="hint2 tap">Tik op een vak om ${esc(tn.split(' ').pop())} neer te zetten.</span>`}
- else $('btext').innerHTML=esc(TIPS[W][tipI%TIPS[W].length])}
+ else $('btext').innerHTML=esc(TIPS[W][tipI%TIPS[W].length]);fitHero()}
+function fitHero(){const b=$('bubble');if(!b)return;b.style.fontSize='';b.scrollTop=0;if(!matchMedia('(max-width:900px) and (orientation:portrait)').matches)return;let f=parseFloat(getComputedStyle(b).fontSize),k=0;while(b.scrollHeight>b.clientHeight+1&&f>10.5&&k++<12){f-=.5;b.style.fontSize=f+'px'}}
 function renderProg(nm){const gm=S.game,N=G.N,pl=gm.place.filter(i=>i>=0).length,nd=Object.values(gm.done).filter(Boolean).length;
  $('prog').innerHTML=`<div class="prow"><span>Voortgang</span><b>${pl} / ${N}</b></div><div class="bar"><i style="width:${pl/N*100}%"></i></div><div class="prow"><span>Aanwijzingen afgestreept</span><span>${nd} / ${G.clues.length}</span></div>`}
 function render(){
