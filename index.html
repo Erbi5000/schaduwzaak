@@ -348,6 +348,13 @@ body.paused #board{filter:blur(14px)}
  body.pv-c .glay>.right{animation:pvin .35s cubic-bezier(.2,.9,.2,1)}body:not(.pv-c) .glay>.left{animation:pvin .35s cubic-bezier(.2,.9,.2,1)}}
 @keyframes pvin{from{opacity:0;transform:translateY(10px)}}
 /* notities */
+.btools{width:min(100%,600px);display:flex;justify-content:flex-end;margin:-4px 0 -6px}
+.nbtn{display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid var(--line);color:#ffe2a0;font-weight:700;font-size:13.5px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:.25s}
+.w-arena .nbtn{border-radius:3px;font:400 17px/1 'Bebas Neue';letter-spacing:.08em}
+.nbtn .sw{position:relative;width:34px;height:20px;border-radius:99px;background:rgba(255,255,255,.15);transition:.25s}
+.nbtn .sw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#cfd3e0;transition:.25s cubic-bezier(.3,1.4,.5,1)}
+.nbtn.on{background:rgba(255,209,102,.16);border-color:#ffd166;box-shadow:0 0 18px rgba(255,209,102,.35);color:#ffd166}
+.nbtn.on .sw{background:#ffd166}.nbtn.on .sw::after{left:17px;background:#2a1a00}
 .nts{position:absolute;inset:6%;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:flex-end;gap:2px;z-index:3;pointer-events:none}
 .nts i{width:clamp(11px,30%,18px);aspect-ratio:1;border-radius:50%;background:var(--c);color:#0a0a14;font:800 clamp(7px,1.6vw,10px)/1 Inter;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(0,0,0,.55),0 0 8px var(--c);animation:ntpop .25s cubic-bezier(.3,1.6,.5,1)}
 @keyframes ntpop{from{transform:scale(0)}}
@@ -790,6 +797,7 @@ button:active:not(:disabled){transform:scale(.95)}
   <div class="seg pvt" id="pvt"><button data-pv="b">Bord</button><button data-pv="c">Aanwijzingen <span class="pvn" id="pvn"></span></button></div>
   <section class="left">
    <div class="case glass"><div class="vic" id="vic"></div><div><div class="caseno" id="caseno"></div><p class="story" id="story"></p></div></div>
+   <div class="btools"><button class="nbtn" id="noteB" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span>Notities</span><i class="sw"></i></button></div>
    <div class="fwrap"><svg class="ring" id="ring" viewBox="0 0 400 400" aria-hidden="true"></svg>
    <div class="frame" id="frame">
     <span class="tagline" id="ftag"></span><i class="led l1"></i><i class="led l2"></i><i class="led l3"></i><i class="led l4"></i><i class="rune" style="left:4%;top:30%">ᚱ</i><i class="rune" style="right:3%;top:55%;animation-delay:3s">✧</i><i class="rune" style="left:46%;bottom:1%;animation-delay:6s">ᛉ</i><i class="rune" style="right:30%;top:0;animation-delay:4.5s">☾</i>
@@ -1202,7 +1210,6 @@ function render(){
   ${who>=0?`<div class="tok${who===N-1?' v':''}${i===lastPlaced?' pop':''}" style="--c:${colOf(nm[who])}">${face(nm[who])}</div>`:''}</div>`}
  $('board').innerHTML=h;lastPlaced=-1;
  $('tools').innerHTML=nm.map((n,p)=>{const v=p===N-1;return `<button class="sus${tool===p?' on':''}${gm.place[p]>=0?' placed':''}${v?' vt':''}" data-t="${p}" style="--c:${colOf(n)}"><span class="pf">${bust(n,S.world,'34 40 132 158')}</span><b>${esc(v?n.split(' ').pop():n)}</b><small>${v?'slachtoffer':esc(CHARS[n].role.replace('De ',''))}</small></button>`}).join('')
-  +`<button class="sus notb${NOTE?' on':''}" id="noteB" style="--c:#ffd166"><span class="pf" style="display:grid;place-items:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>Notitie</b><small>${NOTE?'aan':'uit'}</small></button>`
   +`<button class="sus${tool==='x'?' on':''}" data-t="x" style="--c:#8a90a8"><span class="pf" style="display:grid;place-items:center;font:800 24px Inter">✕</span><b>Streep</b><small>vak weg</small></button>`;
  const fz=$('focus');if(typeof tool==='number'&&!gm.solved){const n=nm[tool];fz.hidden=false;fz.style.setProperty('--c',colOf(n));
   fz.innerHTML=`<div class="fh"><span class="pf">${face(n)}</span><b>${esc(tool===N-1?'Sporen rond '+n:n)}</b>${gm.place[tool]>=0?'<i>staat op het bord</i>':''}</div>${myClues(tool,nm)||`<span class="mc">${tool===N-1?'Geen sporen.':'Geen eigen aanwijzingen. Gebruik de regels!'}</span>`}`}else fz.hidden=true;
@@ -1212,7 +1219,7 @@ function render(){
  const selN=typeof tool==='number'?tool:-1;
  $('clues').innerHTML=byP.map(({c,i})=>{const n=nm[c.p],vic=c.p===N-1,st=S.live?clueState(c,gm.place):'',inv=selN>=0&&(c.p===selN||c.q===selN);
   return `<div class="clue${gm.done[i]?' done':''}${st?' st-'+st:''}${KEYT[c.t]?' key':''}${inv?' inv':''}" data-c="${i}" style="--c:${colOf(n)}"><button class="pf" data-cp="${c.p}" aria-label="Kies ${esc(n)}">${face(n)}</button><span class="ct"><span class="who">${esc(vic?'Sporenonderzoek':n)}${KEYT[c.t]?'<i class="ktag">Sleutel</i>':''}</span>${vic?clueHTML(c,nm):'<q>'+firstP(c,nm)+'</q>'}</span><span class="stt">${st==='ok'?'✓':st==='bad'?'!':''}</span></div>`}).join('');
- const nd=Object.values(gm.done).filter(Boolean).length;$('ccount').textContent=`${nd}/${G.clues.length} afgestreept`;if($('pvn'))$('pvn').textContent=G.clues.length-nd;document.body.classList.toggle('noting',NOTE);
+ const nd=Object.values(gm.done).filter(Boolean).length;$('ccount').textContent=`${nd}/${G.clues.length} afgestreept`;if($('pvn'))$('pvn').textContent=G.clues.length-nd;$('noteB').classList.toggle('on',NOTE);$('noteB').setAttribute('aria-pressed',NOTE);document.body.classList.toggle('noting',NOTE);
  const all=gm.place.every(i=>i>=0);
  $('accuse').innerHTML=all&&!gm.solved?`<div class="accq">Iedereen staat. Wie is de dader?</div><div class="accs">${nm.slice(0,N-1).map((n,p)=>`<button class="sus${gm.acc===p?' on':''}" data-a="${p}" style="--c:${colOf(n)}"><span class="pf">${face(n)}</span><b>${esc(n)}</b></button>`).join('')}</div>`:'';
  $('timer').textContent=fmt(gm.solved?gm.el:(gm.pausedAt||Date.now())-gm.t0);
