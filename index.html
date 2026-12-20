@@ -348,7 +348,7 @@ body.paused #board{filter:blur(14px)}
  body.pv-c .glay>.right{animation:pvin .35s cubic-bezier(.2,.9,.2,1)}body:not(.pv-c) .glay>.left{animation:pvin .35s cubic-bezier(.2,.9,.2,1)}}
 @keyframes pvin{from{opacity:0;transform:translateY(10px)}}
 /* notities */
-.btools{width:min(100%,600px);display:flex;justify-content:flex-end;margin:-4px 0 -6px}
+.btools{width:min(100%,600px);display:flex;justify-content:flex-end;margin:2px 0 -6px}
 .nbtn{display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid var(--line);color:#ffe2a0;font-weight:700;font-size:13.5px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:.25s}
 .w-arena .nbtn{border-radius:3px;font:400 17px/1 'Bebas Neue';letter-spacing:.08em}
 .nbtn .sw{position:relative;width:34px;height:20px;border-radius:99px;background:rgba(255,255,255,.15);transition:.25s}
@@ -554,6 +554,7 @@ img.aib{object-position:50% 8%}
 .cell.cand::before{content:"";position:absolute;inset:2px;z-index:2;border-radius:6px;border:3px solid #ffe08a;background:rgba(255,224,138,.32);box-shadow:inset 0 0 22px rgba(255,214,110,.75),0 0 18px #ffd166;animation:candp 1.2s ease-in-out infinite;pointer-events:none}
 @keyframes candp{50%{opacity:.6}}
 .cell{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.cell{min-width:0;min-height:0;overflow:hidden}.cell img.ic.pic,.w-academie .cell img.ic.pic,.w-arena .cell img.ic.pic{position:absolute;left:8%;top:8%;width:84%;height:84%}
 /* ontmaskering */
 .wpf .qm{position:absolute;inset:0;display:grid;place-items:center;font:700 120px/1 'Cinzel',serif;color:var(--c);text-shadow:0 0 30px var(--c);opacity:0;z-index:3;pointer-events:none}
 .stamp{z-index:4}
@@ -1213,7 +1214,7 @@ function render(){
  $('story').innerHTML=CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()));
  $('vic').innerHTML=face(t.victim);
  const bst=(S.best||{})[S.world+'|'+S.level];$('caseno').innerHTML=`<span>${gm.daily?'Zaak van de dag':'Zaak #'+G.seed}</span><span>${S.level} · ${N}×${N}${bst?` · record ${fmt(bst)}`:''}</span>`;
- $('board').style.gridTemplateColumns=`repeat(${N},1fr)`;$('rowLabs').style.gridTemplateRows=`repeat(${N},1fr)`;
+ $('board').style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;$('board').style.gridTemplateRows=`repeat(${N},minmax(0,1fr))`;$('rowLabs').style.gridTemplateRows=`repeat(${N},1fr)`;
  $('rowLabs').innerHTML=[...Array(N)].map((_,r)=>`<span>${r+1}</span>`).join('');
  $('colLabs').style.gridTemplateColumns=`repeat(${N},1fr)`;$('colLabs').innerHTML=[...'ABCDEF'].slice(0,N).map(c=>`<span>${c}</span>`).join('');
  const first={};G.room.forEach((k,i)=>{if(first[k]==null)first[k]=i});
@@ -1240,7 +1241,7 @@ function render(){
  const selN=typeof tool==='number'?tool:-1;
  $('clues').innerHTML=byP.map(({c,i})=>{const n=nm[c.p],vic=c.p===N-1,st=S.live?clueState(c,gm.place):'',inv=selN>=0&&(c.p===selN||c.q===selN);
   return `<div class="clue${gm.done[i]?' done':''}${st?' st-'+st:''}${KEYT[c.t]?' key':''}${inv?' inv':''}" data-c="${i}" style="--c:${colOf(n)}"><button class="pf" data-cp="${c.p}" aria-label="Kies ${esc(n)}">${face(n)}</button><span class="ct"><span class="who">${esc(vic?'Sporenonderzoek':n)}${KEYT[c.t]?'<i class="ktag">Sleutel</i>':''}</span>${vic?clueHTML(c,nm):'<q>'+firstP(c,nm)+'</q>'}</span><span class="stt">${st==='ok'?'✓':st==='bad'?'!':''}</span></div>`}).join('');
- const nd=Object.values(gm.done).filter(Boolean).length;$('ccount').textContent=`${nd}/${G.clues.length} afgestreept`;if($('pvn'))$('pvn').textContent=G.clues.length-nd;$('noteB').classList.toggle('on',NOTE);$('noteB').setAttribute('aria-pressed',NOTE);document.body.classList.toggle('noting',NOTE);
+ const nd=Object.values(gm.done).filter(Boolean).length;$('ccount').textContent=`${nd}/${G.clues.length} afgestreept`;if($('pvn'))$('pvn').textContent=G.clues.length-nd;{const v=S.pv||'b';document.body.classList.toggle('pv-c',v==='c');document.querySelectorAll('[data-pv]').forEach(b=>b.classList.toggle('on',b.dataset.pv===v))}$('noteB').classList.toggle('on',NOTE);$('noteB').setAttribute('aria-pressed',NOTE);document.body.classList.toggle('noting',NOTE);
  const all=gm.place.every(i=>i>=0);
  $('accuse').innerHTML=all&&!gm.solved?`<div class="accq">Iedereen staat. Wie is de dader?</div><div class="accs">${nm.slice(0,N-1).map((n,p)=>`<button class="sus${gm.acc===p?' on':''}" data-a="${p}" style="--c:${colOf(n)}"><span class="pf">${face(n)}</span><b>${esc(n)}</b></button>`).join('')}</div>`:'';
  $('timer').textContent=fmt(gm.solved?gm.el:(gm.pausedAt||Date.now())-gm.t0);
