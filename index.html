@@ -577,7 +577,8 @@ img.aib{object-position:50% 8%}
  .seg button{min-height:30px;padding:4px 9px;font-size:12px}.w-arena .seg button{font-size:15px}
  .timer{padding:6px 8px;font-size:13px}
  .glay{--fw:calc(100dvh - 76px);gap:6px 10px;grid-template-columns:70px auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
-  grid-template-areas:"roster board case" "roster board side" "roster board acts"}
+  grid-template-areas:"nt board case" "roster board side" "roster board acts"}
+ .btools{grid-area:nt;width:auto;margin:0;justify-content:center}.btools .nbtn{padding:6px 6px;gap:4px}.btools .nbtn span{display:none}.btools .nbtn .sw{width:28px;height:18px}.btools .nbtn .sw::after{width:12px;height:12px}.btools .nbtn.on .sw::after{left:13px}
  .hero2,.prog{display:none}
  .roster{flex-direction:column;flex-wrap:nowrap;overflow-y:auto;overflow-x:hidden;justify-content:flex-start;align-self:stretch;padding:2px}
  .sus{width:66px;padding:4px 2px 5px;gap:1px}.sus .pf{width:44px;height:52px}.sus.on{transform:scale(1.04)}.sus small{display:none}.sus b{font-size:11px}
@@ -787,6 +788,54 @@ button:active:not(:disabled){transform:scale(.95)}
 @keyframes wf2{50%{box-shadow:inset 0 0 0 4px #ff3355,0 0 22px #ff3355;filter:brightness(1.3)}}
 @media (prefers-reduced-motion:reduce){.cell.deal,.tok.pop,.board::after{animation:none}}
 .clue.flashbad{animation:cfb .5s 3}@keyframes cfb{50%{box-shadow:inset 0 0 0 2px #ff3355,0 0 18px rgba(255,51,85,.6);background:rgba(255,51,85,.18)}}
+/* v27: review-fixes */
+.hubbar{flex-direction:column;align-items:center;gap:12px}
+.hbig{display:flex;gap:10px;justify-content:center;width:min(100%,520px)}.hbig .hb{flex:1 1 auto;justify-content:center;padding:12px 14px;gap:6px;white-space:nowrap}
+.hsm{display:flex;justify-content:space-around;gap:2px;padding:6px;border-radius:18px;width:min(100%,520px)}
+.w-arena .hsm{border-radius:4px}
+.hs{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border-radius:12px;font:700 11.5px Inter;color:var(--soft);transition:.2s;min-width:0}
+.hs svg{width:22px;height:22px;color:var(--ink,#fff)}.hs:active{background:rgba(255,255,255,.08)}
+.hs .pill{position:absolute;top:0;right:calc(50% - 30px);font-size:10px;padding:0 5px;font-style:normal}
+.sp-tap{display:inline-block;padding:11px 22px;border-radius:999px;background:rgba(6,6,18,.62);border:1px solid rgba(255,226,168,.55);box-shadow:0 0 24px rgba(255,200,120,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:14px;color:#fff1d2;text-shadow:0 1px 3px #000;animation:fade .8s 1.8s both,tapP 2.4s 2.6s ease-in-out infinite}
+@keyframes tapP{50%{box-shadow:0 0 34px rgba(255,200,120,.55);border-color:rgba(255,226,168,.9)}}
+.blv{margin:2px auto 14px;width:fit-content}
+.blv button{min-width:92px}
+@media (max-width:900px) and (orientation:portrait){
+ #game{padding:6px 8px 0}
+ #game .gbar{flex-wrap:nowrap;margin:0 auto 8px;padding:5px 6px;gap:5px}
+ #game .gbar .seg{display:none}
+ .gtitle{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .glay{gap:8px;padding-bottom:0;position:relative}
+ .pvt{justify-self:start;top:4px}.pvt button{min-width:0;padding:7px 16px}
+ .left{gap:8px}
+ .left>.btools{position:absolute;right:0;top:98px;height:44px;width:auto;margin:0;align-items:center;z-index:8}
+ .fwrap{width:var(--pfw,min(100%,600px));margin:0 auto}
+ .focus:not([hidden]){display:none}
+ .roster{padding:2px 2px 4px}
+ .legend{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:4px 12px;width:100%;font-size:12px;padding:0 4px;scrollbar-width:none;white-space:nowrap}.legend::-webkit-scrollbar{display:none}.legend span{flex:none}
+ .fwrap.sm .tagline{display:none}
+ .sus{width:70px;padding:4px 3px 5px}.sus .pf{width:48px;height:56px}.sus small{font-size:9.5px}
+ #acts{position:static;margin-bottom:calc(6px + var(--safe-b))}
+ body.pv-c #acts{position:sticky;bottom:calc(8px + var(--safe-b))}
+}
+@media (max-width:600px) and (orientation:portrait){.gtitle #title{display:none}.gbar .ib{width:40px;min-width:40px;height:40px}}
+@media (max-width:390px) and (orientation:portrait){#game .gbar .fsb{display:none}.gbar .emb{display:none}.nbtn span{display:none}.pvt button{padding:7px 12px}}
+.tut{text-align:center}
+.tuts{min-height:300px;display:flex;flex-direction:column;align-items:center;gap:12px;animation:pvin .35s cubic-bezier(.2,.9,.2,1)}
+.tuts h3{margin:0;font:700 20px/1.2 var(--tf2,Cinzel);color:var(--acc2)}.w-arena .tuts h3{font:400 28px/1 'Bebas Neue';letter-spacing:.06em}
+.tuts p{margin:0;max-width:400px;font-size:15px;line-height:1.45}
+.tstep{font:700 11px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.mini4{display:grid;grid-template-columns:repeat(4,38px);grid-template-rows:repeat(4,38px);gap:2px;padding:6px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.mini4 span{position:relative;border-radius:5px;display:grid;place-items:center;font:800 15px Inter;color:#fff;transition:.3s}
+.mini4 .r0{background:#3c5a9a}.mini4 .r1{background:#2f8a86}.mini4 .r2{background:#8a6a3c}.mini4 .r3{background:#6a4a9a}
+.mini4 .hl{box-shadow:inset 0 0 0 3px #ffe08a}.mini4 .ok{box-shadow:inset 0 0 0 3px #7dffa8;background-image:linear-gradient(rgba(125,255,168,.35),rgba(125,255,168,.35))}
+.mini4 .dg{box-shadow:inset 0 0 0 3px #ffd166;background-image:linear-gradient(rgba(255,209,102,.35),rgba(255,209,102,.35))}
+.mini4 .bl{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.55) 0 4px,transparent 4px 8px)}
+.mini4 .p{width:24px;height:24px;border-radius:50%;background:#fff;color:#111;font-size:12px;display:grid;place-items:center;box-shadow:0 0 10px rgba(255,255,255,.6)}
+.mini4 .p.v{background:#ff4d6d;color:#fff}.mini4 .p.d{background:#ffd166}
+.tdots{display:flex;gap:7px;justify-content:center;margin:14px 0 10px}.tdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:.25s}.tdots i.on{background:var(--acc2);width:22px;border-radius:5px}
+.tnav{display:flex;gap:10px;justify-content:center}.tnav .btn{min-width:130px}
+.tall{margin-top:14px;text-align:left;font-size:13.5px;color:var(--soft)}.tall summary{cursor:pointer;text-align:center;font-weight:700}.tall ol{padding-left:20px}
 </style>
 </head>
 <body class="w-academie">
@@ -836,7 +885,7 @@ button:active:not(:disabled){transform:scale(.95)}
   <button class="wcard" data-w="academie"><div class="hero" id="heroA"></div><div class="wtxt"><span class="kick">Wereld I</span><h2>Nachtraaf Academie</h2><p>Mysterieus, elegant en vol magie.</p><span class="go">Betreed de academie</span><span class="wprog" id="progA"></span></div></button>
   <button class="wcard" data-w="arena"><div class="hero" id="heroB"></div><div class="wtxt"><span class="kick">Wereld II</span><h2>Arena Zero</h2><p>Overleven. Vechten. Ontmaskeren.</p><span class="go">Stap de arena in</span><span class="wprog" id="progB"></span></div></button>
  </div>
-  <div class="hubbar"><button class="hb roomb" id="hRoom">Mijn kamer</button><button class="hb shopb" id="hShop">Schatkamer</button><button class="hb" id="hDos">Dossiers</button><button class="hb" id="hBad">Badges <span class="pill" id="bcount">0/9</span></button><button class="hb" id="hRules">Zo speel je</button><button class="hb" id="hSnd"></button><button class="hb fsb" id="hFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Volledig scherm</button></div>
+  <div class="hubbar"><div class="hbig"><button class="hb roomb" id="hRoom">Mijn kamer</button><button class="hb shopb" id="hShop">Schatkamer</button></div><div class="hsm glass"><button class="hs" id="hDos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6l2 2h8v14H4z"/><path d="M8 12h8M8 16h5"/></svg><span>Dossiers</span></button><button class="hs" id="hBad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span>Badges</span><i class="pill" id="bcount">0/9</i></button><button class="hs" id="hRules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 1.7v.5"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg><span>Uitleg</span></button><button class="hs" id="hSnd"></button><button class="hs fsb" id="hFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Scherm</span></button></div></div>
 </main>
 
 <main id="game" class="screen">
@@ -844,7 +893,6 @@ button:active:not(:disabled){transform:scale(.95)}
   <button class="ib" id="back" aria-label="Terug naar de wereldkeuze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="gtitle"><span class="emb" id="emb"></span><span id="title"></span></div>
   <div class="seg wsw" id="wsw"><button data-ws="academie"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z" fill="currentColor"/></svg><span>Academie</span></button><button data-ws="arena"><svg viewBox="0 0 24 24"><path d="M12 2c4 4 6 8 3.5 13-1.4 2.8-5.6 2.8-7 0C6.5 11 8.5 8 10 6c0 2.6 1 4 2.2 4C12.2 6.4 10.8 4.6 12 2z" fill="currentColor"/></svg><span>Arena</span></button></div>
-  <div class="seg" id="level"><button data-l="makkelijk">Makkelijk</button><button data-l="gemiddeld">Gemiddeld</button><button data-l="moeilijk">Moeilijk</button></div>
   <span class="sp"></span>
   <span class="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="timer">00:00</span></span>
   <button class="ib fsb" id="fs" aria-label="Volledig scherm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -916,6 +964,9 @@ button:active:not(:disabled){transform:scale(.95)}
 <div class="ov" id="briefov"><div class="ovc glass brief" id="briefc"></div></div>
 <div class="ov" id="newov"><div class="ovc glass" style="width:min(560px,100%)"><button class="ib x-close" data-close>✕</button><h2>Nieuw in Schaduwzaak</h2>
 <ul class="newl">
+<li><b>Rustiger spelscherm.</b> Het hele bord, alle personages en de knoppen passen nu in één scherm. De moeilijkheid kies je voortaan als je een nieuwe zaak start.</li>
+<li><b>Je eigen zaaknummers.</b> Geen lange codes meer: gewoon Zaak 1, 2, 3 en verder.</li>
+<li><b>Uitleg in stappen.</b> Bij het vraagteken leggen zes korte stappen met plaatjes de regels uit.</li>
 <li><b>Mijn kamer.</b> Richt je eigen speurderskamer in met meubels en kies een huisdier.</li>
 <li><b>Bordthema's.</b> Winternacht, Bloesemregen, Sterrenhemel en Pompoennacht in de Schatkamer.</li>
 <li><b>Schatkamer.</b> Verdien Schaduwmunten en koop bordlijsten, neerzeteffecten en portretranden.</li>
@@ -929,8 +980,7 @@ button:active:not(:disabled){transform:scale(.95)}
 <li>Nieuwe voorwerpen, een startscherm, overgangen en een spannende ontmaskering.</li>
 </ul>
 <button class="btn main" data-close style="min-width:180px">Aan de slag</button></div></div>
-<div class="ov" id="rulov"><div class="ovc glass" style="width:min(600px,100%)"><button class="ib x-close" data-close>✕</button><h2>Zo speel je</h2>
-<ol>
+<div class="ov" id="rulov"><div class="ovc glass tut" style="width:min(520px,100%)"><button class="ib x-close" data-close>✕</button><h2>Zo speel je</h2><div class="tuts" id="tutS"></div><div class="tdots" id="tutD"></div><div class="tnav"><button class="btn alt" id="tutP">Vorige</button><button class="btn main" id="tutN">Volgende</button><button class="btn main" id="tutGo" data-close>Aan de slag</button></div><details class="tall"><summary>Alle regels op een rij</summary><ol>
 <li>In <b>elke rij</b> en <b>elke kolom</b> stond precies <b>één persoon</b>, ook het slachtoffer.</li>
 <li>In <b>elke kamer</b> stond hooguit <b>één persoon</b>. Alleen de <b>dader</b> stond samen met het <b>slachtoffer</b> in een kamer.</li>
 <li>Op een vak met een <b>gestreept object</b> (zoals een boekenkast of boom) kan niemand staan.</li>
@@ -938,9 +988,7 @@ button:active:not(:disabled){transform:scale(.95)}
 <li>"<b>Ergens links van</b>" betekent: in een kolom meer naar links, maakt niet uit hoe ver. Hetzelfde geldt voor "ergens boven".</li>
 <li>"<b>Schuin naast</b>" betekent: precies één vak diagonaal.</li>
 <li>Met de aanwijzingen en deze regels kun je iedereen precies één plek geven. De <b>dader</b> is degene die in <b>dezelfde kamer</b> stond als het slachtoffer.</li>
-</ol>
-<p style="color:var(--soft)">Kies een personage onder het bord en tik op een vak. Boven het bord zie je meteen alle aanwijzingen over die persoon. Tik nog een keer op een persoon of ✕ om die weg te halen. Druk lang op een vak om het weg te strepen. Tik op een aanwijzing om haar door te strepen. Elke zaak heeft precies één oplossing.</p>
-<button class="btn main" data-close style="min-width:180px">Aan de slag</button></div></div>
+</ol></details></div></div>
 
 <script src="engine.js"></script>
 <script src="portraits.js"></script>
@@ -1138,19 +1186,22 @@ function clueHTML(cl,nm){const t=TH[S.world];const B=n=>`<b style="--c2:${colOf(
 function newGame(seed){UNDO=[];lastPlaced=-1;
  const t=TH[S.world];const sd=seed||Math.floor(Math.random()*1e9)+1;
  const g=ENG.generate(S.level,t,sd);if(!g){return newGame()}
- S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,tips:0,t0:Date.now(),el:0,solved:false,acc:null,brief:true,pausedAt:Date.now()};
+ S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,tips:0,t0:Date.now(),el:0,solved:false,acc:null,brief:true,pausedAt:Date.now()};if(!seed){S.cn=(S.cn==null?(S.solved||0):S.cn)+1;S.game.no=S.cn}
  if(!seed){const n=t.cases.length;S.rc=S.rc||{};const r=S.rc[S.world]=(S.rc[S.world]||[]).filter(x=>x<n);const free=[...Array(n).keys()].filter(x=>!r.includes(x));const ci=free[Math.floor(Math.random()*free.length)];S.game.ci=ci;r.push(ci);while(r.length>Math.min(8,n-2))r.shift()}G=g;tool=0;HL=[];save()}
 let HL=[],LP=0,NOTE=false;
+function caseLbl(gm){if(gm.daily)return 'Zaak van de dag';if(gm.camp!=null){const cp=CAMP[S.world].ch[Math.floor(gm.camp/4)];return cp.n+' · zaak '+(gm.camp%4+1)}if(!gm.no){S.cn=(S.cn==null?(S.solved||0):S.cn)+1;gm.no=S.cn}return 'Zaak '+gm.no}
 function showBrief(){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];
  const cp=gm.camp!=null?CAMP[S.world].ch[Math.floor(gm.camp/4)]:null;
- $('briefc').innerHTML=`${cp?`<div class="bimg" style="background-image:url(${storyImg(S.world,Math.floor(gm.camp/4))})"></div>`:''}<span class="kick">${cp?`${cp.n} · zaak ${gm.camp%4+1} van 4`:(gm.daily?'Zaak van de dag · ':'')+'Zaak #'+G.seed} · ${esc(S.level)} · ${N}×${N}</span>
+ $('briefc').innerHTML=`${cp?`<div class="bimg" style="background-image:url(${storyImg(S.world,Math.floor(gm.camp/4))})"></div>`:''}<span class="kick">${cp?`${cp.n} · zaak ${gm.camp%4+1} van 4`:caseLbl(gm)} · ${N}×${N}</span>
  <h2>${cp?esc(gm.camp===11?'Finale: '+cp.t:cp.t):(S.world==='arena'?'Nieuwe opdracht':'Een nieuw mysterie')}</h2>${cp&&gm.camp%4===0?`<p class="bchap">${esc(cp.d)}</p>`:''}
+ ${cp||gm.daily?`<p class="bchap">Niveau: ${esc(S.level)}</p>`:`<div class="seg blv" id="blevel">${['makkelijk','gemiddeld','moeilijk'].map(l=>`<button data-l="${l}" class="${S.level===l?'on':''}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>`}
  <div class="bvic"><div class="vic">${face(t.victim)}</div><p class="story">${CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()))}</p></div>
  <div class="bsub">${S.world==='arena'?'De spelers':'De verdachten'}</div>
  <div class="bsus">${nm.slice(0,N-1).map((n,k)=>`<div class="bs" style="--c:${colOf(n)};animation-delay:${.25+k*.12}s"><span class="pf">${face(n)}</span><b>${esc(n)}</b><small>${esc(CHARS[n].role.replace('De ',''))}</small></div>`).join('')}</div>
  <p class="bnote">Eén van hen stond als enige bij ${esc(t.victim)} in de kamer. Zet iedereen op de goede plek en ontmasker de dader.</p>
  <button class="btn main" id="bStart">${S.world==='arena'?'Start de missie':'Start het onderzoek'}</button>`;
- $('briefov').classList.add('on');$('bStart').onclick=startCase}
+ $('briefov').classList.add('on');$('bStart').onclick=startCase;
+ document.querySelectorAll('#blevel button').forEach(b=>b.onclick=()=>{if(S.level===b.dataset.l)return;S.level=b.dataset.l;newGame();S.cn--;S.game.no=S.cn;save();showBrief();render();SND.play('tick')})}
 function startCase(){const gm=S.game;$('briefov').classList.remove('on');if(!gm||!gm.brief)return;gm.brief=false;if(gm.pausedAt){gm.t0+=Date.now()-gm.pausedAt;gm.pausedAt=0}save();SND.play('whoosh');DEAL=1;render();setTimeout(()=>{DEAL=0},1400)}
 let DEAL=0;
 function ensure(){if(!S.game||S.game.g.v!==4||S.game.g.level!==S.level||S.game.world!==S.world)newGame();G=S.game.g}
@@ -1165,7 +1216,7 @@ function wipe(w,fn){if(RM){fn();return}const W=$('wipe');W.className='on wp-'+w;
  W.firstElementChild.style.animation='none';$('wemb').style.animation='none';void W.offsetWidth;W.firstElementChild.style.animation='';$('wemb').style.animation='';
  setTimeout(fn,470);setTimeout(()=>{W.className=''},1050)}
 function goWorld(w){wipe(w,()=>{enter(w);if(S.game.brief)$('briefov').classList.add('on')})}
-function setPV(v,go){S.pv=v;document.body.classList.toggle('pv-c',v==='c');document.querySelectorAll('[data-pv]').forEach(b=>b.classList.toggle('on',b.dataset.pv===v));save();const g=document.querySelector('#game .glay');if(g&&matchMedia('(max-width:900px) and (orientation:portrait)').matches){const y=$('pvt').getBoundingClientRect().top+scrollY-8;if(go||scrollY>y)scrollTo({top:y,behavior:'smooth'})}}
+function setPV(v,go){S.pv=v;document.body.classList.toggle('pv-c',v==='c');requestAnimationFrame(fitBoard);document.querySelectorAll('[data-pv]').forEach(b=>b.classList.toggle('on',b.dataset.pv===v));save();const g=document.querySelector('#game .glay');if(g&&matchMedia('(max-width:900px) and (orientation:portrait)').matches){const y=$('pvt').getBoundingClientRect().top+scrollY-8;if(go||scrollY>y)scrollTo({top:y,behavior:'smooth'})}}
 document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{SND.play('tick');buzz(6);setPV(b.dataset.pv,1)});
 function heroStep(d){const gm=S.game;if(!G||!gm||gm.solved||gm.brief)return;const N=G.N;tool=typeof tool==='number'?(tool+d+N)%N:(d>0?0:N-1);SPK=null;SND.play('tick');buzz(6);
  const h=$('hero2');h.classList.remove('sl-l','sl-r');void h.offsetWidth;h.classList.add(d>0?'sl-l':'sl-r');render();
@@ -1255,7 +1306,7 @@ function renderHub(){sprite('academie');sprite('arena');
  const cc=campCount();$('hStory').innerHTML=`<span class="dic">${BOOK}</span><span class="dtx"><span class="kick">Verhaal</span><b>Het geheim van de Nachtraaf · De Spelen van Zero</b><small>${cc.n} van 24 zaken · ${cc.s} van 72 ★</small></span><span class="dgo">${cc.n?'Verder':'Start'}</span>`;
  const D=dailyInfo(),done=S.daily.last===D.d,sk=streakNow();
  $('hDaily').className='daily'+(done?' done':'')+' dw-'+D.w;
- $('hDaily').innerHTML=`<span class="dic">${FLAME}${sk?`<i>${sk}</i>`:''}</span><span class="dtx"><span class="kick">Zaak van de dag</span><b>${done?'Opgelost! Morgen weer een nieuwe.':(D.w==='arena'?'Arena Zero':'Nachtraaf Academie')+' · gemiddeld'}</b><small>${sk?`${sk} ${sk===1?'dag':'dagen'} op rij${done?'':'. Hou je reeks vast!'}`:'Elke dag één nieuwe zaak. Bouw een reeks op!'}</small></span><span class="dgo">${done?'✓':'Speel'}</span>`;$('hSnd').innerHTML='Geluid';}
+ $('hDaily').innerHTML=`<span class="dic">${FLAME}${sk?`<i>${sk}</i>`:''}</span><span class="dtx"><span class="kick">Zaak van de dag</span><b>${done?'Opgelost! Morgen weer een nieuwe.':(D.w==='arena'?'Arena Zero':'Nachtraaf Academie')+' · gemiddeld'}</b><small>${sk?`${sk} ${sk===1?'dag':'dagen'} op rij${done?'':'. Hou je reeks vast!'}`:'Elke dag één nieuwe zaak. Bouw een reeks op!'}</small></span><span class="dgo">${done?'✓':'Speel'}</span>`;$('hSnd').innerHTML=((S.sound||S.music)?SNDI.on:SNDI.off)+'<span>Geluid</span>';}
 
 function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 setInterval(()=>{if(S.screen!=='game'||!S.game)return;const gm=S.game;$('timer').textContent=fmt(gm.solved?gm.el:(gm.pausedAt||Date.now())-gm.t0)},1000);
@@ -1326,7 +1377,7 @@ function render(){
  const N=G.N,gm=S.game,nm=names();
  $('story').innerHTML=CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()));
  $('vic').innerHTML=face(t.victim);
- const bst=(S.best||{})[S.world+'|'+S.level];$('caseno').innerHTML=`<span>${gm.daily?'Zaak van de dag':'Zaak #'+G.seed}</span><span>${S.level} · ${N}×${N}${bst?` · record ${fmt(bst)}`:''}</span>`;
+ const bst=(S.best||{})[S.world+'|'+S.level];$('caseno').innerHTML=`<span>${caseLbl(gm)}</span><span>${S.level} · ${N}×${N}${bst?` · record ${fmt(bst)}`:''}</span>`;
  $('board').style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;$('board').style.gridTemplateRows=`repeat(${N},minmax(0,1fr))`;$('rowLabs').style.gridTemplateRows=`repeat(${N},1fr)`;
  $('rowLabs').innerHTML=[...Array(N)].map((_,r)=>`<span>${r+1}</span>`).join('');
  $('colLabs').style.gridTemplateColumns=`repeat(${N},1fr)`;$('colLabs').innerHTML=[...'ABCDEF'].slice(0,N).map(c=>`<span>${c}</span>`).join('');
@@ -1362,7 +1413,12 @@ function render(){
  $('timer').textContent=fmt(gm.solved?gm.el:(gm.pausedAt||Date.now())-gm.t0);
  $('ring').innerHTML=RING[W];document.querySelectorAll('#wsw button').forEach(b=>b.classList.toggle('on',b.dataset.ws===W));
  renderHero(nm);renderProg(nm);
- bind();if(gm.brief&&!$('briefov').classList.contains('on'))showBrief()}
+ bind();if(gm.brief&&!$('briefov').classList.contains('on'))showBrief();requestAnimationFrame(fitBoard)}
+function fitBoard(){const fw=document.querySelector('#game .fwrap'),a=$('acts');if(!fw||!a)return;const g=document.querySelector('#game .glay');
+ if(!matchMedia('(max-width:900px) and (orientation:portrait)').matches||S.screen!=='game'||document.body.classList.contains('pv-c')){g.style.removeProperty('--pfw');fw.classList.remove('sm');return}
+ g.style.removeProperty('--pfw');const full=fw.getBoundingClientRect().width;let w=full;
+ for(let k=0;k<3;k++){const top=$('game').getBoundingClientRect().top,bot=a.getBoundingClientRect().bottom+parseFloat(getComputedStyle(a).marginBottom||0);const over=bot-top-innerHeight;if(over<=0.5)break;w=Math.max(290,w-over-1);g.style.setProperty('--pfw',w+'px')}fw.classList.toggle('sm',w<340)}
+addEventListener('resize',()=>requestAnimationFrame(fitBoard));
 
 function bind(){
  const gm=S.game;
@@ -1518,7 +1574,25 @@ const sndT=()=>{renderSnd();openOv('sndov')};$('snd').onclick=sndT;$('hSnd').onc
 $('swMus').onclick=()=>{S.music=!S.music;save();renderSnd();MUS.set(S.music,S.screen==='game'?S.world:'hub');if(S.screen==='game')render();else renderHub()};
 $('swSfx').onclick=()=>{S.sound=!S.sound;save();renderSnd();SND.play('tick');if(S.screen==='game')render();else renderHub()};
 // overlays
-function openOv(id){$(id).classList.add('on')}
+function openOv(id){if(id==='rulov')tutGo(0);$(id).classList.add('on')}
+// stapsgewijze uitleg
+const TUT=[
+ {h:'Het doel',p:'In een van de kamers ligt het slachtoffer. Zet iedereen op de goede plek. Wie <b>samen met het slachtoffer</b> in een kamer staat, is de <b>dader</b>.',m:{c:{5:'p v|†',0:'p d|?'}}},
+ {h:'Eén per rij en kolom',p:'In <b>elke rij</b> en <b>elke kolom</b> staat precies <b>één persoon</b>. Ook het slachtoffer telt mee.',m:{c:{2:'p|1',4:'p|2',11:'p|3',13:'p|4'},hl:[4,5,6,7,0,8,12]}},
+ {h:'Eén per kamer',p:'In elke kamer staat hooguit <b>één persoon</b>. Alleen de dader deelt een kamer: met het slachtoffer.',m:{c:{0:'p v|†',5:'p d|?',10:'p|1',15:'p|2'}}},
+ {h:'Voorwerpen',p:'Op een <b>gestreept</b> voorwerp kan niemand staan. <b>Direct naast</b> is links, rechts, boven of onder (groen). <b>Schuin naast</b> is precies één vak diagonaal (geel).',m:{c:{5:'p|★'},ok:[1,4,6,9],dg:[0,2,8,10],bl:[15]}},
+ {h:'Ergens links of boven',p:'<b>Ergens links van</b> betekent: in een kolom meer naar links, hoe ver maakt niet uit. Zo werkt <b>ergens boven</b> ook.',m:{c:{6:'p|★'},hl:[0,1,4,5,8,9,12,13]}},
+ {h:'Zo speel je',p:'Kies een personage onder het bord en tik op een vak. <b>Lang drukken</b> streept een vak weg. Met <b>Notities</b> zet je stipjes als je het nog niet zeker weet. Elke zaak heeft precies één oplossing.',m:null}];
+const ROOMS4=[0,0,1,1,0,0,1,3,2,2,2,3,2,2,3,3];
+let TI=0;function tutGo(i){TI=Math.max(0,Math.min(TUT.length-1,i));const t=TUT[TI],m=t.m;
+ const mini=m?`<div class="mini4">${ROOMS4.map((r,k)=>{const c=(m.c||{})[k];const cl=['r'+r];['hl','ok','dg','bl'].forEach(x=>{if((m[x]||[]).includes(k))cl.push(x)});return `<span class="${cl.join(' ')}">${c?`<i class="${c.split('|')[0]}">${c.split('|')[1]}</i>`:''}</span>`}).join('')}</div>`:'';
+ $('tutS').innerHTML=`<span class="tstep">Stap ${TI+1} van ${TUT.length}</span><h3>${t.h}</h3>${mini}<p>${t.p}</p>`;$('tutS').style.animation='none';$('tutS').offsetWidth;$('tutS').style.animation='';
+ $('tutD').innerHTML=TUT.map((_,k)=>`<i class="${k===TI?'on':''}"></i>`).join('');
+ $('tutP').style.visibility=TI?'visible':'hidden';$('tutN').style.display=TI===TUT.length-1?'none':'';$('tutGo').style.display=TI!==TUT.length-1?'none':''}
+$('tutN').onclick=()=>{tutGo(TI+1);SND.play('tick')};$('tutP').onclick=()=>{tutGo(TI-1);SND.play('tick')};
+{let x0=null;$('tutS').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('tutS').addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)tutGo(TI+(d<0?1:-1));x0=null})}
+tutGo(0);
+
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]')){o.classList.remove('on');if(o.id==='rulov'){S.seenRules=1;save()}if(o.id==='briefov')startCase()}}));
 function renderDos(){document.querySelectorAll('#dsw button').forEach(b=>b.classList.toggle('on',b.dataset.dw===dossW));sprite(dossW);
  $('dgrid').innerHTML=POOL.map(n=>{const c=CHARS[n];return `<div class="dc" style="--c:${c.col}"><div class="art">${bust(n,dossW,'0 20 200 200')}</div><div class="tx"><h4>${esc(n)}</h4><div class="rl2">${esc(c.role)}</div><p>${esc(c.trait)}</p><q>${esc(c.quote)}</q><div class="cnt">${(S.culprit||{})[n]?`${S.culprit[n]}× ontmaskerd als dader`:'Nog nooit ontmaskerd'}</div></div></div>`}).join('')}
@@ -1551,7 +1625,7 @@ if(!reduce){FX.start();requestAnimationFrame(par)}
 window.claude?.hot?.snapshot?.(()=>S);
 function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt&&!S.game.brief&&S.screen==="game"){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0;S.game.qp=0}
  if(S.screen==='game'){sprite(S.world);ensure();document.body.classList.add('in');FX.setWorld(S.world);render()}else{FX.setWorld('hub');renderHub()}
- if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=5;save()}else if(S.newV!==5){S.newV=5;save();openOv('newov')}}
+ if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=6;save()}else if(S.newV!==6){S.newV=6;save();openOv('newov')}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 $('spLogo').innerHTML=[...'Schaduwzaak'].map((c,i)=>`<span style="animation-delay:${.15+i*.07}s">${c}</span>`).join('');
 document.body.classList.add('splashing');
