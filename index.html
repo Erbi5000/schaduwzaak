@@ -964,6 +964,7 @@ button:active:not(:disabled){transform:scale(.95)}
 <div class="ov" id="briefov"><div class="ovc glass brief" id="briefc"></div></div>
 <div class="ov" id="newov"><div class="ovc glass" style="width:min(560px,100%)"><button class="ib x-close" data-close>✕</button><h2>Nieuw in Schaduwzaak</h2>
 <ul class="newl">
+<li><b>Twee nieuwe personages: Milou en Olaf.</b> Milou, de bolleboos met haar boek, en Olaf, de stoerste van allemaal. Je komt ze tegen in beide werelden. Bekijk ze bij Dossiers.</li>
 <li><b>Rustiger spelscherm.</b> Het hele bord, alle personages en de knoppen passen nu in één scherm. De moeilijkheid kies je voortaan als je een nieuwe zaak start.</li>
 <li><b>Je eigen zaaknummers.</b> Geen lange codes meer: gewoon Zaak 1, 2, 3 en verder.</li>
 <li><b>Uitleg in stappen.</b> Bij het vraagteken leggen zes korte stappen met plaatjes de regels uit.</li>
@@ -1141,7 +1142,7 @@ const COIN='<svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"
 const FLAME='<svg viewBox="0 0 24 24"><path d="M12 2c4 4 6 8 3.5 13-1.4 2.8-5.6 2.8-7 0C6.5 11 8.5 8 10 6c0 2.6 1 4 2.2 4C12.2 6.4 10.8 4.6 12 2z" fill="#ff7a3a"/><path d="M12 11c1.6 1.8 2 3.4 1 4.6-.8.8-2.2.7-2.6-.4-.4-1.4.6-2.4 1.6-4.2z" fill="#ffd166"/></svg>';
 let tool=0,G=null,UNDO=[],lastPlaced=-1,dossW='academie';
 
-const POOL=['Raven','Lillith','Kaida','Nyra','Luna','Elian','Kaden','Devi'];
+const POOL=['Raven','Lillith','Kaida','Nyra','Luna','Elian','Kaden','Devi','Milou','Olaf'];
 const NUMW=['nul','één','twee','drie','vier','vijf','zes'];
 function cast(){let x=(G.seed>>>0)||1;const r=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296};
  const a=POOL.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,G.N-1)}
@@ -1332,7 +1333,9 @@ const LINES={
  Luna:{place:['Oh, wat een fijne plek.','De sterren knikken.','Hier voel ik me thuis.'],bad:['Hmm, de sterren zeggen iets anders.','Dat voelt niet goed.'],pick:['Hallo! Waar zal ik staan?','Ik droomde hier al over.']},
  Elian:{place:['Ik had er een goed gevoel over.','Ja, dit klopt.','Precies zoals ik dacht.'],bad:['Hm, dit voelt niet goed.','Volgens mij zei ik iets anders.'],pick:['Ik help je graag.','Ik had al een voorgevoel.']},
  Kaden:{place:['Prima. Ik sta waar ik wil.','Niemand zegt mij waar ik moet staan. Behalve jij.','Oké, deze keer.'],bad:['Echt niet. Lees wat ik zei.','Daar stond ik dus níet.'],pick:['Wat moet je van me?','Regels? Ach, vooruit.']},
- Devi:{place:['Avontuur! Goede plek.','Hier zie ik de uitgang.','Top, door naar de volgende!'],bad:['Oeps, dat klopt niet met mijn verhaal.','Nee nee, ik stond ergens anders.'],pick:['Ja! Waar gaan we heen?','Zet me neer, ik ben er klaar voor!']}};
+ Devi:{place:['Avontuur! Goede plek.','Hier zie ik de uitgang.','Top, door naar de volgende!'],bad:['Oeps, dat klopt niet met mijn verhaal.','Nee nee, ik stond ergens anders.'],pick:['Ja! Waar gaan we heen?','Zet me neer, ik ben er klaar voor!']},
+ Milou:{place:['Precies zoals ik had uitgerekend.','Hier kan ik even rustig lezen.','Goed beredeneerd!'],bad:['Hm, dat klopt niet met wat ik zei. Lees nog eens.','Nee, volgens mijn aantekeningen stond ik ergens anders.'],pick:['Ik heb alles opgeschreven, hoor.','Zullen we het logisch aanpakken?']},
+ Olaf:{place:['Hier sta ik. Probeer me maar weg te krijgen.','Stevig plekje.','Prima, ik blijf hier.'],bad:['Echt niet, daar stond ik niet.','Nope. Check mijn verhaal nog even.'],pick:['Zeg het maar, baas.','Ik ben nergens bang voor.']}};
 const pickL=a=>a[Math.floor(Math.random()*a.length)];
 function nbrsU(N,i){const r=Math.floor(i/N),c=i%N;return [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([a,b])=>a>=0&&b>=0&&a<N&&b<N).map(([a,b])=>a*N+b)}
 function clueState(cl,pl){const N=G.N,a=pl[cl.p];if(a<0)return '';const ra=Math.floor(a/N),ca=a%N;let ok;
@@ -1625,7 +1628,7 @@ if(!reduce){FX.start();requestAnimationFrame(par)}
 window.claude?.hot?.snapshot?.(()=>S);
 function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt&&!S.game.brief&&S.screen==="game"){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0;S.game.qp=0}
  if(S.screen==='game'){sprite(S.world);ensure();document.body.classList.add('in');FX.setWorld(S.world);render()}else{FX.setWorld('hub');renderHub()}
- if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=6;save()}else if(S.newV!==6){S.newV=6;save();openOv('newov')}}
+ if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=7;save()}else if(S.newV!==7){S.newV=7;save();openOv('newov')}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 $('spLogo').innerHTML=[...'Schaduwzaak'].map((c,i)=>`<span style="animation-delay:${.15+i*.07}s">${c}</span>`).join('');
 document.body.classList.add('splashing');
