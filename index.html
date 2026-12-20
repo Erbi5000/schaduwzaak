@@ -838,6 +838,11 @@ button:active:not(:disabled){transform:scale(.95)}
 .tall{margin-top:14px;text-align:left;font-size:13.5px;color:var(--soft)}.tall summary{cursor:pointer;text-align:center;font-weight:700}.tall ol{padding-left:20px}
 /* portretten zonder vierkant kader */
 .wcard .hero img.aib,.hart img.aih{-webkit-mask-image:radial-gradient(ellipse 58% 68% at 50% 40%,#000 50%,rgba(0,0,0,.55) 72%,transparent 100%);mask-image:radial-gradient(ellipse 58% 68% at 50% 40%,#000 50%,rgba(0,0,0,.55) 72%,transparent 100%)}
+#introov{position:fixed;inset:0;z-index:9000;background:#000;display:none;place-items:center}#introov.on{display:grid;animation:fade .4s both}
+#introov video{width:100%;height:100%;object-fit:contain}
+#introx{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + var(--safe-b));padding:10px 18px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;font:700 14px Inter;backdrop-filter:blur(6px)}
+.sp-intro{display:block;margin:18px auto 0;padding:8px 16px;border-radius:999px;background:transparent;border:1px solid rgba(255,226,168,.35);color:#ffe2a8;font:600 13px Inter;letter-spacing:.06em;animation:fade .8s 2.2s both}
+#introt{position:absolute;top:calc(20px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:rgba(255,255,255,.6);font:600 13px Inter;display:none}@media (orientation:portrait){#introt{display:block}}
 </style>
 </head>
 <body class="w-academie">
@@ -962,7 +967,8 @@ button:active:not(:disabled){transform:scale(.95)}
 <div class="ov" id="campov"><div class="ovc glass camp" id="campc"></div></div>
 <div id="wipe"><div class="wp"></div><div class="we" id="wemb"></div></div>
 <div id="splash"><div class="sp-bg"><i class="a"></i><i class="b"></i></div><img class="sp-c l" src="art/char_Raven.webp" alt=""><img class="sp-c r" src="art/char_Kaida.webp" alt=""><svg class="sp-raven" viewBox="0 0 40 40"><path d="M2 24c6-1 10-5 12-9 2-3 5-5 8-4.5l5-2-3 4c1 4-1 8-5 11l3 7-5-3-2 5-1-5c-4 1-9 .7-12-3.5z" fill="#05060f"/></svg>
-<div class="sp-in"><div class="sp-logo" id="spLogo"></div><div class="sp-tag">Twee werelden. Eén dader. Jij ontrafelt het.</div><div class="sp-tap">Tik om te beginnen</div></div></div>
+<div class="sp-in"><div class="sp-logo" id="spLogo"></div><div class="sp-tag">Twee werelden. Eén dader. Jij ontrafelt het.</div><div class="sp-tap">Tik om te beginnen</div><button class="sp-intro" id="spIntro">▶ Bekijk de intro</button></div></div>
+<div id="introov"><video id="introv" playsinline muted preload="none" poster="art/intro_poster.jpg"></video><span id="introt">Draai je telefoon voor groot beeld</span><button id="introx">Overslaan ›</button></div>
 <div class="ov" id="briefov"><div class="ovc glass brief" id="briefc"></div></div>
 <div class="ov" id="newov"><div class="ovc glass" style="width:min(560px,100%)"><button class="ib x-close" data-close>✕</button><h2>Nieuw in Schaduwzaak</h2>
 <ul class="newl">
@@ -1635,7 +1641,9 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 $('spLogo').innerHTML=[...'Schaduwzaak'].map((c,i)=>`<span style="animation-delay:${.15+i*.07}s">${c}</span>`).join('');
 document.body.classList.add('splashing');
 const unl=()=>{MUS.unlock();MUS.set(S.music,S.screen==='game'?S.world:'hub')};
-$('splash').onclick=()=>{unl();SND.play('whoosh');$('splash').classList.add('gone');document.body.classList.remove('splashing');setTimeout(()=>$('splash').remove(),900)};
+function playIntro(){const o=$('introov'),v=$('introv');v.src='art/intro.mp4';o.classList.add('on');v.currentTime=0;const end=()=>{v.pause();o.classList.remove('on');v.removeAttribute('src');v.load();S.introSeen=1;save()};v.onended=end;$('introx').onclick=e=>{e.stopPropagation();end()};v.play().catch(end)}
+$('spIntro').onclick=e=>{e.stopPropagation();$('splash').click();playIntro()};
+$('splash').onclick=e=>{if(!S.introSeen&&e&&e.isTrusted)setTimeout(playIntro,50);unl();SND.play('whoosh');$('splash').classList.add('gone');document.body.classList.remove('splashing');setTimeout(()=>$('splash').remove(),900)};
 addEventListener('pointerdown',function f(){unl();removeEventListener('pointerdown',f)},{once:true});
 }
 </script>
