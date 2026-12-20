@@ -1089,9 +1089,9 @@ function ensure(){if(!S.game||S.game.g.v!==4||S.game.g.level!==S.level||S.game.w
 
 // schermen
 function setWorldClass(){document.body.classList.toggle('w-academie',S.world!=='arena');document.body.classList.toggle('w-arena',S.world==='arena')}
-function enter(w){MUS.set(S.music,w);setTimeout(()=>{try{rotTip()}catch(e){}},0);S.world=w;S.screen='game';setWorldClass();sprite(w);ensure();save();SND.play('whoosh');
+function enter(w){if(S.game&&S.game.world===w)qResume();MUS.set(S.music,w);setTimeout(()=>{try{rotTip()}catch(e){}},0);S.world=w;S.screen='game';setWorldClass();sprite(w);ensure();save();SND.play('whoosh');
  document.body.classList.add('in');applyCos();setPV(S.pv||'b');FX.setWorld(w);render();scrollTo(0,0)}
-function toHub(){S.screen='hub';save();document.body.classList.remove('in');FX.setWorld('hub');renderHub();MUS.set(S.music,'hub');scrollTo(0,0)}
+function toHub(){qPause();S.screen='hub';save();document.body.classList.remove('in');FX.setWorld('hub');renderHub();MUS.set(S.music,'hub');scrollTo(0,0)}
 const RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 function wipe(w,fn){if(RM){fn();return}const W=$('wipe');W.className='on wp-'+w;$('wemb').innerHTML=w==='hub'?'<div class="wlogo">Schaduwzaak</div>':EMB[w];SND.play('whoosh');
  W.firstElementChild.style.animation='none';$('wemb').style.animation='none';void W.offsetWidth;W.firstElementChild.style.animation='';$('wemb').style.animation='';
@@ -1402,6 +1402,10 @@ $('hShop').onclick=()=>{shopT='frame';renderShop();openOv('shopov')};
 $('hStory').onclick=()=>openCamp(S.camp.arena.filter(Boolean).length>S.camp.academie.filter(Boolean).length?'arena':'academie');
 $('back').onclick=()=>wipe('hub',toHub);
 document.querySelectorAll('#wsw button').forEach(b=>b.onclick=()=>{if(b.dataset.ws!==S.world){heroShown='';goWorld(b.dataset.ws);msg('')}});
+function qPause(){const gm=S.game;if(!gm||gm.solved||gm.brief||gm.pausedAt)return;gm.pausedAt=Date.now();gm.qp=1;save()}
+function qResume(){const gm=S.game;if(!gm||!gm.qp)return;if(gm.pausedAt){gm.t0+=Date.now()-gm.pausedAt;gm.pausedAt=0}gm.qp=0;save()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)qPause();else if(S.screen==='game')qResume()});
+addEventListener('pagehide',qPause);
 function pauseOn(){const gm=S.game;if(gm.solved||gm.pausedAt)return;gm.pausedAt=Date.now();save();document.body.classList.add('paused');$('pauseov').classList.add('on')}
 function pauseOff(){const gm=S.game;if(gm.pausedAt){gm.t0+=Date.now()-gm.pausedAt;gm.pausedAt=0;save()}document.body.classList.remove('paused');$('pauseov').classList.remove('on');render()}
 $('pause').onclick=pauseOn;$('resume').onclick=pauseOff;$('pauseov').onclick=e=>{if(e.target.id==='pauseov')pauseOff()};
@@ -1443,7 +1447,7 @@ FX.init($('fx'));
 const reduce=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:true;
 if(!reduce){FX.start();requestAnimationFrame(par)}
 window.claude?.hot?.snapshot?.(()=>S);
-function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt&&!S.game.brief){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0}
+function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt&&!S.game.brief&&S.screen==="game"){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0;S.game.qp=0}
  if(S.screen==='game'){sprite(S.world);ensure();document.body.classList.add('in');FX.setWorld(S.world);render()}else{FX.setWorld('hub');renderHub()}
  if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=4;save()}else if(S.newV!==4){S.newV=4;save();openOv('newov')}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
