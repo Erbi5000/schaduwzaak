@@ -154,7 +154,7 @@ body:not(.in) #game,body.in #hub{display:none}
 .cell.blk::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.32) 0 4px,transparent 4px 9px);pointer-events:none}
 .cell .rl{position:absolute;left:3px;top:3px;z-index:4;background:rgba(0,0,0,.38);padding:1px 4px;border-radius:4px;font:800 clamp(7.5px,1.3vw,10px)/1.1 Inter;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.92);text-shadow:0 1px 3px #000;pointer-events:none;max-width:calc(200% - 10px)}
 .w-arena .cell .rl{font:400 clamp(11px,1.8vw,14px)/1 'Bebas Neue';letter-spacing:.08em}
-.cell .rl{white-space:nowrap}.cell .rl.rr{left:auto;right:3px;white-space:normal;max-width:calc(100% - 6px);overflow-wrap:anywhere;text-align:right}
+.cell .rl{white-space:nowrap}.cell .rl.rr{left:auto;right:3px;transform-origin:100% 0}
 .cell .x{position:absolute;inset:22%;pointer-events:none;opacity:.85}
 .cell.dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,8,.42);pointer-events:none}
 .tok{position:absolute;inset:7%;border-radius:50%;overflow:hidden;border:2.5px solid var(--c);box-shadow:0 0 0 2px rgba(0,0,0,.5),0 0 16px var(--c),0 6px 12px rgba(0,0,0,.6);pointer-events:none;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 45%,#111),#0a0a14);z-index:3}
@@ -330,7 +330,7 @@ body.paused #board{filter:blur(14px)}
 .w-arena .hero2{border-radius:4px}
 .hnav{flex:none;width:26px;height:44px;border-radius:10px;font:700 24px/1 Inter;color:var(--soft);background:rgba(255,255,255,.06);border:1px solid var(--line);display:grid;place-items:center;padding:0}
 .hnav:active{transform:scale(.9);background:rgba(255,255,255,.15)}
-.hero2{touch-action:pan-y;overflow:hidden;min-height:76px;box-sizing:border-box}.hero2 .bubble{min-width:0}html,body{overflow-x:hidden}@media (max-width:900px) and (orientation:portrait){.hero2{height:90px;min-height:0}.hero2 .bubble{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.hero2 .bubble::-webkit-scrollbar{display:none}}.hero2.sl-l .bubble,.hero2.sl-l .hface{animation:slL .3s cubic-bezier(.2,.9,.2,1)}.hero2.sl-r .bubble,.hero2.sl-r .hface{animation:slR .3s cubic-bezier(.2,.9,.2,1)}
+.hero2{touch-action:pan-y;overflow:hidden;min-height:76px;box-sizing:border-box}.hero2 .bubble{min-width:0}html,body{overflow-x:hidden}@media (max-width:900px) and (orientation:portrait){.hero2{height:90px;min-height:0}.hero2 .bubble{max-height:100%;overflow-y:auto;overflow-x:hidden;padding:0 2px 0 6px!important;overscroll-behavior:contain;scrollbar-width:none}.hero2 .bubble::-webkit-scrollbar{display:none}}.hero2.sl-l .bubble,.hero2.sl-l .hface{animation:slL .3s cubic-bezier(.2,.9,.2,1)}.hero2.sl-r .bubble,.hero2.sl-r .hface{animation:slR .3s cubic-bezier(.2,.9,.2,1)}
 @keyframes slL{from{opacity:0;transform:translateX(28px)}}@keyframes slR{from{opacity:0;transform:translateX(-28px)}}
 .hero2 .hart{display:none}
 .hero2 .hface{display:block;width:50px;height:50px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--hc);box-shadow:0 0 16px var(--hc);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--hc) 45%,#111),#0a0a14)}
@@ -1344,7 +1344,7 @@ function render(){
   ${who<0&&gm.nt&&gm.nt[i]&&gm.nt[i].length?`<div class="nts">${gm.nt[i].map(q=>`<i style="--c:${colOf(nm[q])}">${esc(nm[q][0])}</i>`).join('')}</div>`:''}
   ${gm.x[i]&&who<0?'<svg class="x" viewBox="0 0 10 10"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>':''}
   ${who>=0?`<div class="tok${who===N-1?' v':''}${i===lastPlaced?' pop':''}" style="--c:${colOf(nm[who])}">${face(nm[who])}</div>`:''}</div>`}
- $('board').innerHTML=h+thHTML(S.eq.thema);lastPlaced=-1;
+ $('board').innerHTML=h+thHTML(S.eq.thema);lastPlaced=-1;requestAnimationFrame(()=>document.querySelectorAll('#board .rl.rr').forEach(l=>{const w=l.parentElement.clientWidth-6;if(l.offsetWidth>w)l.style.transform=`scale(${(w/l.offsetWidth).toFixed(3)})`}));
  $('tools').innerHTML=nm.map((n,p)=>{const v=p===N-1;return `<button class="sus${tool===p?' on':''}${gm.place[p]>=0?' placed':''}${v?' vt':''}" data-t="${p}" style="--c:${colOf(n)}"><span class="pf">${bust(n,S.world,'34 40 132 158')}</span><b>${esc(v?n.split(' ').pop():n)}</b><small>${v?'slachtoffer':esc(CHARS[n].role.replace('De ',''))}</small></button>`}).join('')
   +`<button class="sus${tool==='x'?' on':''}" data-t="x" style="--c:#8a90a8"><span class="pf" style="display:grid;place-items:center;font:800 24px Inter">✕</span><b>Streep</b><small>vak weg</small></button>`;
  const fz=$('focus');if(typeof tool==='number'&&!gm.solved){const n=nm[tool];fz.hidden=false;fz.style.setProperty('--c',colOf(n));
