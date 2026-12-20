@@ -422,6 +422,37 @@ body.noting .board{box-shadow:0 0 0 2px #ffd166,0 0 28px rgba(255,209,102,.45)}
 @keyframes bat{0%{transform:translate(0,0)}25%{transform:translate(35cqw,-14px)}50%{transform:translate(70cqw,10px)}75%{transform:translate(100cqw,-8px)}100%{transform:translate(130cqw,0)}}
 @keyframes flap{to{transform:scaleY(.45)}}
 .mini.mth{position:relative;overflow:hidden;width:78px;height:78px}
+/* speurderskamer */
+.hb.roomb{background:linear-gradient(135deg,rgba(150,120,255,.28),rgba(60,40,120,.2));border-color:rgba(190,170,255,.7);box-shadow:0 0 22px rgba(150,120,255,.25)}
+.roomov{padding:0;align-items:stretch}.roomov .rwrap{width:min(560px,100%);margin:0 auto;display:flex;flex-direction:column;height:100%;max-height:100dvh;background:#0b0a12}
+.rtop{display:flex;align-items:center;gap:10px;padding:10px 12px}.rtop .kick{flex:1;margin:0}.rtop .x-close{position:static}
+.room{position:relative;width:100%;aspect-ratio:3/4;max-height:62dvh;margin:0 auto;overflow:hidden;container-type:inline-size;flex:none}
+.room{aspect-ratio:3/4;width:min(100%,calc(62dvh*.75))}
+.rbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rit{position:absolute;transform:translateX(-50%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.55));transition:transform .2s}
+.rit.drop,.rpet.drop{animation:rdrop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes rdrop{0%{opacity:0;transform:translate(-50%,-40px) scale(.6)}100%{opacity:1}}
+.ri-kleed{filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.ri-grammofoon{cursor:pointer}.rit.wob{animation:wob .5s}@keyframes wob{25%{transform:translateX(-50%) rotate(-4deg)}75%{transform:translateX(-50%) rotate(4deg)}}
+.rglow{position:absolute;pointer-events:none;border-radius:50%;mix-blend-mode:screen;z-index:4}
+.rglow.hg{left:52%;bottom:31%;width:40%;height:22%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,150,60,.55),transparent 65%);animation:flick 1.3s ease-in-out infinite alternate}
+.rglow.lg{left:66%;bottom:50%;width:30%;height:26%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,210,140,.45),transparent 65%);animation:flick 4s ease-in-out infinite alternate}
+@keyframes flick{0%{opacity:.7}40%{opacity:1}70%{opacity:.8}100%{opacity:.95}}
+.rpet{position:absolute;left:42%;bottom:6%;width:21%;z-index:7;transform:translateX(-50%);cursor:pointer}
+.rpet img{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.025,.98)}}
+.rpet.hop img{animation:hop .55s cubic-bezier(.3,1.6,.5,1),breathe 3.2s ease-in-out .55s infinite}@keyframes hop{40%{transform:translateY(-14%) scale(.95,1.06)}}
+.pbub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:52cqw;padding:7px 11px;border-radius:12px;background:#fff8ea;color:#2a1a0a;font:700 12.5px/1.3 Inter;box-shadow:0 6px 18px rgba(0,0,0,.5);opacity:0;pointer-events:none}
+.rpet.talk .pbub{animation:pbub 2.8s ease forwards}@keyframes pbub{0%{opacity:0;transform:translate(-50%,8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.rbadges{position:absolute;left:3%;top:39%;width:20%;display:flex;flex-wrap:wrap;gap:3px;z-index:2}
+.rbadges span{width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3a2a10,#1a1206);border:1.5px solid #d9a441;display:grid;place-items:center;box-shadow:0 2px 4px rgba(0,0,0,.6)}.rbadges svg{width:72%;height:72%}
+.rempty{position:absolute;left:10%;right:10%;top:62%;text-align:center;padding:12px;border-radius:14px;background:rgba(0,0,0,.55);color:#f0e6ff;font-size:14px}
+.rshop{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 10px calc(10px + var(--safe-b))}
+.rshop .seg{align-self:center}
+.rlist{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory}
+.ritem{flex:none;width:112px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:center}
+.ritem img{height:64px;width:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}.ritem b{font-size:12px;line-height:1.2;min-height:2.4em;display:grid;place-items:center}
+.ritem.own{opacity:.8}.ritem.on{border-color:#ffd166}
 /* bordlijsten */
 @property --hue{syntax:'<angle>';inherits:false;initial-value:0deg}
 body.fr-goud .frame,.mini.fr-goud{box-shadow:0 0 0 2px #fff1b8,0 0 0 6px #b8860b,0 0 0 8px #ffe08a,0 0 40px rgba(255,200,80,.55),0 30px 70px rgba(0,0,0,.7)!important}
@@ -805,7 +836,7 @@ button:active:not(:disabled){transform:scale(.95)}
   <button class="wcard" data-w="academie"><div class="hero" id="heroA"></div><div class="wtxt"><span class="kick">Wereld I</span><h2>Nachtraaf Academie</h2><p>Mysterieus, elegant en vol magie.</p><span class="go">Betreed de academie</span><span class="wprog" id="progA"></span></div></button>
   <button class="wcard" data-w="arena"><div class="hero" id="heroB"></div><div class="wtxt"><span class="kick">Wereld II</span><h2>Arena Zero</h2><p>Overleven. Vechten. Ontmaskeren.</p><span class="go">Stap de arena in</span><span class="wprog" id="progB"></span></div></button>
  </div>
-  <div class="hubbar"><button class="hb shopb" id="hShop">Schatkamer</button><button class="hb" id="hDos">Dossiers</button><button class="hb" id="hBad">Badges <span class="pill" id="bcount">0/9</span></button><button class="hb" id="hRules">Zo speel je</button><button class="hb" id="hSnd"></button><button class="hb fsb" id="hFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Volledig scherm</button></div>
+  <div class="hubbar"><button class="hb roomb" id="hRoom">Mijn kamer</button><button class="hb shopb" id="hShop">Schatkamer</button><button class="hb" id="hDos">Dossiers</button><button class="hb" id="hBad">Badges <span class="pill" id="bcount">0/9</span></button><button class="hb" id="hRules">Zo speel je</button><button class="hb" id="hSnd"></button><button class="hb fsb" id="hFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Volledig scherm</button></div>
 </main>
 
 <main id="game" class="screen">
@@ -874,6 +905,8 @@ button:active:not(:disabled){transform:scale(.95)}
 <div class="ov" id="sndov"><div class="ovc glass" style="width:min(420px,100%)"><button class="ib x-close" data-close>✕</button><h2>Geluid</h2>
 <button class="swr" id="swMus"><span>Muziek</span><i></i></button><button class="swr" id="swSfx"><span>Geluidseffecten</span><i></i></button>
 <button class="btn main" data-close style="min-width:160px;margin-top:10px">Klaar</button></div></div>
+<div class="ov roomov" id="roomov"><div class="rwrap"><div class="rtop"><span class="kick">Speurderskamer</span><span class="pill coinp" id="rcoins"></span><button class="ib x-close" data-close>✕</button></div>
+ <div class="room" id="room"></div><div class="rshop"><div class="seg" id="rtab"><button data-rt="m" class="on">Meubels</button><button data-rt="d">Huisdieren</button></div><div class="rlist" id="rlist"></div></div></div></div>
 <div class="ov" id="shopov"><div class="ovc glass shop" id="shopc"></div></div>
 <div class="ov" id="weekov"><div class="ovc glass" style="width:min(560px,100%)" id="weekc"></div></div>
 <div class="ov" id="campov"><div class="ovc glass camp" id="campc"></div></div>
@@ -883,6 +916,8 @@ button:active:not(:disabled){transform:scale(.95)}
 <div class="ov" id="briefov"><div class="ovc glass brief" id="briefc"></div></div>
 <div class="ov" id="newov"><div class="ovc glass" style="width:min(560px,100%)"><button class="ib x-close" data-close>✕</button><h2>Nieuw in Schaduwzaak</h2>
 <ul class="newl">
+<li><b>Mijn kamer.</b> Richt je eigen speurderskamer in met meubels en kies een huisdier.</li>
+<li><b>Bordthema's.</b> Winternacht, Bloesemregen, Sterrenhemel en Pompoennacht in de Schatkamer.</li>
 <li><b>Schatkamer.</b> Verdien Schaduwmunten en koop bordlijsten, neerzeteffecten en portretranden.</li>
 <li><b>Weekopdrachten.</b> Elke week drie nieuwe uitdagingen met extra munten.</li>
 <li><b>Notitiemodus.</b> Zet met het potlood kleine stipjes voor personages die ergens misschien staan.</li>
@@ -996,7 +1031,7 @@ const KEY='schaduwzaak.v1';
 let S={world:'academie',level:'makkelijk',help:true,stats:{},game:null,screen:'hub',sound:true,badges:{},solved:0,worlds:{},hardClean:0,culprit:{},best:{},daily:{},xp:null,music:true,camp:{academie:[],arena:[]}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-if(S.xp==null)S.xp=(S.solved||0)*2;if(S.music==null)S.music=true;if(S.coins==null)S.coins=(S.xp||0)*10;S.own=S.own||{frame:['std'],fx:['std'],ring:['std']};S.eq=S.eq||{frame:'std',fx:'std',ring:'std'};S.week=S.week||{};S.own.thema=S.own.thema||['std'];S.eq.thema=S.eq.thema||'std';S.camp=S.camp||{};S.camp.academie=S.camp.academie||[];S.camp.arena=S.camp.arena||[];S.best=S.best||{};S.daily=S.daily||{};
+if(S.xp==null)S.xp=(S.solved||0)*2;if(S.music==null)S.music=true;if(S.coins==null)S.coins=(S.xp||0)*10;S.own=S.own||{frame:['std'],fx:['std'],ring:['std']};S.eq=S.eq||{frame:'std',fx:'std',ring:'std'};S.week=S.week||{};S.room=S.room||{items:[],pets:[],pet:null};S.own.thema=S.own.thema||['std'];S.eq.thema=S.eq.thema||'std';S.camp=S.camp||{};S.camp.academie=S.camp.academie||[];S.camp.arena=S.camp.arena||[];S.best=S.best||{};S.daily=S.daily||{};
 const buzz=p=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const today=()=>ymd(new Date());
@@ -1138,6 +1173,34 @@ function heroStep(d){const gm=S.game;if(!G||!gm||gm.solved||gm.brief)return;cons
 $('hPrev').onclick=e=>{e.stopPropagation();heroStep(-1)};$('hNext').onclick=e=>{e.stopPropagation();heroStep(1)};
 {let x0=null,y0=0;const h=$('hero2');h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  h.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)heroStep(dx<0?1:-1)},{passive:true})}
+const ROOMI=[// id, naam, prijs, links%, onder%, breedte%, laag
+ ['kleed','Rond kleed',100,50,7,52,1],['plant','Kamerplant',100,9,4,17,9],['lamp','Staande lamp',150,66,33,9,3],['kapstok','Kapstok',150,79,32,9,3],
+ ['bureau','Schrijfbureau',250,27,18,34,6],['stoel','Leunstoel',250,76,8,27,8],['kast','Boekenkast',300,10,33,19,3],['globe','Wereldbol',300,57,17,13,6],
+ ['prikbord','Prikbord met rode draadjes',350,23,47,18,2],['grammofoon','Grammofoon',400,90,19,15,6],['telescoop','Telescoop',450,40,33,15,3],['haard','Open haard',500,52,33,22,2]];
+const PETS=[['raaf','Raaf',400],['kat','Zwarte kat',400],['vos','Vos',500],['uil','Sneeuwuil',500],['fret','Fret',500],['draak','Mini-draakje',800]];
+const PETL={raaf:['Kraa! Ik zag iets glimmen.','Ik ken alle geheimen van de toren.','Nog een zaak? Ik help mee.'],kat:['Miauw. Ik was hier al die tijd.','Ik zie alles in het donker.','Prrr... jij bent slim.'],vos:['Ik ruik een spoor!','Sluw zijn is ook een talent.','Zullen we op jacht naar de dader?'],
+ uil:['Oehoe. Denk rustig na.','Wie, wie, wie was het?','\'s Nachts werk ik het best.'],fret:['Ik verstop jouw sokken, sorry!','Zullen we spelen?','Ik pas in elke kier!'],draak:['Rawr! (een heel klein beetje vuur)','Ik bewaak jouw schatten.','Ooit word ik heel groot!']};
+let rTab='m',petT=0;
+function renderRoom(){const R_=S.room,own=R_.items;$('rcoins').innerHTML=`${COIN}${S.coins}`;
+ let h=`<img class="rbg" src="art/kamer/kamer.webp" alt="">`;
+ const got=Object.keys(S.badges||{});if(got.length)h+=`<div class="rbadges">${BADGES.filter(b=>got.includes(b.id)).map(b=>`<span title="${esc(b.n)}"><svg viewBox="0 0 24 24">${b.ic}</svg></span>`).join('')}</div>`;
+ ROOMI.forEach(([id,n,pr,l,b,w,z])=>{if(own.includes(id))h+=`<img class="rit ri-${id}" data-ri="${id}" src="art/kamer/${id}.webp" alt="${esc(n)}" style="left:${l}%;bottom:${b}%;width:${w}%;z-index:${z}">`});
+ if(own.includes('haard'))h+='<i class="rglow hg"></i>';if(own.includes('lamp'))h+='<i class="rglow lg"></i>';
+ if(R_.pet)h+=`<div class="rpet" id="rpet"><img src="art/kamer/${R_.pet}.webp" alt=""><div class="pbub" id="pbub"></div></div>`;
+ if(!own.length&&!R_.pet)h+=`<div class="rempty">Je kamer is nog leeg. Koop hieronder je eerste meubel met Schaduwmunten.</div>`;
+ $('room').innerHTML=h;
+ const list=rTab==='m'?ROOMI.map(([id,n,pr])=>({id,n,pr,own:own.includes(id)})):PETS.map(([id,n,pr])=>({id,n,pr,own:R_.pets.includes(id),on:R_.pet===id}));
+ $('rlist').innerHTML=list.map(o=>`<div class="ritem${o.own?' own':''}${o.on?' on':''}"><img src="art/kamer/${o.id}.webp" alt=""><b>${esc(o.n)}</b>${o.own?(rTab==='d'?(o.on?'<span class="sb on">In je kamer</span>':`<button class="sb" data-pon="${o.id}">Kies</button>`):'<span class="sb on">✓ Staat erin</span>'):`<button class="sb buy${S.coins<o.pr?' poor':''}" data-rbuy="${o.id}" data-pr="${o.pr}">${COIN}${o.pr}</button>`}</div>`).join('');
+ document.querySelectorAll('[data-rbuy]').forEach(b=>b.onclick=()=>{const pr=+b.dataset.pr,id=b.dataset.rbuy;if(S.coins<pr){SND.play('bad');b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');return}
+  S.coins-=pr;if(rTab==='m')R_.items.push(id);else{R_.pets.push(id);R_.pet=id}save();SND.play('win');buzz([10,40,10]);renderRoom();
+  const el=document.querySelector(rTab==='m'?`[data-ri="${id}"]`:'#rpet');if(el){el.classList.add('drop');const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,true)}
+  if(typeof renderHub==='function')renderHub()});
+ document.querySelectorAll('[data-pon]').forEach(b=>b.onclick=()=>{R_.pet=b.dataset.pon;save();SND.play('place');renderRoom();const el=$('rpet');if(el)el.classList.add('drop')});
+ const pe=$('rpet');if(pe)pe.onclick=()=>{const L=PETL[R_.pet];$('pbub').textContent=L[petT++%L.length];pe.classList.remove('hop','talk');void pe.offsetWidth;pe.classList.add('hop','talk');SND.play('tick');buzz(8);
+  const r=pe.getBoundingClientRect();const e=document.createElement('span');e.className='brst';e.textContent='❤';e.style.cssText=`left:${r.left+r.width/2}px;top:${r.top}px;color:#ff6f91;--dx:0px;--dy:-60px;--r:0deg;font-size:22px`;document.body.appendChild(e);setTimeout(()=>e.remove(),1200)};
+ document.querySelectorAll('[data-ri="grammofoon"]').forEach(g=>g.onclick=()=>{g.classList.remove('wob');void g.offsetWidth;g.classList.add('wob');[0,1,2,3].forEach(k=>{const n=document.createElement('span');n.className='brst';n.textContent=k%2?'♪':'♫';const r=g.getBoundingClientRect();n.style.cssText=`left:${r.left+r.width*.3}px;top:${r.top}px;color:#ffd98a;--dx:${-30+k*20}px;--dy:-70px;--r:20deg;font-size:20px;animation-delay:${k*150}ms`;document.body.appendChild(n);setTimeout(()=>n.remove(),1700)});SND.play('win')})}
+$('hRoom').onclick=()=>{renderRoom();openOv('roomov')};
+document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{rTab=b.dataset.rt;document.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b));SND.play('tick');renderRoom()});
 let shopT='frame';
 function renderShop(){const T=SHOP[shopT];
  $('shopc').innerHTML=`<button class="ib x-close" data-close>✕</button><span class="kick">Schatkamer</span><h2>Maak het spel van jou</h2>
@@ -1482,7 +1545,7 @@ if(!reduce){FX.start();requestAnimationFrame(par)}
 window.claude?.hot?.snapshot?.(()=>S);
 function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt&&!S.game.brief&&S.screen==="game"){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0;S.game.qp=0}
  if(S.screen==='game'){sprite(S.world);ensure();document.body.classList.add('in');FX.setWorld(S.world);render()}else{FX.setWorld('hub');renderHub()}
- if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=4;save()}else if(S.newV!==4){S.newV=4;save();openOv('newov')}}
+ if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=5;save()}else if(S.newV!==5){S.newV=5;save();openOv('newov')}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 $('spLogo').innerHTML=[...'Schaduwzaak'].map((c,i)=>`<span style="animation-delay:${.15+i*.07}s">${c}</span>`).join('');
 document.body.classList.add('splashing');
