@@ -1528,11 +1528,11 @@ function showWin(fresh){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];const m=n
  ${gm.rankUp&&fresh?`<div class="newb"><span class="nb rk">Nieuwe rang: ${esc(rk.name)}</span></div>`:''}
  ${(gm.earn||[]).length?`<div class="newb">${gm.earn.map(id=>{const b=BADGES.find(x=>x.id===id);return `<span class="nb"><svg viewBox="0 0 24 24">${b.ic}</svg>Nieuw: ${esc(b.n)}</span>`}).join('')}</div>`:''}
  ${gm.chDone&&fresh?`<div class="newb"><span class="nb rk">${esc(CAMP[S.world].ch[Math.floor(gm.camp/4)].n)} voltooid!</span></div>`:''}
- <div class="wact"><button class="btn main" id="wNext">${gm.camp!=null?(gm.camp<11?'Volgende zaak in het verhaal':'Terug naar het verhaal'):'Volgende zaak'}</button><button class="btn alt" id="wBoard">Bekijk het bord</button></div></div></div>`;
+ <div class="wact"><button class="btn main" id="wNext">${gm.camp!=null?(gm.camp<11?'Volgende zaak in het verhaal':'Terug naar het verhaal'):'Volgende zaak'}</button><button class="btn alt" id="wBoard">Bekijk het bord</button><button class="btn alt" id="wHome">🏠 Naar het hoofdmenu</button></div></div></div>`;
  $('winov').classList.add('on');
  const D0=fresh?1650:0;const st=$('winc').querySelectorAll('.stars svg');st.forEach((s,i)=>setTimeout(()=>{if(i<stars){s.classList.add('got');SND.play('tick')}},D0+700+i*280));
  if(fresh){SND.play('whoosh');setTimeout(()=>{SND.play('win');buzz([40,40,90]);const b=()=>{FX.boom(innerWidth*.5,innerHeight*.4,90,'big')};b();setTimeout(b,350);setTimeout(()=>FX.boom(innerWidth*.25,innerHeight*.5,50,'big'),700);setTimeout(()=>FX.boom(innerWidth*.75,innerHeight*.5,50,'big'),900)},D0)}
- $('wNext').onclick=()=>{$('winov').classList.remove('on');if(gm.camp!=null){if(gm.camp<11)startCamp(S.world,gm.camp+1);else openCamp(S.world);return}newGame();render();msg('Nieuwe zaak! Kies een personage en tik op een vak.');SND.play('whoosh')};
+ $('wHome').onclick=()=>{$('winov').classList.remove('on');wipe('hub',toHub)};$('wNext').onclick=()=>{$('winov').classList.remove('on');if(gm.camp!=null){if(gm.camp<11)startCamp(S.world,gm.camp+1);else openCamp(S.world);return}newGame();render();msg('Nieuwe zaak! Kies een personage en tik op een vak.');SND.play('whoosh')};
  $('wBoard').onclick=()=>$('winov').classList.remove('on')}
 
 function simpleDom(pl){const N=G.N,V=N-1,R_=i=>Math.floor(i/N),C_=i=>i%N;
