@@ -1197,7 +1197,7 @@ function clueHTML(cl,nm){const t=TH[S.world];const B=n=>`<b style="--c2:${colOf(
  const P=B(nm[cl.p]),Q=cl.q!=null?B(nm[cl.q]):'';const F=f=>`${icI(f)}${esc(t.feats[f].n)}`;const R=k=>`<b>${esc(t.rooms[k])}</b>`;
  switch(cl.t){case'row':return `${P} stond in rij <b>${cl.v+1}</b>.`;case'col':return `${P} stond in kolom <b>${'ABCDEF'[cl.v]}</b>.`;
  case'room':return `${P} was in de kamer ${R(cl.v)}.`;case'nroom':return `${P} was <u>níet</u> in de kamer ${R(cl.v)}.`;
- case'on':return `${P} stond op een vak met een ${F(cl.f)}.`;case'next':return `${P} stond direct naast een ${F(cl.f)}.`;
+ case'on':return `${P} stond op een vak met een ${F(cl.f)}.`;case'next':return `${P} stond direct naast een ${F(cl.f)} (of erboven/eronder).`;
  case'left':return `${P} stond ergens links van ${Q}.`;case'above':return `${P} stond ergens boven ${Q}.`;
  case'same':return `${P} en ${Q} waren in dezelfde kamer.`;case'diag':return `${P} stond schuin naast ${Q}.`}}
 
@@ -1365,7 +1365,7 @@ function firstP(cl,nm){const t=TH[S.world];const B=n=>`<b style="color:${colOf(n
  const F=f=>`${icI(f)}${esc(t.feats[f].n)}`;const Rm=k=>`<b>${esc(t.rooms[k])}</b>`;
  switch(cl.t){case'row':return `Ik stond in rij <b>${cl.v+1}</b>.`;case'col':return `Ik stond in kolom <b>${'ABCDEF'[cl.v]}</b>.`;
  case'room':return `Ik was in de kamer ${Rm(cl.v)}.`;case'nroom':return `Ik was <u>níet</u> in de kamer ${Rm(cl.v)}.`;
- case'on':return `Ik stond op een vak met een ${F(cl.f)}.`;case'next':return `Ik stond direct naast een ${F(cl.f)}.`;
+ case'on':return `Ik stond op een vak met een ${F(cl.f)}.`;case'next':return `Ik stond direct naast een ${F(cl.f)} (of erboven/eronder).`;
  case'left':return `Ik stond ergens links van ${Q}.`;case'above':return `Ik stond ergens boven ${Q}.`;
  case'same':return `${Q} en ik waren in dezelfde kamer.`;case'diag':return `Ik stond schuin naast ${Q}.`}}
 let SPK=null;
