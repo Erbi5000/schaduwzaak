@@ -381,7 +381,7 @@ body.noting .board{box-shadow:0 0 0 2px #ffd166,0 0 28px rgba(255,209,102,.45)}
 .shop{width:min(720px,100%);text-align:center}
 .coinbar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px;font-size:15px}.coinbar .coin{width:26px;height:26px}.coinbar b{font-size:24px;color:#ffd166}
 .coinbar small{flex-basis:100%;color:var(--soft);font-size:12.5px}
-#stab{margin:0 auto 14px;max-width:100%;overflow-x:auto}#stab button{white-space:nowrap}
+.stabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 auto 6px;max-width:420px}.stabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px 7px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--soft);font-weight:700;font-size:12.5px;transition:.2s}.stabs svg{width:26px;height:26px}.stabs button.on{background:var(--btn);color:var(--btnInk);border-color:transparent;box-shadow:0 0 18px color-mix(in srgb,var(--glow) 60%,transparent)}.w-arena .stabs button{border-radius:3px}.stt{margin:6px 0 12px;font-size:16px;opacity:.9}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .sitem{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 10px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--line);transition:.25s}
 .sitem.eq{border-color:#ffd166;box-shadow:0 0 0 1px #ffd166,0 0 24px rgba(255,209,102,.3)}
@@ -390,7 +390,7 @@ body.noting .board{box-shadow:0 0 0 2px #ffd166,0 0 28px rgba(255,209,102,.45)}
 .prev em{font-style:normal;display:inline-block;animation:fl 2.4s ease-in-out infinite}.prev em:nth-child(2){animation-delay:.4s}.prev em:nth-child(3){animation-delay:.8s}
 @keyframes fl{50%{transform:translateY(-6px) rotate(12deg)}}
 .mini{width:62px;height:62px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:5px;border-radius:10px;background:#1c2340;box-shadow:0 0 0 2px #4a5585}
-.mini i{background:#3a4a8a;border-radius:3px}.mini i:nth-child(2),.mini i:nth-child(3){background:#5a3a6a}
+.mini>i{background:#3a4a8a;border-radius:3px}.mini>i:nth-child(2),.mini>i:nth-child(3){background:#5a3a6a}
 .mtok{position:relative;inset:auto;width:58px;height:58px}
 .sb{padding:7px 14px;border-radius:99px;font-weight:800;font-size:13px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff;display:inline-flex;align-items:center;gap:5px}
 .sb.on{background:none;border-color:#ffd166;color:#ffd166}
@@ -1201,11 +1201,16 @@ function renderRoom(){const R_=S.room,own=R_.items;$('rcoins').innerHTML=`${COIN
  document.querySelectorAll('[data-ri="grammofoon"]').forEach(g=>g.onclick=()=>{g.classList.remove('wob');void g.offsetWidth;g.classList.add('wob');[0,1,2,3].forEach(k=>{const n=document.createElement('span');n.className='brst';n.textContent=k%2?'♪':'♫';const r=g.getBoundingClientRect();n.style.cssText=`left:${r.left+r.width*.3}px;top:${r.top}px;color:#ffd98a;--dx:${-30+k*20}px;--dy:-70px;--r:20deg;font-size:20px;animation-delay:${k*150}ms`;document.body.appendChild(n);setTimeout(()=>n.remove(),1700)});SND.play('win')})}
 $('hRoom').onclick=()=>{renderRoom();openOv('roomov')};
 document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{rTab=b.dataset.rt;document.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b));SND.play('tick');renderRoom()});
+const STN={frame:'Lijst',fx:'Effect',thema:'Thema',ring:'Rand'};
+const STI={frame:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/>',
+ fx:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+ thema:'<path d="M12 3a9 9 0 1 0 9 9c0-1-1-1.5-2-1.5h-2a2 2 0 0 1-1.5-3.3A2 2 0 0 0 14 4c-.6-.6-1.2-1-2-1z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="8.5" cy="15.5" r="1.2"/>',
+ ring:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.3-2.2 3.2-3.3 5.5-3.3s4.2 1.1 5.5 3.3"/>'};
 let shopT='frame';
 function renderShop(){const T=SHOP[shopT];
  $('shopc').innerHTML=`<button class="ib x-close" data-close>✕</button><span class="kick">Schatkamer</span><h2>Maak het spel van jou</h2>
  <div class="coinbar">${COIN}<b>${S.coins}</b> Schaduwmunten <small>Verdien munten met elke opgeloste zaak, de zaak van de dag en weekopdrachten.</small></div>
- <div class="seg dswitch" id="stab">${Object.keys(SHOP).map(k=>`<button data-st="${k}" class="${k===shopT?'on':''}">${SHOP[k].t}</button>`).join('')}</div>
+ <div class="stabs" id="stab">${Object.keys(SHOP).map(k=>`<button data-st="${k}" class="${k===shopT?'on':''}" aria-label="${SHOP[k].t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${STI[k]}</svg><span>${STN[k]}</span></button>`).join('')}</div><h3 class="stt">${SHOP[shopT].t}</h3>
  <div class="sgrid">${T.items.map(([id,n,pr])=>{const own=S.own[shopT].includes(id),eq=S.eq[shopT]===id;
   return `<div class="sitem${eq?' eq':''}"><div class="prev pv-${shopT} pv-${shopT}-${id}">${prevHTML(shopT,id)}</div><b>${esc(n)}</b>
   ${eq?'<span class="sb on">Gekozen</span>':own?`<button class="sb" data-eq="${id}">Kies</button>`:`<button class="sb buy${S.coins<pr?' poor':''}" data-buy="${id}" data-pr="${pr}">${COIN}${pr}</button>`}</div>`}).join('')}</div>`;
