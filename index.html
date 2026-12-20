@@ -348,7 +348,7 @@ body.paused #board{filter:blur(14px)}
  body.pv-c .glay>.right{animation:pvin .35s cubic-bezier(.2,.9,.2,1)}body:not(.pv-c) .glay>.left{animation:pvin .35s cubic-bezier(.2,.9,.2,1)}}
 @keyframes pvin{from{opacity:0;transform:translateY(10px)}}
 /* notities */
-.btools{width:min(100%,600px);display:flex;justify-content:flex-end;margin:-4px 0 -6px}
+.btools{width:min(100%,600px);display:flex;justify-content:flex-end;margin:2px 0 -6px}
 .nbtn{display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 12px;border-radius:999px;background:rgba(0,0,0,.38);border:1px solid var(--line);color:#ffe2a0;font-weight:700;font-size:13.5px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:.25s}
 .w-arena .nbtn{border-radius:3px;font:400 17px/1 'Bebas Neue';letter-spacing:.08em}
 .nbtn .sw{position:relative;width:34px;height:20px;border-radius:99px;background:rgba(255,255,255,.15);transition:.25s}
@@ -554,6 +554,7 @@ img.aib{object-position:50% 8%}
 .cell.cand::before{content:"";position:absolute;inset:2px;z-index:2;border-radius:6px;border:3px solid #ffe08a;background:rgba(255,224,138,.32);box-shadow:inset 0 0 22px rgba(255,214,110,.75),0 0 18px #ffd166;animation:candp 1.2s ease-in-out infinite;pointer-events:none}
 @keyframes candp{50%{opacity:.6}}
 .cell{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.cell{min-width:0;min-height:0;overflow:hidden}.cell img.ic.pic,.w-academie .cell img.ic.pic,.w-arena .cell img.ic.pic{position:absolute;left:8%;top:8%;width:84%;height:84%}
 /* ontmaskering */
 .wpf .qm{position:absolute;inset:0;display:grid;place-items:center;font:700 120px/1 'Cinzel',serif;color:var(--c);text-shadow:0 0 30px var(--c);opacity:0;z-index:3;pointer-events:none}
 .stamp{z-index:4}
@@ -929,7 +930,17 @@ const TH={
    {story:(v,k)=>`Middernacht. <b>${v}</b> is dood gevonden in de oude academie. Nog ${k} leerlingen waren wakker. Waar stond iedereen, en wie is de dader?`,win:'Mysterie ontrafeld'},
    {story:(v,k)=>`Middernacht. <b>${v}</b> ligt in een diepe, betoverde slaap. Iemand heeft een vloek over hem uitgesproken. Nog ${k} leerlingen waren wakker. Wie was het?`,win:'Vloek verbroken'},
    {story:(v,k)=>`De oude sterrenkaart van <b>${v}</b> is verdwenen. Hij was even ingedut en merkte niets. Nog ${k} leerlingen waren wakker. Wie is de dief?`,win:'Dief ontmaskerd'},
-   {story:(v,k)=>`Iemand deed een slaapdrank in de thee van <b>${v}</b>. Nu ligt hij bewusteloos en is zijn toverstaf weg. Nog ${k} leerlingen waren wakker. Wie zat erachter?`,win:'Mysterie ontrafeld'}]},
+   {story:(v,k)=>`Iemand deed een slaapdrank in de thee van <b>${v}</b>. Nu ligt hij bewusteloos en is zijn toverstaf weg. Nog ${k} leerlingen waren wakker. Wie zat erachter?`,win:'Mysterie ontrafeld'},
+   {story:(v,k)=>`De gouden zandloper uit het kantoor van <b>${v}</b> is verdwenen. Zonder zandloper staat de tijd in de academie stil. Nog ${k} leerlingen waren wakker. Wie heeft hem?`,win:'Dief ontmaskerd'},
+   {story:(v,k)=>`<b>${v}</b> ligt bewusteloos onder aan de wenteltrap. Hij is niet gevallen: iemand gaf hem een duw. Nog ${k} leerlingen waren wakker. Wie was het?`,win:'Dader ontmaskerd'},
+   {story:(v,k)=>`Alle cijfers in het examenboek van <b>${v}</b> zijn vannacht veranderd, in een handschrift dat bijna op het zijne lijkt. Nog ${k} leerlingen waren wakker. Wie is de vervalser?`,win:'Vervalser ontmaskerd'},
+   {story:(v,k)=>`De kooi van Nox, de zilveren raaf van <b>${v}</b>, staat open en de raaf is gevlogen. Nog ${k} leerlingen waren wakker. Wie opende de kooi?`,win:'Mysterie ontrafeld'},
+   {story:(v,k)=>`<b>${v}</b> is in steen veranderd, midden in een zin. Alleen wie de spreuk uitsprak, kan hem terugtoveren. Nog ${k} leerlingen waren wakker. Wie was het?`,win:'Betovering verbroken'},
+   {story:(v,k)=>`Het zegel van een geheime brief aan <b>${v}</b> is verbroken en de brief is gelezen. Nog ${k} leerlingen waren wakker. Wie is de spion?`,win:'Spion ontmaskerd'},
+   {story:(v,k)=>`<b>${v}</b> at een bonbon die op zijn bureau lag en werd doodziek. Er zat gif in. Nog ${k} leerlingen waren wakker. Wie is de gifmenger?`,win:'Gifmenger ontmaskerd'},
+   {story:(v,k)=>`De sleutel van de verboden vleugel is van het sleutelbos van <b>${v}</b> gehaald, en de deur stond vanochtend open. Nog ${k} leerlingen waren wakker. Wie ging naar binnen?`,win:'Mysterie ontrafeld'},
+   {story:(v,k)=>`Een spookachtige illusie liet <b>${v}</b> zo schrikken dat hij flauwviel. Een grap die uit de hand liep. Nog ${k} leerlingen waren wakker. Wie toverde het spook?`,win:'Grappenmaker ontmaskerd'},
+   {story:(v,k)=>`Het drankje van <b>${v}</b> ontplofte in zijn handen. Iemand had twee flesjes verwisseld. Nog ${k} leerlingen waren wakker. Wie is de saboteur?`,win:'Saboteur gevonden'}]},
  arena:{title:'Arena Zero',tag:'Sectorkaart',victim:'Mentor Kael',
   rooms:['Bos','Rivieroever','Rotsen','Voorraadkamp','Moeras','Grotten','Ruïne'],
   colors:['#2f6a38','#2c5a8a','#6a6560','#a3532e','#7f7a2c','#54406e','#8a7448'],
@@ -939,7 +950,17 @@ const TH={
    {story:(v,k,K)=>`Dag 3 in de arena. Bij zonsopgang is <b>${v}</b> uitgeschakeld gevonden. ${K} spelers waren in de buurt. Reconstrueer de nacht en ontmasker de dader.`,win:'Dader ontmaskerd'},
    {story:(v,k,K)=>`Terwijl <b>${v}</b> sliep, is zijn hele voorraad gestolen. ${K} spelers waren in de buurt. Wie is de dief?`,win:'Dief ontmaskerd'},
    {story:(v,k,K)=>`<b>${v}</b> is in een val gelokt en ligt verdoofd op de grond. ${K} spelers waren in de buurt. Wie zette de val?`,win:'Val ontrafeld'},
-   {story:(v,k,K)=>`Iemand heeft de uitrusting van <b>${v}</b> gesaboteerd. Hij is gewond en uitgeschakeld. ${K} spelers waren in de buurt. Wie is de saboteur?`,win:'Saboteur gevonden'}]}
+   {story:(v,k,K)=>`Iemand heeft de uitrusting van <b>${v}</b> gesaboteerd. Hij is gewond en uitgeschakeld. ${K} spelers waren in de buurt. Wie is de saboteur?`,win:'Saboteur gevonden'},
+   {story:(v,k,K)=>`De kaart met de enige veilige route uit de arena is uit de rugzak van <b>${v}</b> verdwenen. ${K} spelers waren in de buurt. Wie is de dief?`,win:'Dief ontmaskerd'},
+   {story:(v,k,K)=>`Het signaalvuur van <b>${v}</b> is gedoofd, dus de hulpdrone vloog voorbij. ${K} spelers waren in de buurt. Wie doofde het vuur?`,win:'Saboteur gevonden'},
+   {story:(v,k,K)=>`<b>${v}</b> dronk uit zijn veldfles en werd ziek. Iemand had er giftige moerasbessen in geperst. ${K} spelers waren in de buurt. Wie is de gifmenger?`,win:'Gifmenger ontmaskerd'},
+   {story:(v,k,K)=>`Het medicijnpakket van <b>${v}</b> is weg en zijn wond raakt ontstoken. ${K} spelers waren in de buurt. Wie heeft het gestolen?`,win:'Dief ontmaskerd'},
+   {story:(v,k,K)=>`Bij zonsopgang zit <b>${v}</b> vastgebonden aan een boom, met een zak over zijn hoofd. ${K} spelers waren in de buurt. Wie overviel hem?`,win:'Dader ontmaskerd'},
+   {story:(v,k,K)=>`Een vals radiobericht stuurde <b>${v}</b> recht een hinderlaag in. ${K} spelers waren in de buurt. Wie is de verrader?`,win:'Verrader ontmaskerd'},
+   {story:(v,k,K)=>`Een verdovingspijl raakte <b>${v}</b> in zijn schouder. Hij zag niemand. ${K} spelers waren in de buurt. Wie schoot de pijl?`,win:'Schutter ontmaskerd'},
+   {story:(v,k,K)=>`Het hulppakket dat aan een parachute voor <b>${v}</b> neerdaalde, ligt nu op de bodem van de rivier. ${K} spelers waren in de buurt. Wie gooide het erin?`,win:'Saboteur gevonden'},
+   {story:(v,k,K)=>`Iemand gooide een wespennest in de schuilplek van <b>${v}</b>. Hij kwam er bont en blauw uit. ${K} spelers waren in de buurt. Wie deed het?`,win:'Dader ontmaskerd'},
+   {story:(v,k,K)=>`De geheime schuilplaats van <b>${v}</b> is verraden. 's Nachts was zijn kamp leeggeroofd. ${K} spelers waren in de buurt. Wie verraadde hem?`,win:'Verrader ontmaskerd'}]}
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1044,7 +1065,8 @@ function clueHTML(cl,nm){const t=TH[S.world];const B=n=>`<b style="--c2:${colOf(
 function newGame(seed){UNDO=[];lastPlaced=-1;
  const t=TH[S.world];const sd=seed||Math.floor(Math.random()*1e9)+1;
  const g=ENG.generate(S.level,t,sd);if(!g){return newGame()}
- S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,tips:0,t0:Date.now(),el:0,solved:false,acc:null,brief:true,pausedAt:Date.now()};G=g;tool=0;HL=[];save()}
+ S.game={g,world:S.world,place:new Array(g.N).fill(-1),x:{},done:{},hints:0,tips:0,t0:Date.now(),el:0,solved:false,acc:null,brief:true,pausedAt:Date.now()};
+ if(!seed){const n=t.cases.length;S.rc=S.rc||{};const r=S.rc[S.world]=(S.rc[S.world]||[]).filter(x=>x<n);const free=[...Array(n).keys()].filter(x=>!r.includes(x));const ci=free[Math.floor(Math.random()*free.length)];S.game.ci=ci;r.push(ci);while(r.length>Math.min(8,n-2))r.shift()}G=g;tool=0;HL=[];save()}
 let HL=[],LP=0,NOTE=false;
 function showBrief(){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];
  const cp=gm.camp!=null?CAMP[S.world].ch[Math.floor(gm.camp/4)]:null;
@@ -1135,7 +1157,7 @@ const RING={academie:(()=>{let t='',d='';for(let k=0;k<36;k++){const a=k*10*Math
   return `<g class="r1" fill="none"><circle cx="200" cy="200" r="192" stroke="#ff6a3a" stroke-width="1.5" stroke-dasharray="40 8 4 8"/>${t}</g>
   <g class="r2" fill="none"><circle cx="200" cy="200" r="166" stroke="#ff6a3a" stroke-width="1" stroke-dasharray="120 30"/><path d="M200 0V40M200 360V400M0 200H40M360 200H400" stroke="#ffb347" stroke-width="2"/></g>`})()};
 const GUIDE={academie:'Luna',arena:'Kaden'};
-const CASE=()=>{const cs=TH[S.world].cases;const h=Math.imul(G.seed^(G.seed>>>15),2246822507)>>>0;return cs[(h>>>13)%cs.length]};
+const CASE=()=>{const cs=TH[S.world].cases;if(S.game&&S.game.ci!=null&&cs[S.game.ci])return cs[S.game.ci];const h=Math.imul(G.seed^(G.seed>>>15),2246822507)>>>0;return cs[(h>>>13)%cs.length]};
 const TIPS={academie:['Begin bij de aanwijzing die het meest zegt.','Streep vakken weg die niet kunnen. Dat maakt het overzicht rustiger.','Elke rij en kolom krijgt maar één persoon. Ook het slachtoffer.','Eén persoon per kamer. Alleen de dader deelt een kamer met het slachtoffer.','De sterren liegen niet. Een aanwijzing ook niet.'],
  arena:['Start met wat zeker is. Daarna valt de rest om.','Geblokkeerde vakken? Daar staat niemand. Gebruik dat.','Eén per rij, één per kolom. Geen uitzonderingen.','Eén speler per sector. Behalve de dader: die was bij het slachtoffer.','Blijf scherp. De dader rekent erop dat je iets mist.']};
 let heroShown='',tipI=0;
@@ -1192,7 +1214,7 @@ function render(){
  $('story').innerHTML=CASE().story(esc(t.victim),NUMW[N-1],NUMW[N-1].replace(/^./,c=>c.toUpperCase()));
  $('vic').innerHTML=face(t.victim);
  const bst=(S.best||{})[S.world+'|'+S.level];$('caseno').innerHTML=`<span>${gm.daily?'Zaak van de dag':'Zaak #'+G.seed}</span><span>${S.level} · ${N}×${N}${bst?` · record ${fmt(bst)}`:''}</span>`;
- $('board').style.gridTemplateColumns=`repeat(${N},1fr)`;$('rowLabs').style.gridTemplateRows=`repeat(${N},1fr)`;
+ $('board').style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;$('board').style.gridTemplateRows=`repeat(${N},minmax(0,1fr))`;$('rowLabs').style.gridTemplateRows=`repeat(${N},1fr)`;
  $('rowLabs').innerHTML=[...Array(N)].map((_,r)=>`<span>${r+1}</span>`).join('');
  $('colLabs').style.gridTemplateColumns=`repeat(${N},1fr)`;$('colLabs').innerHTML=[...'ABCDEF'].slice(0,N).map(c=>`<span>${c}</span>`).join('');
  const first={};G.room.forEach((k,i)=>{if(first[k]==null)first[k]=i});
@@ -1219,7 +1241,7 @@ function render(){
  const selN=typeof tool==='number'?tool:-1;
  $('clues').innerHTML=byP.map(({c,i})=>{const n=nm[c.p],vic=c.p===N-1,st=S.live?clueState(c,gm.place):'',inv=selN>=0&&(c.p===selN||c.q===selN);
   return `<div class="clue${gm.done[i]?' done':''}${st?' st-'+st:''}${KEYT[c.t]?' key':''}${inv?' inv':''}" data-c="${i}" style="--c:${colOf(n)}"><button class="pf" data-cp="${c.p}" aria-label="Kies ${esc(n)}">${face(n)}</button><span class="ct"><span class="who">${esc(vic?'Sporenonderzoek':n)}${KEYT[c.t]?'<i class="ktag">Sleutel</i>':''}</span>${vic?clueHTML(c,nm):'<q>'+firstP(c,nm)+'</q>'}</span><span class="stt">${st==='ok'?'✓':st==='bad'?'!':''}</span></div>`}).join('');
- const nd=Object.values(gm.done).filter(Boolean).length;$('ccount').textContent=`${nd}/${G.clues.length} afgestreept`;if($('pvn'))$('pvn').textContent=G.clues.length-nd;$('noteB').classList.toggle('on',NOTE);$('noteB').setAttribute('aria-pressed',NOTE);document.body.classList.toggle('noting',NOTE);
+ const nd=Object.values(gm.done).filter(Boolean).length;$('ccount').textContent=`${nd}/${G.clues.length} afgestreept`;if($('pvn'))$('pvn').textContent=G.clues.length-nd;{const v=S.pv||'b';document.body.classList.toggle('pv-c',v==='c');document.querySelectorAll('[data-pv]').forEach(b=>b.classList.toggle('on',b.dataset.pv===v))}$('noteB').classList.toggle('on',NOTE);$('noteB').setAttribute('aria-pressed',NOTE);document.body.classList.toggle('noting',NOTE);
  const all=gm.place.every(i=>i>=0);
  $('accuse').innerHTML=all&&!gm.solved?`<div class="accq">Iedereen staat. Wie is de dader?</div><div class="accs">${nm.slice(0,N-1).map((n,p)=>`<button class="sus${gm.acc===p?' on':''}" data-a="${p}" style="--c:${colOf(n)}"><span class="pf">${face(n)}</span><b>${esc(n)}</b></button>`).join('')}</div>`:'';
  $('timer').textContent=fmt(gm.solved?gm.el:(gm.pausedAt||Date.now())-gm.t0);
