@@ -17,7 +17,7 @@ const CHARS={
  Devi:{skin:'#8d5a3b',hair:['#22150f','#0a0605','#6b4532'],back:'buns',front:'curtain',eye:'#e6ae3c',mouth:'grin',acc:['earring','paint'],col:'#ffd166',
   role:'De Avonturier',trait:'Energiek, dapper en altijd in voor avontuur.',quote:'Waar is de volgende uitgang?'},
  Milou:{skin:'#f6dccb',hair:['#d9b36a','#8a6a32','#f3dc9a'],back:'braid',front:'curtain',eye:'#4fa3ff',mouth:'smile',acc:['freckles'],col:'#e0a35e',
-  role:'De Bolleboos',trait:'Leergierig, scherpzinnig en heeft altijd een boek bij zich.',quote:'Het staat vast ergens in een boek.'},
+  role:'De Fluisteraar',trait:'Hoort alles, kent alle geheimen en vertelt ze nooit verder.',quote:'Ik weet iets wat jij niet weet.'},
  Olaf:{boy:1,skin:'#efc9a8',hair:['#e0c068','#9a7a32','#f6e39a'],back:'short',front:'messy',eye:'#4fa3ff',mouth:'smirk',acc:[],col:'#9be15d',
   role:'De Stoerste',trait:'Onverschrokken, sterk en laat zich door niemand bang maken.',quote:'Bang? Ik? Nooit van gehoord.'}
 };
