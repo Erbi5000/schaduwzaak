@@ -1670,7 +1670,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 $('spLogo').innerHTML=[...'Schaduwzaak'].map((c,i)=>`<span style="animation-delay:${.15+i*.07}s">${c}</span>`).join('');
 document.body.classList.add('splashing');
 const unl=()=>{MUS.unlock();MUS.set(S.music,S.screen==='game'?S.world:'hub')};
-function playIntro(){const o=$('introov'),v=$('introv');v.src='art/intro.mp4';o.classList.add('on');v.currentTime=0;const end=()=>{v.pause();o.classList.remove('on');v.removeAttribute('src');v.load();S.introSeen=1;save()};v.onended=end;$('introx').onclick=e=>{e.stopPropagation();end()};v.play().catch(end)}
+function playIntro(){const o=$('introov'),v=$('introv'),nl=S.lang!=='en',talk=nl&&!!(S.sound||S.music);v.src=nl?'art/intro_nl.mp4':'art/intro.mp4';v.muted=!talk;o.classList.add('on');v.currentTime=0;if(talk)MUS.duck(1);const end=()=>{v.pause();o.classList.remove('on');v.removeAttribute('src');v.load();if(talk)MUS.duck(0);S.introSeen=1;save()};v.onended=end;$('introx').onclick=e=>{e.stopPropagation();end()};v.play().catch(()=>{if(v.muted)return end();v.muted=true;v.play().catch(end)})}
 $('spIntro').onclick=e=>{e.stopPropagation();$('splash').click();playIntro()};
 $('splash').onclick=e=>{if(!S.introSeen&&e&&e.isTrusted)setTimeout(playIntro,50);unl();SND.play('whoosh');$('splash').classList.add('gone');document.body.classList.remove('splashing');setTimeout(()=>$('splash').remove(),900)};
 addEventListener('pointerdown',function f(){unl();removeEventListener('pointerdown',f)},{once:true});
