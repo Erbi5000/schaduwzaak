@@ -136,6 +136,7 @@ const MUS=(()=>{
   set(o,w){on=o;if(w&&w!==world){const was=world;world=w;step=0;pass=0;if(on&&was){fade(0,.5);setTimeout(()=>{const a=AC();if(a)next=a.currentTime+.1;fade(vol*.5,1.5)},550)}}
    if(on)start();else stop()},
   duck(d){fade(d?vol*.18:vol*.5,.4)},
+  hush(d){fade(d?0:vol*.5,.5)},
   // alleen voor testen: plan een stuk vooruit
   _fill(sec){const a=AC();while(next<sec){next+=schedule(a,next)}}
  }})();
