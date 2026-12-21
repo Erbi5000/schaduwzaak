@@ -674,7 +674,7 @@ img.aib{object-position:50% 8%}
 .bs .pf svg{width:100%;height:100%}
 .bs b{font-size:13.5px}.bs small{font-size:9.5px;color:var(--soft);letter-spacing:.08em;text-transform:uppercase}
 .bnote{color:var(--soft);font-size:13.5px;margin:14px 0}
-.brief .btn.main{min-width:220px}
+.brief .btn.main{min-width:220px}.brief .bback{display:block;margin:10px auto 0;min-width:220px}
 .newl{padding-left:20px;margin:0 0 14px}.newl li{margin-bottom:8px}
 @media(max-width:560px){.daily{gap:10px;padding:10px 12px}.daily .dtx b{font-size:14.5px}.daily .dgo{padding:8px 12px;font-size:13px}.bs{width:70px}.bs .pf{width:52px;height:52px}}
 .focus{display:none;width:min(100%,600px);padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4;border-left:3px solid var(--c)}
@@ -1232,9 +1232,10 @@ function showBrief(){const gm=S.game,nm=names(),N=G.N,t=TH[S.world];
  <div class="bsub">${S.world==='arena'?tl('De spelers','The players'):tl('De verdachten','The suspects')}</div>
  <div class="bsus">${nm.slice(0,N-1).map((n,k)=>`<div class="bs" style="--c:${colOf(n)};animation-delay:${.25+k*.12}s"><span class="pf">${face(n)}</span><b>${esc(n)}</b><small>${esc(ROLE(n))}</small></div>`).join('')}</div>
  <p class="bnote">${tl(`Eén van hen stond als enige bij ${esc(VIC().n)} in de kamer. Zet iedereen op de goede plek en ontmasker de dader.`,`One of them was the only one in the room with ${esc(VIC().n)}. Put everyone in the right place and unmask the culprit.`)}</p>
- <button class="btn main" id="bStart">${S.world==='arena'?tl('Start de missie','Start the mission'):tl('Start het onderzoek','Start the investigation')}</button>`;
- $('briefov').classList.add('on');$('bStart').onclick=startCase;
+ <button class="btn main" id="bStart">${S.world==='arena'?tl('Start de missie','Start the mission'):tl('Start het onderzoek','Start the investigation')}</button>${cp?`<button class="btn alt bback" id="bBack">${tl('Kies een ander hoofdstuk','Choose another chapter')}</button>`:''}`;
+ $('briefov').classList.add('on');$('bStart').onclick=startCase;if($('bBack'))$('bBack').onclick=campBack;
  document.querySelectorAll('#blevel button').forEach(b=>b.onclick=()=>{if(S.level===b.dataset.l)return;S.level=b.dataset.l;newGame();S.cn--;S.game.no=S.cn;save();showBrief();render();SND.play('tick')})}
+function campBack(){const w=S.world;$('briefov').classList.remove('on');SND.play('tick');if(PREVG&&PREVG.g){S.game=PREVG.g;S.level=PREVG.lv;S.world=PREVG.w;G=S.game.g}PREVG=null;save();toHub();openCamp(w)}
 function startCase(){const gm=S.game;$('briefov').classList.remove('on');if(!gm||!gm.brief)return;gm.brief=false;if(gm.pausedAt){gm.t0+=Date.now()-gm.pausedAt;gm.pausedAt=0}save();SND.play('whoosh');DEAL=1;render();setTimeout(()=>{DEAL=0},1400)}
 let DEAL=0;
 function ensure(){if(!S.game||S.game.g.v!==4||S.game.g.level!==S.level||S.game.world!==S.world)newGame();G=S.game.g}
@@ -1324,7 +1325,8 @@ function renderCamp(){const w=campW,C=CAMP[w],arr=S.camp[w];const tot=arr.filter
  $('campc').querySelectorAll('.node:not(.lk)').forEach(b=>b.onclick=()=>{$('campov').classList.remove('on');startCamp(w,+b.dataset.k)})}
 const LOCK='<svg viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const CROWN='<svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 8l4.5 4L12 4l4.5 8L21 8l-2 11H5z" fill="#ffd166" stroke="#a8641a"/></svg>';
-function startCamp(w,k){const ch=CAMP[w].ch[Math.floor(k/4)];S.world=w;S.level=ch.lv;
+let PREVG=null;
+function startCamp(w,k){const ch=CAMP[w].ch[Math.floor(k/4)];PREVG=S.game&&S.game.camp!==k?{g:S.game,lv:S.level,w:S.world}:null;S.world=w;S.level=ch.lv;
  if(!(S.game&&S.game.camp===k&&S.game.world===w&&!S.game.solved)){newGame(campSeed(w,k));S.game.camp=k;save()}
  if(S.screen==='game'&&!document.getElementById('winov').classList.contains('on')){wipe(w,()=>{heroShown='';enter(w)})}else goWorld(w)}
 function renderHub(){sprite('academie');sprite('arena');
