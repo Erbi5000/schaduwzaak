@@ -982,7 +982,8 @@ button:active:not(:disabled){transform:scale(.95)}
 <li><b>Nu ook in het Engels!</b> Wissel tussen Nederlands en Engels met de taalknop in het hoofdmenu.</li>
 <li><b>Zes nieuwe slachtoffers.</b> Professor Vael, Meester Ashby en Madame Duval in de academie, Coach Brann, Dokter Holt en Silas Vane in de arena. In het verhaal blijven Morrow en Kael.</li>
 <li><b>Bewegende verhaalscènes</b> aan het begin van elke verhaalzaak, en een introfilmpje op het startscherm.</li>
-<li><b>Twee nieuwe personages: Milou en Olaf.</b> Milou, de bolleboos met haar boek, en Olaf, de stoerste van allemaal. Je komt ze tegen in beide werelden. Bekijk ze bij Dossiers.</li>
+<li><b>Milou is nu De Fluisteraar</b>, en Milou en Olaf spelen mee in het verhaal.</li>
+<li><b>Twee nieuwe personages: Milou en Olaf.</b> Milou, de fluisteraar die alle geheimen kent, en Olaf, de stoerste van allemaal. Je komt ze tegen in beide werelden. Bekijk ze bij Dossiers.</li>
 <li><b>Rustiger spelscherm.</b> Het hele bord, alle personages en de knoppen passen nu in één scherm. De moeilijkheid kies je voortaan als je een nieuwe zaak start.</li>
 <li><b>Je eigen zaaknummers.</b> Geen lange codes meer: gewoon Zaak 1, 2, 3 en verder.</li>
 <li><b>Uitleg in stappen.</b> Bij het vraagteken leggen zes korte stappen met plaatjes de regels uit.</li>
@@ -1113,13 +1114,13 @@ function rankOf(xp){let i=0;RANKS.forEach((r,k)=>{if(xp>=r[0])i=k});const nx=RAN
  return {i,name:RANKS[i][1],next:nx?nx[1]:null,need:nx?nx[0]-xp:0,pct:nx?Math.round((xp-RANKS[i][0])/(nx[0]-RANKS[i][0])*100):100}}
 const starsOf=gm=>{const sc=(gm.hints||0)+(gm.tips||0)*.5;return sc===0?3:sc<=1?2:1};
 const CAMP={academie:{title:'Het geheim van de Nachtraaf',ch:[
- {n:'Hoofdstuk I',t:'Het eerste jaar',d:'Vreemde dingen gebeuren in de oude academie. Professor Morrow rekent op jouw scherpe blik.',lv:'makkelijk'},
+ {n:'Hoofdstuk I',t:'Het eerste jaar',d:'Vreemde dingen gebeuren in de oude academie. Professor Morrow rekent op jouw scherpe blik. Twee nieuwe leerlingen, Milou en Olaf, lopen opvallend vaak \'s nachts door de gangen.',lv:'makkelijk'},
  {n:'Hoofdstuk II',t:'De verboden vleugel',d:'De sporen leiden naar de gangen waar geen leerling mag komen. Iemand verbergt iets.',lv:'gemiddeld'},
- {n:'Hoofdstuk III',t:'De Nachtraaf ontmaskerd',d:'Achter alles zit één brein. De laatste zaken zijn de moeilijkste.',lv:'moeilijk'}]},
+ {n:'Hoofdstuk III',t:'De Nachtraaf ontmaskerd',d:'Achter alles zit één brein. Milou fluistert dat ze weet wie de Nachtraaf is, maar ze zegt het niet. De laatste zaken zijn de moeilijkste.',lv:'moeilijk'}]},
  arena:{title:'De Spelen van Zero',ch:[
  {n:'Ronde I',t:'De eerste dag',d:'De Spelen beginnen. Mentor Kael houdt alles in de gaten, maar niet lang.',lv:'makkelijk'},
- {n:'Ronde II',t:'Het moeras',d:'Bondgenoten worden rivalen. Vertrouw alleen op de feiten.',lv:'gemiddeld'},
- {n:'Ronde III',t:'De finale',d:'Nog maar een paar spelers over. Ontmasker de laatste dader.',lv:'moeilijk'}]}};
+ {n:'Ronde II',t:'Het moeras',d:'Bondgenoten worden rivalen. Olaf sluit met niemand een verbond, en Milou hoort alles wat in het kamp gefluisterd wordt. Vertrouw alleen op de feiten.',lv:'gemiddeld'},
+ {n:'Ronde III',t:'De finale',d:'Nog maar een paar spelers over, onder wie Olaf en Milou. Wie houdt het langst vol? Ontmasker de laatste dader.',lv:'moeilijk'}]}};
 const WL=w=>w==='arena'?'b':'a';const clipV=(w,i)=>`<video class="bclip" src="art/clip/${WL(w)}${i+1}.mp4" poster="${storyImg(w,i)}" autoplay muted playsinline loop preload="auto"></video>`;const storyImg=(w,i)=>`art/story/${WL(w)}${i+1}.webp`;const sceneImg=(w,k)=>k<6?`art/scene/${WL(w)}${k}.webp`:null;
 const campSeed=(w,k)=>{let h=2166136261;for(const ch of w+':verhaal:'+k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return (h%999999999)+1};
 const campCount=()=>['academie','arena'].reduce((a,w)=>{(S.camp[w]||[]).forEach(v=>{if(v){a.n++;a.s+=v}});return a},{n:0,s:0});
@@ -1364,7 +1365,7 @@ const LINES={
  Elian:{place:['Ik had er een goed gevoel over.','Ja, dit klopt.','Precies zoals ik dacht.'],bad:['Hm, dit voelt niet goed.','Volgens mij zei ik iets anders.'],pick:['Ik help je graag.','Ik had al een voorgevoel.']},
  Kaden:{place:['Prima. Ik sta waar ik wil.','Niemand zegt mij waar ik moet staan. Behalve jij.','Oké, deze keer.'],bad:['Echt niet. Lees wat ik zei.','Daar stond ik dus níet.'],pick:['Wat moet je van me?','Regels? Ach, vooruit.']},
  Devi:{place:['Avontuur! Goede plek.','Hier zie ik de uitgang.','Top, door naar de volgende!'],bad:['Oeps, dat klopt niet met mijn verhaal.','Nee nee, ik stond ergens anders.'],pick:['Ja! Waar gaan we heen?','Zet me neer, ik ben er klaar voor!']},
- Milou:{place:['Precies zoals ik had uitgerekend.','Hier kan ik even rustig lezen.','Goed beredeneerd!'],bad:['Hm, dat klopt niet met wat ik zei. Lees nog eens.','Nee, volgens mijn aantekeningen stond ik ergens anders.'],pick:['Ik heb alles opgeschreven, hoor.','Zullen we het logisch aanpakken?']},
+ Milou:{place:['Sst. Hier hoort niemand me.','Precies waar de geheimen zijn.','Goed zo. Mijn lippen zijn verzegeld.'],bad:['Psst, dat klopt niet met wat ik fluisterde.','Nee, luister nog eens goed naar mijn woorden.'],pick:['Kom dichterbij, dan vertel ik je een geheim.','Ik weet meer dan ik zeg.']},
  Olaf:{place:['Hier sta ik. Probeer me maar weg te krijgen.','Stevig plekje.','Prima, ik blijf hier.'],bad:['Echt niet, daar stond ik niet.','Nope. Check mijn verhaal nog even.'],pick:['Zeg het maar, baas.','Ik ben nergens bang voor.']}};
 const pickL=a=>a[Math.floor(Math.random()*a.length)];
 function nbrsU(N,i){const r=Math.floor(i/N),c=i%N;return [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([a,b])=>a>=0&&b>=0&&a<N&&b<N).map(([a,b])=>a*N+b)}
@@ -1664,7 +1665,7 @@ if(!reduce){FX.start();requestAnimationFrame(par)}
 window.claude?.hot?.snapshot?.(()=>S);
 function boot(d){if(d&&d.game)S=Object.assign(S,d);setWorldClass();if(S.game&&S.game.pausedAt&&!S.game.brief&&S.screen==="game"){S.game.t0+=Date.now()-S.game.pausedAt;S.game.pausedAt=0;S.game.qp=0}
  if(S.screen==='game'){sprite(S.world);ensure();document.body.classList.add('in');FX.setWorld(S.world);render()}else{FX.setWorld('hub');renderHub()}
- if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=9;save()}else if(S.newV!==9){S.newV=9;save();openOv('newov')}}
+ if(S.rulesV!==3){S.seenRules=0;S.rulesV=3;save()}if(!S.seenRules){openOv('rulov');S.newV=10;save()}else if(S.newV!==10){S.newV=10;save();openOv('newov')}}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 $('spLogo').innerHTML=[...'Schaduwzaak'].map((c,i)=>`<span style="animation-delay:${.15+i*.07}s">${c}</span>`).join('');
 document.body.classList.add('splashing');
