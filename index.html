@@ -843,6 +843,7 @@ button:active:not(:disabled){transform:scale(.95)}
 .tall{margin-top:14px;text-align:left;font-size:13.5px;color:var(--soft)}.tall summary{cursor:pointer;text-align:center;font-weight:700}.tall ol{padding-left:20px}
 /* portretten zonder vierkant kader */
 .wcard .hero img.aib,.hart img.aih{-webkit-mask-image:radial-gradient(ellipse 58% 68% at 50% 40%,#000 50%,rgba(0,0,0,.55) 72%,transparent 100%);mask-image:radial-gradient(ellipse 58% 68% at 50% 40%,#000 50%,rgba(0,0,0,.55) 72%,transparent 100%)}
+#htoast{position:fixed;left:50%;bottom:calc(28px + var(--safe-b,0px));transform:translate(-50%,20px);width:min(88vw,380px);box-sizing:border-box;padding:12px 18px;border-radius:14px;background:rgba(12,10,20,.92);border:1px solid rgba(255,226,168,.4);color:#ffe2a8;font:600 14px Inter;text-align:center;z-index:8000;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}#htoast.on{opacity:1;transform:translate(-50%,0)}
 #introov{position:fixed;inset:0;z-index:9000;background:#000;display:none;place-items:center}#introov.on{display:grid;animation:fade .4s both}
 #introov video{width:100%;height:100%;object-fit:contain}
 #introx{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + var(--safe-b));padding:10px 18px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;font:700 14px Inter;backdrop-filter:blur(6px)}
@@ -1491,6 +1492,7 @@ function jolt(c){const b=$('board');if(!b)return;b.classList.remove('thud','shk'
 function words(el){let k=0;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const parts=n.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
   const sp=document.createElement('span');sp.className='tw';sp.style.animationDelay=Math.min(k++*28,900)+'ms';sp.textContent=p;f.appendChild(sp)});n.parentNode.replaceChild(f,n)})}
+function hToast(t){let e=$('htoast');if(!e){e=document.createElement('div');e.id='htoast';document.body.appendChild(e)}e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(hToast.t);hToast.t=setTimeout(()=>e.classList.remove('on'),2800)}
 function msg(t,cls){$('msg').innerHTML=t;$('msg').className='msg'+(cls?' '+cls:'');if(t){SPK={n:GUIDE[S.world],html:t,cls,t:Date.now()}}else tipI++;if(G&&S.screen==='game')renderHero(names())}
 
 // Controle op regels: geeft lijst met problemen (leeg = alles klopt)
@@ -1593,7 +1595,7 @@ $('help').onchange=e=>{S.help=e.target.checked;save();render()};
 $('live').onchange=e=>{S.live=e.target.checked;save();render()};
 document.querySelectorAll('#level button').forEach(b=>b.onclick=()=>{if(S.level===b.dataset.l)return;S.level=b.dataset.l;newGame();render();msg('');SND.play('whoosh')});
 document.querySelectorAll('.wcard').forEach(b=>b.onclick=()=>goWorld(b.dataset.w));
-$('hDaily').onclick=()=>{const D=dailyInfo();S.world=D.w;S.level='gemiddeld';if(!(S.game&&S.game.daily===D.d)){newGame(D.seed);S.game.daily=D.d;save()}goWorld(D.w)};
+$('hDaily').onclick=()=>{const D=dailyInfo();if(S.daily.last===D.d){hToast(tl('Deze zaak heb je vandaag al opgelost. Morgen staat er een nieuwe klaar!','You already solved today\'s case. A new one is waiting tomorrow!'));SND.play('tick');return}S.world=D.w;S.level='gemiddeld';if(!(S.game&&S.game.daily===D.d)){newGame(D.seed);S.game.daily=D.d;save()}goWorld(D.w)};
 $('hWeek').onclick=()=>{renderWeek();openOv('weekov')};
 $('hShop').onclick=()=>{shopT='frame';renderShop();openOv('shopov')};
 $('hStory').onclick=()=>openCamp(S.camp.arena.filter(Boolean).length>S.camp.academie.filter(Boolean).length?'arena':'academie');
