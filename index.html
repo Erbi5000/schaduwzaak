@@ -444,8 +444,13 @@ body.noting .board{box-shadow:0 0 0 2px #ffd166,0 0 28px rgba(255,209,102,.45)}
 .rpet.hop img{animation:hop .55s cubic-bezier(.3,1.6,.5,1),breathe 3.2s ease-in-out .55s infinite}@keyframes hop{40%{transform:translateY(-14%) scale(.95,1.06)}}
 .pbub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:52cqw;padding:7px 11px;border-radius:12px;background:#fff8ea;color:#2a1a0a;font:700 12.5px/1.3 Inter;box-shadow:0 6px 18px rgba(0,0,0,.5);opacity:0;pointer-events:none}
 .rpet.talk .pbub{animation:pbub 2.8s ease forwards}@keyframes pbub{0%{opacity:0;transform:translate(-50%,8px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
-.rbadges{position:absolute;left:3%;top:39%;width:20%;display:flex;flex-wrap:wrap;gap:3px;z-index:2}
-.rbadges span{width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3a2a10,#1a1206);border:1.5px solid #d9a441;display:grid;place-items:center;box-shadow:0 2px 4px rgba(0,0,0,.6)}.rbadges svg{width:72%;height:72%}
+.rbadges{position:absolute;left:64%;top:35%;width:25%;z-index:2;padding:4px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(255,220,170,.05) 0 2px,transparent 2px 7px),linear-gradient(180deg,#6a3e1c,#46260f 60%,#33190a);box-shadow:inset 0 0 0 1.5px #8a5a2e,inset 0 0 0 3px #2a1608,0 3px 6px rgba(0,0,0,.7);filter:brightness(.88) sepia(.15)}
+.rbadges::before,.rbadges::after{content:'';position:absolute;top:-12px;width:1px;height:14px;background:#c9a46a;opacity:.7}.rbadges::before{left:22%;transform:rotate(-22deg);transform-origin:bottom}.rbadges::after{right:22%;transform:rotate(22deg);transform-origin:bottom}
+.rbn{position:absolute;left:50%;top:-15px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#e8c27a;box-shadow:0 1px 1px #000}
+.rbg2{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:3px;border-radius:2px;background:radial-gradient(ellipse at 50% 30%,#5a1a26,#2a0a12);box-shadow:inset 0 1px 3px rgba(0,0,0,.8)}
+.rbg2 span{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3a2a10,#1a1206);border:1px solid #d9a441;display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.7)}
+.rbg2 span.no{background:rgba(0,0,0,.35);border:1px dashed rgba(217,164,65,.3);box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.rbg2 svg{width:74%;height:74%}
 .rempty{position:absolute;left:10%;right:10%;top:62%;text-align:center;padding:12px;border-radius:14px;background:rgba(0,0,0,.55);color:#f0e6ff;font-size:14px}
 .rshop{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 10px calc(10px + var(--safe-b))}
 .rshop .seg{align-self:center}
@@ -1260,7 +1265,7 @@ const PETL={raaf:['Kraa! Ik zag iets glimmen.','Ik ken alle geheimen van de tore
 let rTab='m',petT=0;
 function renderRoom(){const R_=S.room,own=R_.items;$('rcoins').innerHTML=`${COIN}${S.coins}`;
  let h=`<img class="rbg" src="art/kamer/kamer.webp" alt="">`;
- const got=Object.keys(S.badges||{});if(got.length)h+=`<div class="rbadges">${BADGES.filter(b=>got.includes(b.id)).map(b=>`<span title="${esc(b.n)}"><svg viewBox="0 0 24 24">${b.ic}</svg></span>`).join('')}</div>`;
+ const got=S.badges||{};h+=`<div class="rbadges"><i class="rbn"></i><div class="rbg2">${BADGES.map(b=>got[b.id]?`<span title="${esc(b.n)}"><svg viewBox="0 0 24 24">${b.ic}</svg></span>`:'<span class="no"></span>').join('')}</div></div>`;
  ROOMI.forEach(([id,n,pr,l,b,w,z])=>{if(own.includes(id))h+=`<img class="rit ri-${id}" data-ri="${id}" src="art/kamer/${id}.webp" alt="${esc(n)}" style="left:${l}%;bottom:${b}%;width:${w}%;z-index:${z}">`});
  if(own.includes('haard'))h+='<i class="rglow hg"></i>';if(own.includes('lamp'))h+='<i class="rglow lg"></i>';
  if(R_.pet)h+=`<div class="rpet" id="rpet"><img src="art/kamer/${R_.pet}.webp" alt=""><div class="pbub" id="pbub"></div></div>`;
